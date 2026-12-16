@@ -94,7 +94,7 @@ export const openRazorpayModal = async (
 
   modalContainer.innerHTML = `
     <div style="background: white; border-radius: 24px; max-width: 440px; width: 100%; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); font-family: system-ui, -apple-system, sans-serif; animation: fadeIn 0.2s ease-out;">
-      <div style="background: linear-gradient(135deg, #0C2340 0%, #1D4ED8 100%); padding: 24px; color: white; display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="background: linear-gradient(135deg, #141414 0%, #C8001F 100%); padding: 24px; color: white; display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
           <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px;">
             ⚡ Razorpay Test Gateway
@@ -119,8 +119,8 @@ export const openRazorpayModal = async (
         <div style="margin-bottom: 20px;">
           <label style="font-size: 12px; font-weight: 700; color: #475569; display: block; margin-bottom: 8px; text-transform: uppercase;">Select Payment Mode</label>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <div style="border: 2px solid #2563EB; background: #EFF6FF; border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;">
-              <span style="font-weight: 700; color: #1D4ED8; font-size: 13px;">📱 UPI / QR</span>
+            <div style="border: 2px solid #ED0027; background: #FFF1F2; border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;">
+              <span style="font-weight: 700; color: #C8001F; font-size: 13px;">📱 UPI / QR</span>
             </div>
             <div style="border: 1px solid #E2E8F0; background: white; border-radius: 12px; padding: 12px; text-align: center; cursor: pointer;">
               <span style="font-weight: 600; color: #64748B; font-size: 13px;">💳 Card / NetBanking</span>
@@ -128,7 +128,7 @@ export const openRazorpayModal = async (
           </div>
         </div>
 
-        <button id="rzp-pay-success-btn" style="width: 100%; background: #2563EB; color: white; font-weight: 700; font-size: 15px; padding: 14px; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); transition: transform 0.1s;">
+        <button id="rzp-pay-success-btn" style="width: 100%; background: #ED0027; color: white; font-weight: 700; font-size: 15px; padding: 14px; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); transition: transform 0.1s;">
           Simulate Successful Payment (₹${amountInRupees})
         </button>
 

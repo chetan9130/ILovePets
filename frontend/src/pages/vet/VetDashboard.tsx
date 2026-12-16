@@ -424,7 +424,7 @@ const VetDashboard: React.FC = () => {
   return (
     <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
       <Helmet>
-        <title>Doctor Portal | OSCPETS Veterinarian</title>
+        <title>Doctor Portal | ILovePets Veterinarian</title>
       </Helmet>
 
       {/* ========================================================= */}
@@ -441,7 +441,7 @@ const VetDashboard: React.FC = () => {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-base tracking-tight font-sora text-slate-900 dark:text-white">
-                    {vet?.name ? `Dr. ${vet.name.replace(/^Dr\.?\s*/i, "")}` : "OSCPETS Vet"}
+                    {vet?.name ? `Dr. ${vet.name.replace(/^Dr\.?\s*/i, "")}` : "ILovePets Vet"}
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
@@ -1423,7 +1423,7 @@ const VetDashboard: React.FC = () => {
                     <p className="font-bold text-sm text-slate-900 dark:text-white font-sora">
                       Dr. {vet?.name || "Veterinarian"}
                     </p>
-                    <p className="text-[10px] text-slate-400">OSCPETS Telehealth Clinic</p>
+                    <p className="text-[10px] text-slate-400">ILovePets Telehealth Clinic</p>
                   </div>
                   <span className="text-[10px] text-slate-400">{new Date(viewPrescriptionAppt.date).toLocaleDateString()}</span>
                 </div>

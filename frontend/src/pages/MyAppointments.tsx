@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Clock, User, PawPrint, HeartPulse, ChevronRight, Video, FileText, CreditCard } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
+import SignInRequired from "@/components/SignInRequired";
 import { openRazorpayModal } from "@/lib/razorpay";
 import { useToast } from "@/hooks/use-toast";
 
@@ -46,6 +47,7 @@ const statusColors: Record<string, string> = {
 
 const UserAppointments = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const user = JSON.parse(localStorage.getItem("user") || "{}");
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -155,7 +157,7 @@ const UserAppointments = () => {
         key: keyId || "rzp_test_placeholder",
         amount: Math.round(fee * 100),
         currency: "INR",
-        name: a.vetId?.name ? `Dr. ${a.vetId.name}` : "Dr. OSCPETS Specialist",
+        name: a.vetId?.name ? `Dr. ${a.vetId.name}` : "Dr. ILovePets Specialist",
         description: `Video Consultation Fee (${a.petName})`,
         order_id: razorpayOrderId,
         prefill: {
@@ -163,7 +165,7 @@ const UserAppointments = () => {
           contact: user?.phone || "",
           email: user?.email || "",
         },
-        theme: { color: "#0066FF" },
+        theme: { color: "#ED0027" },
         handler: async (response) => {
           try {
             await axios.post(`${API}/payments/verify`, {
@@ -195,21 +197,17 @@ const UserAppointments = () => {
 
   if (!user?._id) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4">
-        <div className="text-center space-y-4 max-w-sm">
-          <p className="text-gray-500 dark:text-gray-400">Please sign in to view your veterinarian appointments.</p>
-          <Button onClick={() => navigate("/login")} className="w-full font-bold">
-            Login Now
-          </Button>
-        </div>
-      </div>
+      <SignInRequired
+        title="My Appointments"
+        message="Please sign in to view and manage your veterinarian appointments."
+      />
     );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-955 pt-24 sm:pt-28 pb-12 sm:pb-16 transition-colors duration-300">
       <Helmet>
-        <title>My Appointments | Vet Consultations | OSCPETS</title>
+        <title>My Appointments | Vet Consultations | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -389,7 +387,7 @@ const UserAppointments = () => {
                       <Button
                         size="sm"
                         onClick={() => handlePayConsultationFee(a)}
-                        className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-[10px] py-1.5 px-3 h-auto rounded-lg flex items-center gap-1.5 shadow-sm shadow-blue-500/20"
+                        className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-bold text-[10px] py-1.5 px-3 h-auto rounded-lg flex items-center gap-1.5 shadow-sm shadow-blue-500/20"
                       >
                         <CreditCard size={12} /> Pay ₹{a.amount || 500}
                       </Button>

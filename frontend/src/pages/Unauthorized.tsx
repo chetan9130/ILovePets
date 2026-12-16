@@ -12,7 +12,7 @@ const Unauthorized: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-white via-blue-50/30 to-sky-100/20 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 px-4 py-8 relative font-sans">
       <Helmet>
-        <title>403 Access Denied | OSCPETS</title>
+        <title>403 Access Denied | ILovePets</title>
       </Helmet>
 
       <motion.div
@@ -21,7 +21,7 @@ const Unauthorized: React.FC = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-[24px] shadow-[0_12px_40px_0_rgba(59,130,246,0.06)] border border-white/40 dark:border-gray-700/30 px-6 py-10 md:px-8 md:py-12">
+        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-xl shadow-[0_12px_40px_0_rgba(237,0,39,0.06)] border border-white/40 dark:border-gray-700/30 px-6 py-10 md:px-8 md:py-12">
           <div className="flex justify-center mb-6">
             <div className="w-20 h-20 rounded-full bg-red-100 dark:bg-red-950/40 text-red-500 flex items-center justify-center shadow-inner">
               <ShieldAlert className="w-10 h-10" />
@@ -41,7 +41,7 @@ const Unauthorized: React.FC = () => {
           <div className="flex flex-col gap-3">
             <motion.button
               onClick={() => navigate(getDashboardRoute())}
-              className="w-full py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-[16px] font-bold shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
               whileTap={{ scale: 0.98 }}
             >
               <Home className="h-4 w-4" /> Go to My Dashboard
@@ -49,7 +49,7 @@ const Unauthorized: React.FC = () => {
 
             <button
               onClick={() => navigate(-1)}
-              className="w-full py-3.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-[16px] font-bold transition-all duration-200 flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg font-bold transition-all duration-200 flex items-center justify-center gap-2 text-sm"
             >
               <ArrowLeft className="h-4 w-4" /> Go Back
             </button>

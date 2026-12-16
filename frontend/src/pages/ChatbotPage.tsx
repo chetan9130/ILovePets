@@ -50,7 +50,7 @@ const ChatbotPage = () => {
     
     toast({
       title: "Topic Selected",
-      description: `Connected to OSCPETS AI for ${topicId === 'vet' ? 'veterinary assistance' : topicId === 'nutrition' ? 'nutrition advice' : 'behavior training'}.`,
+      description: `Connected to ILovePets AI for ${topicId === 'vet' ? 'veterinary assistance' : topicId === 'nutrition' ? 'nutrition advice' : 'behavior training'}.`,
     });
   };
   
@@ -62,7 +62,7 @@ const ChatbotPage = () => {
   return (
     <>
       <Helmet>
-        <title>Chat with OSCPETS AI | OSCPETS</title>
+        <title>Chat with ILovePets AI | ILovePets</title>
       </Helmet>
       
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950">

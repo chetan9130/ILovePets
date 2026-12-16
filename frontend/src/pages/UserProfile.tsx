@@ -402,7 +402,7 @@ const UserProfile = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-white via-blue-50/20 to-sky-100/10 dark:from-gray-955 dark:via-gray-900 dark:to-blue-955/20 flex flex-col font-sans">
       <Helmet>
-        <title>My Profile | Account Settings | OSCPETS</title>
+        <title>My Profile | Account Settings | ILovePets</title>
       </Helmet>
       <Header />
       
@@ -449,7 +449,7 @@ const UserProfile = () => {
             <div className="glass-card p-3 border border-white/40 dark:border-gray-700/20 space-y-1">
               <button
                 onClick={() => setActiveSubTab("info")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "info"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -460,7 +460,7 @@ const UserProfile = () => {
               
               <button
                 onClick={() => setActiveSubTab("addresses")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "addresses"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -471,7 +471,7 @@ const UserProfile = () => {
 
               <button
                 onClick={() => setActiveSubTab("quick")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "quick"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -482,7 +482,7 @@ const UserProfile = () => {
 
               <button
                 onClick={() => setActiveSubTab("pets")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "pets"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -493,7 +493,7 @@ const UserProfile = () => {
 
               <button
                 onClick={() => setActiveSubTab("seller")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "seller"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -504,7 +504,7 @@ const UserProfile = () => {
 
               <button
                 onClick={() => setActiveSubTab("payments")}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                   activeSubTab === "payments"
                     ? "bg-white dark:bg-gray-800 text-osc-blue shadow-sm border border-gray-100/60 dark:border-gray-700/50"
                     : "text-gray-500 hover:text-osc-blue hover:bg-white/40 dark:hover:bg-gray-700/20"
@@ -516,7 +516,7 @@ const UserProfile = () => {
               <div className="pt-2 border-t border-gray-100 dark:border-gray-750/50">
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-4 py-3 rounded-[16px] text-sm font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all"
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all"
                 >
                   <LogOut size={18} /> Logout Account
                 </button>
@@ -553,7 +553,7 @@ const UserProfile = () => {
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         disabled={!isEditing}
-                        className="w-full px-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
                         required
                       />
                     </div>
@@ -565,7 +565,7 @@ const UserProfile = () => {
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         disabled={!isEditing}
-                        className="w-full px-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
                         required
                       />
                     </div>
@@ -580,7 +580,7 @@ const UserProfile = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         disabled={!isEditing}
-                        className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
+                        className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
                         required
                       />
                     </div>
@@ -595,7 +595,7 @@ const UserProfile = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         disabled={!isEditing}
-                        className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
+                        className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 disabled:bg-gray-50/50 dark:disabled:bg-gray-900/30 text-sm font-semibold"
                       />
                     </div>
                   </div>
@@ -648,7 +648,7 @@ const UserProfile = () => {
                       {addresses.map((item, idx) => (
                         <div
                           key={item._id || idx}
-                          className="p-4 rounded-[20px] bg-white/45 dark:bg-gray-900/40 border border-gray-100/80 dark:border-gray-800 shadow-sm relative flex flex-col justify-between"
+                          className="p-4 rounded-xl bg-white/45 dark:bg-gray-900/40 border border-gray-100/80 dark:border-gray-800 shadow-sm relative flex flex-col justify-between"
                         >
                           <div>
                             <span className="inline-block px-2.5 py-1 text-[10px] font-bold bg-blue-50/80 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-100/50 rounded-full mb-3 uppercase tracking-wider">
@@ -677,7 +677,7 @@ const UserProfile = () => {
                         <select
                           value={addressLabel}
                           onChange={(e) => setAddressLabel(e.target.value)}
-                          className="w-full px-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold"
                         >
                           <option value="Home">Home 🏠</option>
                           <option value="Work">Work 🏢</option>
@@ -691,7 +691,7 @@ const UserProfile = () => {
                           placeholder="House No, Apartment Name, Street, City, State - Pincode"
                           value={newAddress}
                           onChange={(e) => setNewAddress(e.target.value)}
-                          className="w-full px-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold h-24 resize-none"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold h-24 resize-none"
                           required
                         />
                       </div>
@@ -720,9 +720,9 @@ const UserProfile = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <a
                     href="/myorders"
-                    className="p-5 rounded-[20px] bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300"
+                    className="p-5 rounded-xl bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300"
                   >
-                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-[16px] text-osc-blue shrink-0">
+                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-lg text-osc-blue shrink-0">
                       <ShoppingBag size={24} />
                     </div>
                     <div>
@@ -733,9 +733,9 @@ const UserProfile = () => {
 
                   <a
                     href="/my-appointments"
-                    className="p-5 rounded-[20px] bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300"
+                    className="p-5 rounded-xl bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300"
                   >
-                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-[16px] text-osc-blue shrink-0">
+                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-lg text-osc-blue shrink-0">
                       <Calendar size={24} />
                     </div>
                     <div>
@@ -746,9 +746,9 @@ const UserProfile = () => {
 
                   <button
                     onClick={() => setActiveSubTab("pets")}
-                    className="p-5 rounded-[20px] bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300 text-left w-full focus:outline-none"
+                    className="p-5 rounded-xl bg-white/40 dark:bg-gray-900/35 border border-gray-100 dark:border-gray-800 shadow-sm flex items-center gap-4 hover:scale-[1.02] hover:bg-blue-50/20 transition-all duration-300 text-left w-full focus:outline-none"
                   >
-                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-[16px] text-osc-blue shrink-0">
+                    <div className="bg-gradient-to-tr from-blue-500/10 to-cyan-500/10 p-3.5 rounded-lg text-osc-blue shrink-0">
                       <PawPrint size={24} />
                     </div>
                     <div>
@@ -798,7 +798,7 @@ const UserProfile = () => {
                     {pets.map((pet) => (
                       <div
                         key={pet._id}
-                        className="p-5 rounded-[24px] bg-white/40 dark:bg-gray-900/35 border border-white/40 dark:border-gray-800 shadow-sm flex gap-4 hover:scale-[1.01] transition-transform duration-300 relative group"
+                        className="p-5 rounded-xl bg-white/40 dark:bg-gray-900/35 border border-white/40 dark:border-gray-800 shadow-sm flex gap-4 hover:scale-[1.01] transition-transform duration-300 relative group"
                       >
                         {/* Pet Photo */}
                         <div className="w-16 h-16 rounded-full overflow-hidden border border-gray-100 dark:border-gray-800 bg-muted shrink-0 flex items-center justify-center">
@@ -889,7 +889,7 @@ const UserProfile = () => {
                           value={shopName}
                           onChange={(e) => setShopName(e.target.value)}
                           placeholder="e.g. Happy Tails Kennel or John's Pet Care"
-                          className="w-full px-4 py-3 rounded-[16px] border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
                           required
                         />
                       </div>
@@ -902,7 +902,7 @@ const UserProfile = () => {
                             value={businessPhone}
                             onChange={(e) => setBusinessPhone(e.target.value)}
                             placeholder="10-digit mobile number"
-                            className="w-full px-4 py-3 rounded-[16px] border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
+                            className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
                             required
                           />
                         </div>
@@ -914,7 +914,7 @@ const UserProfile = () => {
                             value={businessEmail}
                             onChange={(e) => setBusinessEmail(e.target.value)}
                             placeholder="seller@example.com"
-                            className="w-full px-4 py-3 rounded-[16px] border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
+                            className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold"
                             required
                           />
                         </div>
@@ -926,7 +926,7 @@ const UserProfile = () => {
                           value={businessAddress}
                           onChange={(e) => setBusinessAddress(e.target.value)}
                           placeholder="Full address of your shop/residence"
-                          className="w-full px-4 py-3 rounded-[16px] border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold h-24 resize-none"
+                          className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 text-sm font-semibold h-24 resize-none"
                           required
                         />
                       </div>
@@ -964,25 +964,25 @@ const UserProfile = () => {
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
                         <div className="bg-blue-50/50 p-4 rounded-2xl border border-blue-100/50">
                           <span className="text-xs text-blue-600 font-bold uppercase tracking-wider block">Pets for Sale</span>
-                          <span className="text-2xl font-black text-[#002244] mt-1 block">
+                          <span className="text-2xl font-black text-[#141414] mt-1 block">
                             {pets.filter(p => p.isForSale).length}
                           </span>
                         </div>
                         <div className="bg-green-50/50 p-4 rounded-2xl border border-green-100/50">
                           <span className="text-xs text-green-600 font-bold uppercase tracking-wider block">Shop Name</span>
-                          <span className="text-sm font-extrabold text-[#002244] mt-1 block truncate">
+                          <span className="text-sm font-extrabold text-[#141414] mt-1 block truncate">
                             {user.sellerDetails?.shopName || "N/A"}
                           </span>
                         </div>
                         <div className="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100/50">
                           <span className="text-xs text-indigo-600 font-bold uppercase tracking-wider block">Sales Contact</span>
-                          <span className="text-sm font-extrabold text-[#002244] mt-1 block truncate">
+                          <span className="text-sm font-extrabold text-[#141414] mt-1 block truncate">
                             {user.sellerDetails?.businessPhone || "N/A"}
                           </span>
                         </div>
                         <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-100/50">
                           <span className="text-xs text-amber-600 font-bold uppercase tracking-wider block">Sales Email</span>
-                          <span className="text-sm font-extrabold text-[#002244] mt-1 block truncate">
+                          <span className="text-sm font-extrabold text-[#141414] mt-1 block truncate">
                             {user.sellerDetails?.businessEmail || "N/A"}
                           </span>
                         </div>
@@ -1109,7 +1109,7 @@ const UserProfile = () => {
                                 type="checkbox"
                                 checked={salePetForm.vaccinated}
                                 onChange={(e) => setSalePetForm({ ...salePetForm, vaccinated: e.target.checked })}
-                                className="rounded text-[#0066FF] focus:ring-[#0066FF] w-4 h-4"
+                                className="rounded text-[#ED0027] focus:ring-[#ED0027] w-4 h-4"
                               />
                               Vaccinated
                             </label>
@@ -1119,7 +1119,7 @@ const UserProfile = () => {
                                 type="checkbox"
                                 checked={salePetForm.dewormed}
                                 onChange={(e) => setSalePetForm({ ...salePetForm, dewormed: e.target.checked })}
-                                className="rounded text-[#0066FF] focus:ring-[#0066FF] w-4 h-4"
+                                className="rounded text-[#ED0027] focus:ring-[#ED0027] w-4 h-4"
                               />
                               Dewormed
                             </label>
@@ -1199,7 +1199,7 @@ const UserProfile = () => {
                             {pets.filter(p => p.isForSale).map((pet) => (
                               <div
                                 key={pet._id}
-                                className="p-5 rounded-[24px] bg-white/40 dark:bg-gray-900/35 border border-white/40 dark:border-gray-800 shadow-sm flex gap-4 hover:scale-[1.01] transition-transform duration-300 relative group"
+                                className="p-5 rounded-xl bg-white/40 dark:bg-gray-900/35 border border-white/40 dark:border-gray-800 shadow-sm flex gap-4 hover:scale-[1.01] transition-transform duration-300 relative group"
                               >
                                 <div className="w-16 h-16 rounded-full overflow-hidden border border-gray-100 dark:border-gray-800 bg-muted shrink-0 flex items-center justify-center">
                                   {pet.photo ? (

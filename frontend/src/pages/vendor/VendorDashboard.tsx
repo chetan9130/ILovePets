@@ -226,7 +226,7 @@ const VendorDashboard: React.FC = () => {
   return (
     <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
       <Helmet>
-        <title>Merchant Portal | OSCPETS Vendor</title>
+        <title>Merchant Portal | ILovePets Vendor</title>
       </Helmet>
 
       <aside className="w-72 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between shrink-0 sticky top-0 h-screen z-30 transition-all">
@@ -239,7 +239,7 @@ const VendorDashboard: React.FC = () => {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-base tracking-tight font-sora text-slate-900 dark:text-white">
-                    {vendor?.shopName || "OSCPETS"}
+                    {vendor?.shopName || "ILovePets"}
                   </span>
                 </div>
                 <div className="flex items-center gap-1">

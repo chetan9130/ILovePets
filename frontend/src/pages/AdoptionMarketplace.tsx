@@ -143,7 +143,7 @@ const AdoptionMarketplace = () => {
           contact: user?.phone || "",
           email: user?.email || "",
         },
-        theme: { color: "#2563EB" },
+        theme: { color: "#ED0027" },
         handler: async (response) => {
           try {
             await axios.post("/payments/verify", {
@@ -174,7 +174,7 @@ const AdoptionMarketplace = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-white via-blue-50/10 to-sky-100/5 dark:from-gray-955 dark:via-gray-900 dark:to-blue-955/10 flex flex-col font-sans">
       <Helmet>
-        <title>Pet Adoption & Sale Marketplace | OSCPETS</title>
+        <title>Pet Adoption & Sale Marketplace | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -190,7 +190,7 @@ const AdoptionMarketplace = () => {
         <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-150 dark:border-gray-800 p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-bl-full" />
           <div className="space-y-2 text-left">
-            <h1 className="text-3xl md:text-4xl font-extrabold font-sora text-[#002244] dark:text-white leading-tight">
+            <h1 className="text-3xl md:text-4xl font-extrabold font-sora text-[#141414] dark:text-white leading-tight">
               Pet Marketplace & Adoption
             </h1>
             <p className="text-gray-500 dark:text-gray-400 text-sm max-w-xl font-medium">
@@ -201,7 +201,7 @@ const AdoptionMarketplace = () => {
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0 z-10">
             <Link
               to="/userprofile?tab=seller"
-              className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold text-xs px-5 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-1.5"
+              className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold text-xs px-5 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-1.5"
             >
               <DollarSign size={14} /> Sell a Pet
             </Link>
@@ -261,8 +261,8 @@ const AdoptionMarketplace = () => {
                   onClick={() => setSelectedType(type)}
                   className={`px-5 py-2 rounded-full text-xs font-bold transition-all shadow-sm border shrink-0 ${
                     isActive
-                      ? "bg-[#0066FF] border-[#0066FF] text-white"
-                      : "bg-white dark:bg-gray-800 border-gray-150 dark:border-gray-700 text-gray-500 hover:text-[#0066FF]"
+                      ? "bg-[#ED0027] border-[#ED0027] text-white"
+                      : "bg-white dark:bg-gray-800 border-gray-150 dark:border-gray-700 text-gray-500 hover:text-[#ED0027]"
                   }`}
                 >
                   {type}
@@ -278,7 +278,7 @@ const AdoptionMarketplace = () => {
             {[...Array(8)].map((_, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-gray-900 rounded-[28px] border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 animate-pulse h-[380px]"
+                className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 animate-pulse h-[380px]"
               >
                 <div className="h-44 bg-slate-100 dark:bg-gray-800 rounded-2xl w-full" />
                 <div className="space-y-2">
@@ -290,10 +290,10 @@ const AdoptionMarketplace = () => {
             ))}
           </div>
         ) : filteredPets.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 p-16 text-center rounded-[28px] max-w-lg mx-auto space-y-4 shadow-sm">
+          <div className="bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 p-16 text-center rounded-xl max-w-lg mx-auto space-y-4 shadow-sm">
             <PawPrint className="w-16 h-16 mx-auto text-gray-305 dark:text-gray-700 animate-pulse" />
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-[#002244] dark:text-white">No Listings Found</h3>
+              <h3 className="text-lg font-black text-[#141414] dark:text-white">No Listings Found</h3>
               <p className="text-sm text-gray-500 font-semibold">We couldn't find any pets matching your criteria.</p>
             </div>
           </div>
@@ -302,7 +302,7 @@ const AdoptionMarketplace = () => {
             {filteredPets.map((pet) => (
               <div
                 key={pet._id}
-                className="group bg-white dark:bg-gray-900 rounded-[28px] border border-gray-150 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-300 relative h-[400px] text-left"
+                className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-150 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-300 relative h-[400px] text-left"
               >
                 <div>
                   {/* Category Badges */}
@@ -329,7 +329,7 @@ const AdoptionMarketplace = () => {
 
                   {/* Card Body */}
                   <div className="p-5 space-y-2">
-                    <h3 className="font-extrabold text-[#002244] dark:text-white text-[16px] font-sora truncate group-hover:text-[#0066FF] transition-colors leading-tight">
+                    <h3 className="font-extrabold text-[#141414] dark:text-white text-[16px] font-sora truncate group-hover:text-[#ED0027] transition-colors leading-tight">
                       {pet.name}
                     </h3>
                     <p className="text-gray-400 text-xs font-bold uppercase tracking-wider">
@@ -350,14 +350,14 @@ const AdoptionMarketplace = () => {
                 {/* Footer price / action */}
                 <div className="p-5 pt-0 space-y-4">
                   <div className="flex justify-between items-center border-t border-gray-50 dark:border-gray-800 pt-3">
-                    <span className="text-lg font-black text-[#002244] dark:text-white font-sora">
+                    <span className="text-lg font-black text-[#141414] dark:text-white font-sora">
                       {pet.isForSale ? `₹${pet.price.toLocaleString()}` : "Free"}
                     </span>
                     <button
                       onClick={() => handleOpenContactModal(pet)}
                       className={`py-2 px-4 rounded-xl text-xs font-extrabold transition-all shadow-md ${
                         pet.isForSale
-                          ? "bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-blue-500/10"
+                          ? "bg-[#ED0027] hover:bg-[#C8001F] text-white shadow-blue-500/10"
                           : "bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-500/10"
                       }`}
                     >
@@ -380,7 +380,7 @@ const AdoptionMarketplace = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 rounded-[28px] max-w-md w-full overflow-hidden shadow-2xl relative text-left"
+              className="bg-white dark:bg-gray-900 border border-gray-150 dark:border-gray-800 rounded-xl max-w-md w-full overflow-hidden shadow-2xl relative text-left"
             >
               {/* Top Banner */}
               <div className="bg-gradient-to-r from-blue-650 to-indigo-650 p-6 text-white relative">
@@ -415,13 +415,13 @@ const AdoptionMarketplace = () => {
                   <div className="space-y-5">
                     {/* Seller Type / Header */}
                     <div className="p-4 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100/50 dark:border-blue-900/30 flex gap-3.5 items-center">
-                      <div className="w-10 h-10 rounded-full bg-[#0066FF] text-white flex items-center justify-center font-bold font-sora uppercase">
+                      <div className="w-10 h-10 rounded-full bg-[#ED0027] text-white flex items-center justify-center font-bold font-sora uppercase">
                         {ownerDetails.isSeller
                           ? (ownerDetails.sellerDetails?.shopName?.charAt(0) || "S").toUpperCase()
                           : (ownerDetails.firstName?.charAt(0) || "O").toUpperCase()}
                       </div>
                       <div>
-                        <h4 className="font-extrabold text-sm text-[#002244] dark:text-white font-sora">
+                        <h4 className="font-extrabold text-sm text-[#141414] dark:text-white font-sora">
                           {ownerDetails.isSeller
                             ? ownerDetails.sellerDetails?.shopName
                             : `${ownerDetails.firstName} ${ownerDetails.lastName}`}
@@ -436,13 +436,13 @@ const AdoptionMarketplace = () => {
                     <div className="space-y-3.5">
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-slate-100 dark:bg-gray-800 text-gray-500 rounded-xl shrink-0">
-                          <Phone size={16} className="text-[#0066FF]" />
+                          <Phone size={16} className="text-[#ED0027]" />
                         </div>
                         <div>
                           <span className="block text-[10px] text-gray-400 font-bold uppercase tracking-wider">Phone Number</span>
                           <a
                             href={`tel:${ownerDetails.isSeller ? ownerDetails.sellerDetails?.businessPhone : ownerDetails.phone}`}
-                            className="text-sm font-extrabold text-[#0066FF] hover:underline"
+                            className="text-sm font-extrabold text-[#ED0027] hover:underline"
                           >
                             {ownerDetails.isSeller ? ownerDetails.sellerDetails?.businessPhone : ownerDetails.phone}
                           </a>
@@ -451,13 +451,13 @@ const AdoptionMarketplace = () => {
 
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-slate-100 dark:bg-gray-800 text-gray-500 rounded-xl shrink-0">
-                          <Mail size={16} className="text-[#0066FF]" />
+                          <Mail size={16} className="text-[#ED0027]" />
                         </div>
                         <div>
                           <span className="block text-[10px] text-gray-400 font-bold uppercase tracking-wider">Email Address</span>
                           <a
                             href={`mailto:${ownerDetails.isSeller ? ownerDetails.sellerDetails?.businessEmail : ownerDetails.email}`}
-                            className="text-sm font-extrabold text-[#0066FF] hover:underline"
+                            className="text-sm font-extrabold text-[#ED0027] hover:underline"
                           >
                             {ownerDetails.isSeller ? ownerDetails.sellerDetails?.businessEmail : ownerDetails.email}
                           </a>
@@ -466,7 +466,7 @@ const AdoptionMarketplace = () => {
 
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-slate-100 dark:bg-gray-800 text-gray-500 rounded-xl shrink-0">
-                          <MapPin size={16} className="text-[#0066FF]" />
+                          <MapPin size={16} className="text-[#ED0027]" />
                         </div>
                         <div>
                           <span className="block text-[10px] text-gray-400 font-bold uppercase tracking-wider">Address / Location</span>

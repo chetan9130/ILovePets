@@ -1,42 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;550;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:wght@600;700;800&display=swap');
 @import "locomotive-scroll/dist/locomotive-scroll.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
+/* =========================================================
+   ILovePets theme
+   Red #ED0027 · Ink #141414 · Canvas #F5F5F3 · Cream #F9F6EE
+   Barlow (body) + Barlow Condensed (headings)
+   ========================================================= */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 8%;
 
-    --primary: 210 100% 59%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 350 100% 46%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 60 9% 96%;
+    --secondary-foreground: 0 0% 8%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 60 9% 96%;
+    --muted-foreground: 0 0% 32%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 355 100% 97%;
+    --accent-foreground: 350 100% 40%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 350 100% 46%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 91%;
+    --input: 0 0% 82%;
+    --ring: 350 100% 46%;
 
-    --radius: 1rem;
+    --radius: 0.45rem;
+
+    --ilp-red: #ed0027;
+    --ilp-red-dark: #c8001f;
+    --ilp-ink: #141414;
+    --ilp-line: #e8e8e8;
+    --ilp-yellow: #ffd05c;
+    --ilp-cream: #f9f6ee;
+    --ilp-canvas: #f5f5f3;
   }
 
   * {
@@ -49,57 +61,113 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased overflow-x-hidden font-sans bg-gradient-to-tr from-white via-blue-50/20 to-sky-100/10 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 min-h-screen;
+    @apply bg-canvas text-ink antialiased overflow-x-hidden font-sans min-h-screen;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.01em;
+  }
+
+  h2, h3, h4 {
+    font-family: "Barlow Condensed", Barlow, sans-serif;
+  }
+
+  ::selection {
+    background: #ffc5cb;
+    color: #141414;
   }
 }
 
 @layer components {
+  /* ---------- Layout ---------- */
+  .ilp-shell {
+    @apply max-w-[1680px] mx-auto bg-white;
+  }
+
+  .ilp-container {
+    @apply max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8;
+  }
+
   .container-custom {
     @apply max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12;
   }
-  
+
   .section-padding {
-    @apply py-12 sm:py-16 md:py-20 lg:py-24;
+    @apply py-10 sm:py-14 md:py-16;
   }
-  
-  .glass-card {
-    @apply bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl border border-white/30 dark:border-gray-700/20 rounded-[24px] shadow-[0_8px_32px_0_rgba(59,130,246,0.03)];
+
+  /* ---------- Buttons ---------- */
+  .ilp-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[5px] bg-brand-600 px-5 py-2.5 font-bold text-white
+           transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
   }
-  
-  .glass-card-hover {
-    @apply transition-all duration-300 hover:bg-white/85 dark:hover:bg-gray-800/85 hover:shadow-[0_12px_40px_0_rgba(59,130,246,0.06)] hover:-translate-y-0.5;
+
+  .ilp-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-[5px] border-[1.5px] border-brand-600 bg-white px-5 py-2.5 font-bold text-ink
+           transition hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+
+  .ilp-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-[5px] bg-cta px-3 py-2 font-bold text-cta-foreground
+           transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink;
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-osc-blue to-osc-cyan text-white px-5 sm:px-6 py-2.5 sm:py-3.5 rounded-full font-bold
-           shadow-md shadow-blue-500/10 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/15 hover:opacity-95
-           focus:outline-none focus:ring-2 focus:ring-osc-blue focus:ring-opacity-50;
+    @apply ilp-btn;
   }
 
   .btn-secondary {
-    @apply bg-white dark:bg-gray-800 text-osc-blue border border-osc-blue/20 dark:border-gray-700/50 px-5 sm:px-6 py-2.5 sm:py-3.5 rounded-full font-bold
-           shadow-sm transition-all duration-300 hover:shadow-md hover:bg-osc-pale-blue/30 dark:hover:bg-gray-700/30
-           focus:outline-none focus:ring-2 focus:ring-osc-blue focus:ring-opacity-50;
+    @apply ilp-btn-outline;
+  }
+
+  /* ---------- Surfaces ---------- */
+  .ilp-panel {
+    @apply rounded-[7px] border border-line bg-white overflow-hidden;
+  }
+
+  .ilp-card {
+    @apply relative overflow-hidden rounded-md border border-[#ededed] bg-white transition hover:shadow-[0_6px_20px_rgba(20,20,20,0.08)];
+  }
+
+  .ilp-badge {
+    @apply inline-block rounded-[3px] bg-brand-600 px-1.5 py-0.5 text-xs font-bold leading-tight text-white;
+  }
+
+  .glass-card {
+    @apply bg-white border border-line rounded-[7px] shadow-[0_2px_10px_rgba(20,20,20,0.04)];
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-[0_8px_24px_rgba(20,20,20,0.08)] hover:-translate-y-0.5;
+  }
+
+  /* ---------- Type ---------- */
+  .ilp-display {
+    @apply font-sans font-extrabold tracking-[-0.045em] leading-[0.92];
+  }
+
+  .ilp-heading {
+    @apply font-display font-bold leading-[1.05] text-ink;
   }
 
   .heading-xl {
-    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sora font-bold tracking-tight text-osc-slate dark:text-white;
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-ink dark:text-white;
   }
 
   .heading-lg {
-    @apply text-2xl sm:text-3xl md:text-4xl font-sora font-bold tracking-tight text-osc-slate dark:text-white;
+    @apply text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-ink dark:text-white;
   }
 
   .heading-md {
-    @apply text-xl sm:text-2xl md:text-3xl font-sora font-bold tracking-tight text-osc-slate dark:text-white;
+    @apply text-xl sm:text-2xl md:text-3xl font-display font-bold tracking-tight text-ink dark:text-white;
+  }
+
+  .section-label {
+    @apply inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider bg-brand-50 text-brand-600 rounded-[4px] mb-4;
   }
 
   .animated-element {
     @apply opacity-0;
-  }
-
-  .section-label {
-    @apply inline-block px-3 py-1 text-xs font-medium bg-osc-pale-blue text-osc-blue rounded-full mb-4;
   }
 
   .feature-card {
@@ -107,10 +175,10 @@
   }
 
   .feature-icon-container {
-    @apply flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full mb-4 bg-osc-pale-blue text-osc-blue;
+    @apply flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full mb-4 bg-brand-50 text-brand-600;
   }
 
-  /* ... keep existing code (timeline, testimonial, and faq related classes) */
+  /* ---------- Timeline / testimonials / FAQ ---------- */
   .timeline {
     @apply relative;
   }
@@ -126,7 +194,7 @@
 
   .timeline-item::before {
     content: '';
-    @apply absolute w-3 h-3 bg-osc-blue rounded-full mt-1.5 z-10;
+    @apply absolute w-3 h-3 bg-brand-600 rounded-full mt-1.5 z-10;
     left: 50%;
     transform: translateX(-50%);
     border: 2px solid white;
@@ -159,11 +227,11 @@
   }
 
   .faq-item {
-    @apply mb-4 border-b border-gray-200 pb-4;
+    @apply mb-4 border-b border-line pb-4;
   }
 
   .faq-question {
-    @apply flex items-center justify-between text-lg font-medium cursor-pointer;
+    @apply flex items-center justify-between text-lg font-semibold cursor-pointer;
   }
 
   .faq-answer {
@@ -173,13 +241,11 @@
   .parallax-container {
     @apply relative overflow-hidden;
   }
-  
-  /* Animation for slide up effect */
+
   .animate-slide-up {
     animation: slideUp 0.6s ease-out forwards;
   }
 
-  /* Animation for fade in effect */
   .animate-fade-in {
     animation: fadeIn 0.5s ease-out forwards;
   }
@@ -203,23 +269,22 @@
       opacity: 1;
     }
   }
-  
-  /* Define bg-osc-gray class if not already defined */
+
   .bg-osc-gray {
-    background-color: #f8f9fa;
+    background-color: #f5f5f3;
   }
 
-  /* Chat interface specific styles */
+  /* ---------- Chat ---------- */
   .chat-message {
     @apply max-w-[85%] md:max-w-[75%] p-3 rounded-lg;
   }
 
   .chat-message-user {
-    @apply bg-osc-blue text-white ml-auto rounded-tr-none;
+    @apply bg-brand-600 text-white ml-auto rounded-tr-none;
   }
 
   .chat-message-ai {
-    @apply bg-white border border-gray-200 shadow-sm rounded-tl-none;
+    @apply bg-white border border-line shadow-sm rounded-tl-none;
   }
 
   .chat-avatar {
@@ -227,7 +292,7 @@
   }
 
   .chat-avatar-ai {
-    @apply bg-osc-pale-blue text-osc-blue;
+    @apply bg-brand-50 text-brand-600;
   }
 
   .chat-avatar-user {
@@ -235,66 +300,116 @@
   }
 }
 
-/* Responsive utilities */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-  
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
+
   .responsive-padding {
     @apply px-4 sm:px-6 md:px-8;
   }
-  
+
   .responsive-container {
     @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Floating Paw Print Animations */
   @keyframes pawFloat1 {
-    0%, 100% {
-      transform: translateY(0) rotate(0deg) scale(1);
-    }
-    50% {
-      transform: translateY(-20px) rotate(6deg) scale(1.08);
-    }
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-20px) rotate(6deg) scale(1.08); }
   }
 
   @keyframes pawFloat2 {
-    0%, 100% {
-      transform: translateY(0) rotate(0deg) scale(0.95);
-    }
-    50% {
-      transform: translateY(-15px) rotate(-8deg) scale(1.02);
-    }
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(0.95); }
+    50% { transform: translateY(-15px) rotate(-8deg) scale(1.02); }
   }
 
   @keyframes pawFloat3 {
-    0%, 100% {
-      transform: translateY(0) rotate(0deg) scale(1.05);
-    }
-    50% {
-      transform: translateY(-25px) rotate(12deg) scale(0.98);
-    }
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1.05); }
+    50% { transform: translateY(-25px) rotate(12deg) scale(0.98); }
   }
 
-  .animate-paw-1 {
-    animation: pawFloat1 8s ease-in-out infinite;
-  }
+  .animate-paw-1 { animation: pawFloat1 8s ease-in-out infinite; }
+  .animate-paw-2 { animation: pawFloat2 11s ease-in-out infinite; }
+  .animate-paw-3 { animation: pawFloat3 9.5s ease-in-out infinite; }
+}
 
-  .animate-paw-2 {
-    animation: pawFloat2 11s ease-in-out infinite;
-  }
+/* ---------- Utility-bar play lane: pixel sprites (PetPlayLane.tsx, /public/sprites) ---------- */
+.spr { image-rendering: pixelated; background-repeat: no-repeat; transform-origin: bottom left; }
+.spr-dog-run  { width: 29px; height: 18px; transform: scale(1.5); background-image: url(/sprites/shepherd-run.png);  animation: spr-run .5s steps(5) infinite; }
+.spr-dog-bark { width: 29px; height: 18px; transform: scale(1.5); background-image: url(/sprites/shepherd-bark.png); animation: spr-bark .42s steps(3) infinite; }
+/* cat: 22x16 cells, shown at 1.5x; each state is visible only in its slice of the 16s loop */
+.spr-cat-idle, .spr-cat-sit, .spr-cat-run, .spr-cat-walk { width: 22px; height: 16px; transform: scale(1.5); opacity: 0; }
+.spr-cat-idle { background-image: url(/sprites/cat-idle.png); animation: spr-cat4 1s steps(4) infinite, ilp-vis-cat-idle 16s linear infinite; }
+.spr-cat-sit  { background-image: url(/sprites/cat-sit.png);  animation: ilp-vis-cat-sit 16s linear infinite; }
+.spr-cat-run  { background-image: url(/sprites/cat-run.png);  animation: spr-cat6 .45s steps(6) infinite, ilp-vis-cat-run 16s linear infinite; }
+.spr-cat-walk { background-image: url(/sprites/cat-walk.png); animation: spr-cat6 .75s steps(6) infinite, ilp-vis-cat-walk 16s linear infinite; }
+@keyframes spr-cat4 { to { background-position: -88px 0; } }
+@keyframes spr-cat6 { to { background-position: -132px 0; } }
 
-  .animate-paw-3 {
-    animation: pawFloat3 9.5s ease-in-out infinite;
-  }
+.ilp-cat-pos  { right: 8px; animation: ilp-cat-pos 16s linear infinite; }
+.ilp-cat-face { animation: ilp-cat-face 16s linear infinite; }
+.ilp-cat-hop  { animation: ilp-cat-hop 16s ease-out infinite; }
+
+/* home (right) → bark scares it off the left edge → hidden → strolls back in from the right edge.
+   The lane clips overflow, so the cat is out of sight between 70% and 80%. */
+@keyframes ilp-cat-pos {
+  0%, 54%   { right: 8px; opacity: 1; }
+  70%       { right: calc(100% + 40px); opacity: 1; }
+  70.1%     { right: calc(100% + 40px); opacity: 0; }
+  70.2%     { right: -40px; opacity: 0; }
+  70.3%, 80% { right: -40px; opacity: 1; }
+  100%      { right: 8px; opacity: 1; }
+}
+/* the sprite faces left, which is the way it runs off and walks back in */
+@keyframes ilp-cat-face { 0%, 100% { transform: none; } }
+/* two startled jumps while the dog barks */
+@keyframes ilp-cat-hop {
+  0%, 46%, 49%, 50%, 53%, 100% { transform: translateY(0); }
+  47.5% { transform: translateY(-8px); }
+  51.5% { transform: translateY(-6px); }
+}
+@keyframes ilp-vis-cat-idle { 0%, 37.9% { opacity: 1; } 38%, 45.9% { opacity: 0; } 46%, 53.9% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes ilp-vis-cat-sit  { 0%, 37.9% { opacity: 0; } 38%, 45.9% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes ilp-vis-cat-run  { 0%, 53.9% { opacity: 0; } 54%, 70.1% { opacity: 1; } 70.2%, 100% { opacity: 0; } }
+@keyframes ilp-vis-cat-walk { 0%, 70.1% { opacity: 0; } 70.2%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
+.spr-ball { width: 8px;  height: 8px;  transform: scale(1.25); background-image: url(/sprites/ball.png); animation: spr-ball .24s steps(2) infinite; }
+@keyframes spr-run  { to { background-position: -145px 0; } }
+@keyframes spr-bark { to { background-position: -87px 0; } }
+@keyframes spr-ball { to { background-position: -16px 0; } }
+
+.ilp-runner { left: 1%; animation: ilp-run 16s ease-in-out infinite; }
+.ilp-flip   { animation: ilp-face 16s linear infinite; }
+.ilp-ball   { animation: ilp-bounce .45s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.ilp-show-run  { animation: spr-run .5s steps(5) infinite, ilp-vis-run 16s linear infinite; }
+.ilp-show-bark { animation: spr-bark .42s steps(3) infinite, ilp-vis-bark 16s linear infinite; }
+
+@keyframes ilp-run {
+  0%   { left: 1%; }
+  46%  { left: calc(100% - 112px); }
+  54%  { left: calc(100% - 112px); }
+  100% { left: 1%; }
+}
+/* mirrored (facing right) on the way out and while barking at the cat, natural on the way back */
+@keyframes ilp-face {
+  0%, 53.9% { transform: scaleX(-1); }
+  54%, 100% { transform: scaleX(1); }
+}
+@keyframes ilp-vis-run  { 0%, 45.9% { opacity: 1; } 46%, 53.9% { opacity: 0; } 54%, 100% { opacity: 1; } }
+@keyframes ilp-vis-bark { 0%, 45.9% { opacity: 0; } 46%, 53.9% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes ilp-bounce { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ilp-runner, .ilp-flip, .ilp-ball, .spr-ball, .ilp-show-run,
+  .ilp-cat-pos, .ilp-cat-face, .ilp-cat-hop, .spr-cat-run, .spr-cat-walk, .spr-cat-idle { animation: none; }
+  .spr-cat-sit { animation: none; opacity: 1; }
+  .ilp-show-bark { animation: none; opacity: 0; }
 }

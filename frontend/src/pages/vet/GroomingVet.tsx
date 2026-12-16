@@ -38,7 +38,7 @@ const VetsOnly = () => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col font-sans">
       <Helmet>
-        <title>Find a Vet | Veterinary Doctors | OSCPETS</title>
+        <title>Find a Vet | Veterinary Doctors | ILovePets</title>
       </Helmet>
       <Header />
       

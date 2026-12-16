@@ -6,7 +6,7 @@ import { toast } from "sonner";
 const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY || undefined;
 
 /**
- * Register FCM token with OSCPETS backend
+ * Register FCM token with ILovePets backend
  */
 export const registerDeviceTokenWithBackend = async (token: string): Promise<boolean> => {
   try {
@@ -89,7 +89,7 @@ export const initWebPushNotifications = async (): Promise<string | null> => {
       // 5. Setup Foreground Message Handler
       onMessage(messaging, (payload: MessagePayload) => {
         console.log("🔔 [FCM Foreground Message Received]:", payload);
-        const title = payload.notification?.title || payload.data?.title || "OSCPETS Notification";
+        const title = payload.notification?.title || payload.data?.title || "ILovePets Notification";
         const body = payload.notification?.body || payload.data?.message || "";
         const route = payload.data?.route || "/myorders";
 

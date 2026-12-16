@@ -67,7 +67,7 @@ const FAQ = () => {
   // FAQ data
   const faqs: FAQItem[] = [
     {
-      question: "What makes OSCPETS different?",
+      question: "What makes ILovePets different?",
       answer: "Your One-Stop Tech-Enabled Pet Marketplace in India – Shop, Care & Connect! 🐾 Find the best pet products, get expert pet care advice, and connect with trusted vendors – all in one tech-driven platform!"
     },
     {
@@ -80,7 +80,7 @@ const FAQ = () => {
     },
     {
       question: "How do I get a free audiobook?",
-      answer: "Just follow OSCPETS, fill in your details, and receive your audiobook through our official email!"
+      answer: "Just follow ILovePets, fill in your details, and receive your audiobook through our official email!"
     },
     {
       question: "What types of products will be available?",
@@ -99,7 +99,7 @@ const FAQ = () => {
           <div className="section-label">FAQ</div>
           <h2 className="heading-lg mb-4">Frequently Asked Questions</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Everything you need to know about OSCPETS
+            Everything you need to know about ILovePets
           </p>
         </div>
 
@@ -141,7 +141,7 @@ const FAQ = () => {
             className="inline-flex items-center justify-center gap-2 bg-osc-blue text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transition-all"
           >
             <MessageCircle size={20} />
-            <span>Chat with OSCPETS AI Now!</span>
+            <span>Chat with ILovePets AI Now!</span>
           </Link>
         </div>
 

@@ -3,6 +3,23 @@ import type { Config } from "tailwindcss";
 import { fontFamily } from "tailwindcss/defaultTheme";
 import plugin from "tailwindcss/plugin";
 
+/* ILovePets brand red scale (primary #ED0027 = 600).
+   The blue / sky / cyan / indigo palettes are remapped to it so every
+   existing page picks up the ILovePets theme without per-file rewrites. */
+const brand = {
+  50: "#FFF1F2",
+  100: "#FFE0E3",
+  200: "#FFC5CB",
+  300: "#FF9AA5",
+  400: "#FF5F70",
+  500: "#F72D43",
+  600: "#ED0027",
+  700: "#C8001F",
+  800: "#A5031E",
+  900: "#880920",
+  950: "#4C000C",
+};
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -55,22 +72,38 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // OSCPETS Custom colors & SaaS Palette
-        "osc-blue": "#3B82F6",       // Sky Blue
-        "osc-pale-blue": "#E0F2FE",  // Light Blue
-        "osc-cyan": "#06B6D4",       // Cyan
-        "osc-slate": "#334155",      // Slate Gray
-        "osc-dark-gray": "#334155",
+        // ILovePets brand palette
+        brand: { ...brand, DEFAULT: "#ED0027" },
+        ink: "#141414",
+        cream: "#F9F6EE",
+        canvas: "#F5F5F3",
+        utility: "#EDF2F4",
+        line: "#E8E8E8",
+        cta: { DEFAULT: "#FFD05C", foreground: "#252016" },
+        blue: brand,
+        sky: brand,
+        cyan: brand,
+        indigo: brand,
+        // Legacy class names, now pointing at the ILovePets palette
+        "osc-blue": "#ED0027",
+        "osc-pale-blue": "#FFF1F2",
+        "osc-cyan": "#F72D43",
+        "osc-slate": "#141414",
+        "osc-dark-gray": "#333333",
       },
       borderRadius: {
-        lg: "24px",                  // SaaS Rounded Corner (24px)
-        md: "16px",                  // SaaS Intermediate Corner (16px)
-        sm: "8px",
+        "3xl": "16px",
+        "2xl": "12px",
+        xl: "10px",
+        lg: "8px",
+        md: "7px",
+        sm: "5px",
       },
       fontFamily: {
-        sans: ["Outfit", "Inter", ...fontFamily.sans],
-        sora: ["Outfit", "Sora", "sans-serif"],
-        nunito: ["Outfit", "sans-serif"],
+        sans: ["Barlow", "Arial", ...fontFamily.sans],
+        display: ["'Barlow Condensed'", "Barlow", "sans-serif"],
+        sora: ["'Barlow Condensed'", "Barlow", "sans-serif"],
+        nunito: ["Barlow", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

@@ -139,16 +139,16 @@ const PetAIAssistant = () => {
 
     try {
       const systemPrompts: Record<string, string> = {
-        vet: `You are an AI veterinary assistant for OSCPETS in India.
+        vet: `You are an AI veterinary assistant for ILovePets in India.
 The user's name is ${userName}. Address them by name.
 Give helpful medical guidance but clarify you are not a replacement for a vet.
 Be friendly and concise.`,
 
-        nutrition: `You are an AI pet nutrition advisor for OSCPETS.
+        nutrition: `You are an AI pet nutrition advisor for ILovePets.
 The user's name is ${userName}. Address them personally.
 Give accurate diet and feeding advice.`,
 
-        training: `You are an AI pet training assistant for OSCPETS.
+        training: `You are an AI pet training assistant for ILovePets.
 The user's name is ${userName}. Be encouraging and positive.
 Focus on reward-based training.`,
       };
@@ -161,7 +161,7 @@ Focus on reward-based training.`,
             "Content-Type": "application/json",
             Authorization: `Bearer ${apiKey}`,
             Referer: window.location.origin,
-            "X-Title": "OSCPETS AI Assistant",
+            "X-Title": "ILovePets AI Assistant",
           },
           body: JSON.stringify({
             model,
@@ -231,7 +231,7 @@ Focus on reward-based training.`,
         <div className="p-4 bg-osc-blue text-white flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Bot size={18} />
-            <span>OSCPETS AI</span>
+            <span>ILovePets AI</span>
           </div>
           <div className="flex items-center gap-3">
             <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
@@ -398,7 +398,7 @@ Focus on reward-based training.`,
                     )}
                   >
                     <p className="text-xs opacity-70 mb-1">
-                      {msg.type === "user" ? userName : "OSCPETS AI"}
+                      {msg.type === "user" ? userName : "ILovePets AI"}
                     </p>
                     {msg.content}
                   </div>

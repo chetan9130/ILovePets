@@ -62,7 +62,7 @@ const TopicSelection = ({ onSelectTopic }: TopicSelectionProps) => {
           
           <Badge className="bg-sky-100 hover:bg-sky-100 text-sky-600 border-none font-bold py-1 px-3 rounded-full flex items-center gap-1.5 w-fit">
             <Sparkles size={11} className="fill-sky-500 text-sky-500 animate-pulse" />
-            OSCPETS AI Smart Assistant • Live & Free
+            ILovePets AI Smart Assistant • Live & Free
           </Badge>
           
           <h1 className="text-2xl md:text-3xl font-black font-sora text-slate-900 flex items-center gap-2 mt-1">
@@ -106,7 +106,7 @@ const TopicSelection = ({ onSelectTopic }: TopicSelectionProps) => {
               {/* Action */}
               <Button
                 onClick={() => onSelectTopic(type.id)}
-                className="w-full bg-slate-950 hover:bg-sky-500 text-white font-extrabold text-[10px] uppercase tracking-wider py-2 rounded-xl transition duration-200 mt-2"
+                className="ilp-btn w-full mt-2 py-2.5 text-sm"
               >
                 Start Chatting
               </Button>
@@ -116,7 +116,7 @@ const TopicSelection = ({ onSelectTopic }: TopicSelectionProps) => {
       </div>
 
       {/* Suggested prompts area */}
-      <Card className="rounded-[28px] border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md p-6">
+      <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md p-6">
         <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
           <HelpCircle className="text-sky-500" size={16} />
           <h3 className="font-extrabold text-slate-850 text-sm font-sora">Popular Questions & Quick Assist</h3>

@@ -127,7 +127,7 @@ const NotificationsPage: React.FC = () => {
         <Header />
         <main className="flex-1 flex items-center justify-center p-6">
           <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-xl max-w-md text-center border border-gray-100 dark:border-gray-700">
-            <Bell className="w-12 h-12 text-[#0066FF] mx-auto mb-4 stroke-[1.5]" />
+            <Bell className="w-12 h-12 text-[#ED0027] mx-auto mb-4 stroke-[1.5]" />
             <h2 className="text-xl font-extrabold text-gray-900 dark:text-white mb-2">
               Sign In to View Notifications
             </h2>
@@ -136,7 +136,7 @@ const NotificationsPage: React.FC = () => {
             </p>
             <button
               onClick={() => navigate("/login")}
-              className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold py-3 rounded-xl transition-all shadow-md"
+              className="w-full bg-[#ED0027] hover:bg-[#C8001F] text-white font-bold py-3 rounded-xl transition-all shadow-md"
             >
               Go to Login
             </button>
@@ -156,7 +156,7 @@ const NotificationsPage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-[#0066FF] dark:text-blue-400 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-[#ED0027] dark:text-blue-400 flex items-center justify-center">
                 <Bell className="w-5 h-5" />
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
@@ -181,7 +181,7 @@ const NotificationsPage: React.FC = () => {
             {activeView === "notifications" && unreadCount > 0 && (
               <button
                 onClick={() => markAllAsRead()}
-                className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-blue-50 text-[#0066FF] hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 transition-all"
+                className="flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-blue-50 text-[#ED0027] hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 transition-all"
               >
                 <CheckCheck size={15} />
                 Mark all read
@@ -208,10 +208,10 @@ const NotificationsPage: React.FC = () => {
           /* Preferences Panel */
           <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 dark:border-gray-800 max-w-3xl mx-auto animate-in fade-in-50">
             <div className="flex items-center gap-3 pb-6 border-b border-gray-100 dark:border-gray-800">
-              <Settings className="w-6 h-6 text-[#0066FF]" />
+              <Settings className="w-6 h-6 text-[#ED0027]" />
               <div>
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white">Notification Preferences</h2>
-                <p className="text-xs text-gray-500">Choose how and when OSCPETS sends you alerts.</p>
+                <p className="text-xs text-gray-500">Choose how and when ILovePets sends you alerts.</p>
               </div>
             </div>
 
@@ -229,7 +229,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.orderNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, orderNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
 
@@ -242,7 +242,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.appointmentNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, appointmentNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
 
@@ -255,7 +255,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.meetingReminders !== false}
                     onChange={(e) => updatePreferences({ ...preferences, meetingReminders: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
 
@@ -268,7 +268,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.adoptionNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, adoptionNotifications: e.target.checked, breedingNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
               </div>
@@ -289,7 +289,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.emailNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, emailNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
 
@@ -298,14 +298,14 @@ const NotificationsPage: React.FC = () => {
                     <Smartphone className="w-5 h-5 text-gray-400" />
                     <div>
                       <span className="text-sm font-bold text-gray-900 dark:text-white block">Mobile Push Notifications</span>
-                      <span className="text-xs text-gray-500">Instant device alerts via OSCPETS mobile app</span>
+                      <span className="text-xs text-gray-500">Instant device alerts via ILovePets mobile app</span>
                     </div>
                   </div>
                   <input
                     type="checkbox"
                     checked={preferences.pushNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, pushNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
 
@@ -321,7 +321,7 @@ const NotificationsPage: React.FC = () => {
                     type="checkbox"
                     checked={preferences.soundNotifications !== false}
                     onChange={(e) => updatePreferences({ ...preferences, soundNotifications: e.target.checked })}
-                    className="w-5 h-5 accent-[#0066FF] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#ED0027] rounded cursor-pointer"
                   />
                 </label>
               </div>
@@ -347,7 +347,7 @@ const NotificationsPage: React.FC = () => {
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
                           isActive
-                            ? "bg-[#0066FF] text-white shadow-sm"
+                            ? "bg-[#ED0027] text-white shadow-sm"
                             : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
                         }`}
                       >
@@ -369,7 +369,7 @@ const NotificationsPage: React.FC = () => {
                       type="checkbox"
                       checked={unreadOnly}
                       onChange={(e) => setUnreadOnly(e.target.checked)}
-                      className="w-4 h-4 accent-[#0066FF] rounded cursor-pointer"
+                      className="w-4 h-4 accent-[#ED0027] rounded cursor-pointer"
                     />
                   </label>
                 </div>
@@ -384,7 +384,7 @@ const NotificationsPage: React.FC = () => {
                 </div>
               ) : filteredNotifications.length === 0 ? (
                 <div className="bg-white dark:bg-gray-900 rounded-3xl p-16 text-center border border-gray-100 dark:border-gray-800 flex flex-col items-center justify-center space-y-3">
-                  <div className="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-[#0066FF]">
+                  <div className="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-[#ED0027]">
                     <Bell className="w-8 h-8 stroke-[1.5]" />
                   </div>
                   <h3 className="text-base font-bold text-gray-900 dark:text-white">
@@ -417,7 +417,7 @@ const NotificationsPage: React.FC = () => {
                             {notif.title}
                           </h4>
                           {!notif.isRead && (
-                            <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-[#0066FF] dark:bg-blue-900/50 dark:text-blue-300">
+                            <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-[#ED0027] dark:bg-blue-900/50 dark:text-blue-300">
                               NEW
                             </span>
                           )}
@@ -443,7 +443,7 @@ const NotificationsPage: React.FC = () => {
                       {(notif.referenceType || notif.referenceId) && (
                         <button
                           onClick={() => handleActionClick(notif)}
-                          className="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0066FF] dark:bg-blue-900/30 dark:text-blue-300 text-xs font-bold transition-all flex items-center gap-1"
+                          className="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#ED0027] dark:bg-blue-900/30 dark:text-blue-300 text-xs font-bold transition-all flex items-center gap-1"
                         >
                           View Details <ArrowRight size={13} />
                         </button>
@@ -453,7 +453,7 @@ const NotificationsPage: React.FC = () => {
                         <button
                           onClick={() => markAsRead(notif._id)}
                           title="Mark as read"
-                          className="p-2 text-gray-400 hover:text-[#0066FF] hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-all"
+                          className="p-2 text-gray-400 hover:text-[#ED0027] hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-all"
                         >
                           <CheckCheck size={16} />
                         </button>

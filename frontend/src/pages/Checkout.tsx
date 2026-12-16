@@ -97,7 +97,7 @@ const Checkout = () => {
           key: keyId || "rzp_test_placeholder",
           amount: Math.round(totalAmount * 100),
           currency: "INR",
-          name: "OSCPETS Marketplace",
+          name: "ILovePets Marketplace",
           description: `Order Payment (#${primaryOrderId.slice(-6)})`,
           order_id: razorpayOrderId,
           prefill: {
@@ -106,7 +106,7 @@ const Checkout = () => {
             email: user.email || "customer@oscpets.com",
           },
           theme: {
-            color: "#2563EB",
+            color: "#ED0027",
           },
           handler: async (response) => {
             try {
@@ -164,7 +164,7 @@ const Checkout = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-white via-blue-50/20 to-sky-100/10 dark:from-gray-955 dark:via-gray-900 dark:to-blue-955/20 flex flex-col font-sans">
       <Helmet>
-        <title>Checkout | Order Placement | OSCPETS</title>
+        <title>Checkout | Order Placement | ILovePets</title>
       </Helmet>
       <Header />
       
@@ -210,7 +210,7 @@ const Checkout = () => {
                       placeholder="e.g. John Doe"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                       required
                     />
                   </div>
@@ -226,7 +226,7 @@ const Checkout = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                       maxLength={10}
-                      className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                      className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                       required
                     />
                   </div>
@@ -240,7 +240,7 @@ const Checkout = () => {
                       placeholder="Enter delivery address, Landmark, City, Pincode"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold h-24 resize-none transition"
+                      className="w-full pl-12 pr-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold h-24 resize-none transition"
                       required
                     />
                   </div>

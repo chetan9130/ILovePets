@@ -123,12 +123,12 @@ export const NotificationBell: React.FC = () => {
       {/* Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-gray-600 hover:text-[#0066FF] transition-colors rounded-full hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 focus:outline-none"
+        className="relative p-2 text-gray-600 hover:text-[#ED0027] transition-colors rounded-full hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 focus:outline-none"
         aria-label="Notifications"
       >
         <Bell size={20} />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0066FF] px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-gray-900 animate-pulse">
+          <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ED0027] px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-white dark:ring-gray-900 animate-pulse">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -142,7 +142,7 @@ export const NotificationBell: React.FC = () => {
             <div className="flex items-center gap-2">
               <h3 className="font-extrabold text-sm text-gray-900 dark:text-white">Notifications</h3>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-100 text-[#0066FF] dark:bg-blue-900/40 dark:text-blue-300">
+                <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-100 text-[#ED0027] dark:bg-blue-900/40 dark:text-blue-300">
                   {unreadCount} new
                 </span>
               )}
@@ -151,7 +151,7 @@ export const NotificationBell: React.FC = () => {
             {unreadCount > 0 && (
               <button
                 onClick={() => markAllAsRead()}
-                className="text-xs font-semibold text-[#0066FF] hover:text-[#0052CC] dark:text-blue-400 flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-[#ED0027] hover:text-[#C8001F] dark:text-blue-400 flex items-center gap-1 transition-colors"
               >
                 <CheckCheck size={14} /> Mark all read
               </button>
@@ -163,23 +163,23 @@ export const NotificationBell: React.FC = () => {
             <button
               onClick={() => setActiveTab("all")}
               className={`pb-2 transition-colors relative ${
-                activeTab === "all" ? "text-[#0066FF] dark:text-blue-400" : "hover:text-gray-900 dark:hover:text-gray-300"
+                activeTab === "all" ? "text-[#ED0027] dark:text-blue-400" : "hover:text-gray-900 dark:hover:text-gray-300"
               }`}
             >
               All
               {activeTab === "all" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0066FF] rounded-full" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ED0027] rounded-full" />
               )}
             </button>
             <button
               onClick={() => setActiveTab("unread")}
               className={`pb-2 transition-colors relative ${
-                activeTab === "unread" ? "text-[#0066FF] dark:text-blue-400" : "hover:text-gray-900 dark:hover:text-gray-300"
+                activeTab === "unread" ? "text-[#ED0027] dark:text-blue-400" : "hover:text-gray-900 dark:hover:text-gray-300"
               }`}
             >
               Unread ({unreadCount})
               {activeTab === "unread" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0066FF] rounded-full" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ED0027] rounded-full" />
               )}
             </button>
           </div>
@@ -221,7 +221,7 @@ export const NotificationBell: React.FC = () => {
                   </div>
 
                   {!notif.isRead && (
-                    <span className="w-2 h-2 rounded-full bg-[#0066FF] shrink-0 mt-1.5" />
+                    <span className="w-2 h-2 rounded-full bg-[#ED0027] shrink-0 mt-1.5" />
                   )}
                 </div>
               ))
@@ -235,7 +235,7 @@ export const NotificationBell: React.FC = () => {
                 setIsOpen(false);
                 navigate("/notifications");
               }}
-              className="text-xs font-extrabold text-[#0066FF] hover:text-[#0052CC] dark:text-blue-400 inline-flex items-center gap-1.5 transition-colors"
+              className="text-xs font-extrabold text-[#ED0027] hover:text-[#C8001F] dark:text-blue-400 inline-flex items-center gap-1.5 transition-colors"
             >
               View all in Notification Center <ExternalLink size={12} />
             </button>

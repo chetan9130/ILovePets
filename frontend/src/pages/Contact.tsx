@@ -22,12 +22,12 @@ import {
 
 const FAQ_ITEMS = [
   {
-    question: "How does the OSCPETS AI Matchmaker work?",
+    question: "How does the ILovePets AI Matchmaker work?",
     answer: "Our AI Matchmaker evaluates pet profiles using specific biological parameters. It cross-references species, opposite genders, identical breeds, vaccination records, and proximity to compute an accurate compatibility score (e.g. 98% Match). You can browse the top picks in the Fast Match dashboard or swipe manually in the swiper."
   },
   {
     question: "Are the veterinarians listed on your platform certified?",
-    answer: "Yes, absolutely. Every veterinarian and veterinary clinic undergoes a strict validation process before listing services on OSCPETS. We verify medical licenses, registration credentials, and clinic certifications to ensure premium care for your pets."
+    answer: "Yes, absolutely. Every veterinarian and veterinary clinic undergoes a strict validation process before listing services on ILovePets. We verify medical licenses, registration credentials, and clinic certifications to ensure premium care for your pets."
   },
   {
     question: "How do I adopt a pet from the Marketplace?",
@@ -82,7 +82,7 @@ const Contact = () => {
 
       toast({
         title: "Message Sent!",
-        description: "Thank you for contacting OSCPETS. We will get back to you shortly.",
+        description: "Thank you for contacting ILovePets. We will get back to you shortly.",
       });
     }, 1500);
   };
@@ -100,7 +100,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-sky-50 via-white to-blue-50/50 text-slate-800 flex flex-col font-sans">
       <Helmet>
-        <title>Contact Us | Support & Help | OSCPETS</title>
+        <title>Contact Us | Support & Help | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -119,14 +119,14 @@ const Contact = () => {
           </h1>
           
           <p className="text-slate-500 text-sm md:text-base leading-relaxed">
-            Have questions about product orders, pet breeding, or veterinary bookings? Get in touch with the OSCPETS support team. We're here to help you.
+            Have questions about product orders, pet breeding, or veterinary bookings? Get in touch with the ILovePets support team. We're here to help you.
           </p>
         </section>
 
         {/* Contact Info Cards */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1: Support Email */}
-          <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
+          <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
             <CardContent className="p-6 flex flex-col items-center text-center space-y-3.5">
               <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center shadow-sm">
                 <Mail size={22} />
@@ -135,14 +135,14 @@ const Contact = () => {
                 <h3 className="font-extrabold text-slate-800 text-sm font-sora">Email Support</h3>
                 <p className="text-xs text-slate-400 font-semibold">Available 24/7</p>
               </div>
-              <a href="mailto:hello@oscpets.com" className="text-xs font-bold text-sky-500 hover:text-sky-600 transition">
-                hello@oscpets.com
+              <a href="mailto:hello@ilovepets.com" className="text-xs font-bold text-sky-500 hover:text-sky-600 transition">
+                hello@ilovepets.com
               </a>
             </CardContent>
           </Card>
 
           {/* Card 2: Contact Number */}
-          <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
+          <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
             <CardContent className="p-6 flex flex-col items-center text-center space-y-3.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center shadow-sm">
                 <Phone size={22} />
@@ -158,7 +158,7 @@ const Contact = () => {
           </Card>
 
           {/* Card 3: Location */}
-          <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
+          <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
             <CardContent className="p-6 flex flex-col items-center text-center space-y-3.5">
               <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center shadow-sm">
                 <MapPin size={22} />
@@ -174,7 +174,7 @@ const Contact = () => {
           </Card>
 
           {/* Card 4: Working Hours */}
-          <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
+          <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/90 backdrop-blur-md overflow-hidden hover:translate-y-[-4px] hover:shadow-lg transition-all duration-300">
             <CardContent className="p-6 flex flex-col items-center text-center space-y-3.5">
               <div className="w-12 h-12 rounded-2xl bg-violet-50 text-violet-500 flex items-center justify-center shadow-sm">
                 <Clock size={22} />
@@ -195,7 +195,7 @@ const Contact = () => {
           
           {/* LEFT COLUMN: Contact Form (col-span-7) */}
           <div className="lg:col-span-7">
-            <Card className="rounded-[32px] border border-sky-100 shadow-xl overflow-hidden bg-white/90 backdrop-blur-md">
+            <Card className="rounded-xl border border-sky-100 shadow-xl overflow-hidden bg-white/90 backdrop-blur-md">
               <CardContent className="p-8">
                 {!isSuccess ? (
                   <form onSubmit={handleSubmit} className="space-y-5">
@@ -295,21 +295,21 @@ const Contact = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Headquarters map card */}
-            <Card className="rounded-[32px] border border-sky-100 shadow-md bg-white/90 backdrop-blur-md overflow-hidden">
+            <Card className="rounded-xl border border-sky-100 shadow-md bg-white/90 backdrop-blur-md overflow-hidden">
               <div className="relative h-44 bg-sky-50 flex items-center justify-center text-sky-500">
                 {/* Decorative map elements */}
-                <div className="absolute inset-0 bg-[radial-gradient(#0066FF_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
+                <div className="absolute inset-0 bg-[radial-gradient(#ED0027_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
                 <div className="absolute w-24 h-24 rounded-full bg-sky-500/10 blur-xl animate-pulse" />
                 
                 <div className="relative text-center flex flex-col items-center space-y-2">
                   <div className="p-3 bg-white rounded-full text-sky-500 shadow-md">
                     <MapPin size={24} className="fill-sky-100" />
                   </div>
-                  <span className="text-xs font-black text-[#002244] uppercase tracking-widest font-mono">Pune, MH, India</span>
+                  <span className="text-xs font-black text-[#141414] uppercase tracking-widest font-mono">Pune, MH, India</span>
                 </div>
               </div>
               <CardContent className="p-5 space-y-2 text-xs">
-                <div className="font-extrabold text-slate-800">OSCPETS India Private Limited</div>
+                <div className="font-extrabold text-slate-800">ILovePets India Private Limited</div>
                 <p className="text-slate-500 leading-relaxed font-semibold">
                   Unit 402, Supreme Headquarters, Baner Road, Baner, Pune, Maharashtra 411045
                 </p>
@@ -323,7 +323,7 @@ const Contact = () => {
             </Card>
 
             {/* FAQs Accordion */}
-            <Card className="rounded-[32px] border border-sky-100 shadow-md bg-white/90 backdrop-blur-md p-6">
+            <Card className="rounded-xl border border-sky-100 shadow-md bg-white/90 backdrop-blur-md p-6">
               <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
                 <HelpCircle className="text-sky-500" size={16} />
                 <h3 className="font-extrabold text-slate-800 text-sm font-sora">Frequently Asked Questions</h3>

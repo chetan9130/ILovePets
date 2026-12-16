@@ -149,7 +149,7 @@ const ProductDetails = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-white via-blue-50/20 to-sky-100/10 dark:from-gray-955 dark:via-gray-900 dark:to-blue-955/20 flex flex-col font-sans">
       <Helmet>
-        <title>{product ? `${product.name} | Buy online | OSCPETS` : "Product Details | OSCPETS"}</title>
+        <title>{product ? `${product.name} | Buy online | ILovePets` : "Product Details | ILovePets"}</title>
       </Helmet>
       <Header />
 
@@ -173,8 +173,8 @@ const ProductDetails = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           
           {/* LEFT: Product Image Card */}
-          <div className="md:col-span-6 relative overflow-hidden bg-white/45 dark:bg-gray-850 rounded-[32px] border border-white/40 dark:border-gray-800 shadow-sm p-4">
-            <div className="w-full h-[400px] md:h-[450px] rounded-[24px] overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+          <div className="md:col-span-6 relative overflow-hidden bg-white/45 dark:bg-gray-850 rounded-xl border border-white/40 dark:border-gray-800 shadow-sm p-4">
+            <div className="w-full h-[400px] md:h-[450px] rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
               {product.imageUrl ? (
                 <img
                   src={formatImageUrl(product.imageUrl, API)}
@@ -219,7 +219,7 @@ const ProductDetails = () => {
             </div>
 
             {/* Price section */}
-            <div className="p-6 rounded-[24px] bg-white/40 dark:bg-gray-850 border border-white/40 dark:border-gray-800 shadow-sm space-y-4">
+            <div className="p-6 rounded-xl bg-white/40 dark:bg-gray-850 border border-white/40 dark:border-gray-800 shadow-sm space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Best Purchase Price</span>
                 <span className="text-4xl font-black text-osc-slate dark:text-white font-sora">
@@ -358,7 +358,7 @@ const ProductDetails = () => {
                         value={newComment}
                         onChange={(e) => setNewComment(e.target.value)}
                         rows={3}
-                        className="w-full px-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-450 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 text-xs font-semibold h-24 resize-none"
+                        className="w-full px-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-450 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200 text-xs font-semibold h-24 resize-none"
                         required
                       />
                     </div>
@@ -366,7 +366,7 @@ const ProductDetails = () => {
                     <Button
                       type="submit"
                       disabled={submittingReview}
-                      className="w-full flex items-center justify-center gap-1.5 text-xs font-bold py-3.5 rounded-[16px] transform hover:scale-[1.01] transition-transform shadow-lg shadow-blue-500/10"
+                      className="w-full flex items-center justify-center gap-1.5 text-xs font-bold py-3.5 rounded-lg transform hover:scale-[1.01] transition-transform shadow-lg shadow-blue-500/10"
                     >
                       {submittingReview ? "Submitting..." : "Submit Review"}
                     </Button>

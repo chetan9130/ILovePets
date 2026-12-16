@@ -349,7 +349,7 @@ const TinderCard = forwardRef<any, TinderCardProps>(({ pet, onSwipe, active, com
       drag={active}
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
       onDragEnd={handleDragEnd}
-      className={`absolute w-full h-[520px] max-w-[380px] rounded-[28px] overflow-hidden shadow-2xl bg-white border border-gray-150 cursor-grab active:cursor-grabbing select-none transition-shadow duration-300 ${
+      className={`absolute w-full h-[520px] max-w-[380px] rounded-xl overflow-hidden shadow-2xl bg-white border border-gray-150 cursor-grab active:cursor-grabbing select-none transition-shadow duration-300 ${
         active ? "shadow-sky-100/50 hover:shadow-sky-200/50" : "scale-[0.96] translate-y-3 opacity-60 pointer-events-none"
       }`}
     >
@@ -989,7 +989,7 @@ const PetMatchmaking = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-sky-50 via-white to-blue-50/50 text-slate-800 flex flex-col font-sans">
       <Helmet>
-        <title>Pet Breeding Matchmaking | Tinder of Pets | OSCPETS</title>
+        <title>Pet Breeding Matchmaking | Tinder of Pets | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -1141,7 +1141,7 @@ const PetMatchmaking = () => {
         {/* Triple Column Layout */}
         {!selectedUserPet ? (
           <div className="w-full max-w-2xl mx-auto py-8 px-4 text-center space-y-6">
-            <Card className="rounded-[32px] border border-sky-100 shadow-xl bg-white/95 backdrop-blur-md p-8 md:p-12 space-y-5">
+            <Card className="rounded-xl border border-sky-100 shadow-xl bg-white/95 backdrop-blur-md p-8 md:p-12 space-y-5">
               <div className="w-20 h-20 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 mx-auto animate-pulse">
                 <Heart size={40} className="fill-rose-100" />
               </div>
@@ -1183,7 +1183,7 @@ const PetMatchmaking = () => {
           <aside className="lg:col-span-3 space-y-6">
             
             {/* Active profile selector */}
-            <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden">
+            <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden">
               <CardContent className="p-4 space-y-3">
                 <div className="flex items-center gap-2 border-b pb-2.5 border-slate-100">
                   <div className="p-1.5 bg-sky-50 rounded-lg text-sky-500">
@@ -1249,7 +1249,7 @@ const PetMatchmaking = () => {
             </Card>
 
             {/* Matches Sidebar */}
-            <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden flex flex-col h-[380px]">
+            <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden flex flex-col h-[380px]">
               <CardContent className="p-4 flex flex-col h-full overflow-hidden">
                 <div className="flex items-center justify-between border-b pb-2.5 border-slate-100 mb-3 shrink-0">
                   <div className="flex items-center gap-2">
@@ -1305,7 +1305,7 @@ const PetMatchmaking = () => {
 
             {/* Likes Received */}
             {likesReceived.length > 0 && (
-              <Card className="rounded-[24px] border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden">
+              <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden">
                 <CardContent className="p-4 space-y-3">
                   <div className="flex items-center gap-2 border-b pb-2.5 border-slate-100">
                     <Sparkles className="text-amber-500" size={16} />
@@ -1366,7 +1366,7 @@ const PetMatchmaking = () => {
             </div>
 
             {!selectedUserPet?.postedForBreeding ? (
-              <Card className="w-full max-w-[380px] rounded-[28px] border border-sky-100 shadow-xl flex flex-col items-center justify-center p-8 text-center space-y-5 bg-white/95 backdrop-blur-md min-h-[440px]">
+              <Card className="w-full max-w-[380px] rounded-xl border border-sky-100 shadow-xl flex flex-col items-center justify-center p-8 text-center space-y-5 bg-white/95 backdrop-blur-md min-h-[440px]">
                 <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center text-amber-500">
                   <Flame className="w-8 h-8 text-amber-500 animate-pulse" />
                 </div>
@@ -1407,7 +1407,7 @@ const PetMatchmaking = () => {
                       <motion.div
                         initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        className="w-full h-[500px] rounded-[28px] bg-white border border-sky-100 shadow-xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-sky-100/20"
+                        className="w-full h-[500px] rounded-xl bg-white border border-sky-100 shadow-xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-sky-100/20"
                       >
                         <div className="w-16 h-16 rounded-full bg-sky-50 flex items-center justify-center text-sky-500">
                           <Sparkles size={32} />
@@ -1541,7 +1541,7 @@ const PetMatchmaking = () => {
 
           {/* RIGHT COLUMN: Active Chat Panel (col-span-4) */}
           <aside className="lg:col-span-4 h-[580px]">
-            <Card className="rounded-[28px] border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden h-full flex flex-col">
+            <Card className="rounded-xl border border-sky-100/80 shadow-md bg-white/80 backdrop-blur-md overflow-hidden h-full flex flex-col">
               {activeChatPet ? (
                 // ACTIVE CHAT SCREEN
                 <div className="flex flex-col h-full overflow-hidden">
@@ -1623,7 +1623,7 @@ const PetMatchmaking = () => {
                           </div>
                         ) : (
                           <div
-                            className={`px-3.5 py-2 rounded-[16px] text-xs shadow-sm leading-relaxed whitespace-pre-wrap ${
+                            className={`px-3.5 py-2 rounded-lg text-xs shadow-sm leading-relaxed whitespace-pre-wrap ${
                               msg.sender === "user"
                                 ? "bg-sky-500 text-white rounded-tr-none"
                                 : "bg-white text-slate-700 border border-sky-100/60 rounded-tl-none"
@@ -1740,7 +1740,7 @@ const PetMatchmaking = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-gradient-to-br from-rose-500/90 via-pink-600/95 to-orange-500/90 rounded-[32px] p-8 w-full max-w-lg mx-4 text-center text-white shadow-2xl relative overflow-hidden flex flex-col items-center"
+            className="bg-gradient-to-br from-rose-500/90 via-pink-600/95 to-orange-500/90 rounded-xl p-8 w-full max-w-lg mx-4 text-center text-white shadow-2xl relative overflow-hidden flex flex-col items-center"
           >
             {/* Sparkle background elements */}
             <div className="absolute top-[-10%] left-[-15%] w-[20rem] h-[20rem] rounded-full bg-white/10 blur-3xl pointer-events-none" />

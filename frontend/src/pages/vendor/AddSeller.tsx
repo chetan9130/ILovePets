@@ -29,7 +29,7 @@ const AddSeller = () => {
   return (
     <div className="p-6 max-w-xl mx-auto bg-white dark:bg-gray-800 shadow-md rounded-2xl border border-gray-100 dark:border-gray-700 my-10">
       <Helmet>
-        <title>Add Seller / Vendor | Admin Tools | OSCPETS</title>
+        <title>Add Seller / Vendor | Admin Tools | ILovePets</title>
       </Helmet>
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Add Vendor / Seller</h2>
       

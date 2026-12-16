@@ -160,7 +160,7 @@ const Cart = () => {
           key: keyId || "rzp_test_placeholder",
           amount: Math.round(total * 100),
           currency: "INR",
-          name: "OSCPETS Marketplace",
+          name: "ILovePets Marketplace",
           description: `Order Payment (#${primaryOrderId.slice(-6)})`,
           order_id: razorpayOrderId,
           prefill: {
@@ -168,7 +168,7 @@ const Cart = () => {
             contact: user.phone || "",
             email: user.email || "",
           },
-          theme: { color: "#2563EB" },
+          theme: { color: "#ED0027" },
           handler: async (response) => {
             try {
               await axios.post(`${API}/payments/verify`, {
@@ -212,7 +212,7 @@ const Cart = () => {
   return (
     <div className="min-h-screen bg-slate-50/50 flex flex-col font-sans">
       <Helmet>
-        <title>Shopping Cart | OSCPETS</title>
+        <title>Shopping Cart | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -221,11 +221,11 @@ const Cart = () => {
         {/* Title and Continue Shopping Row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-[#0066FF] shrink-0 shadow-sm border border-blue-100/50">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-[#ED0027] shrink-0 shadow-sm border border-blue-100/50">
               <ShoppingCart size={28} />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-[#002244] font-sora">Shopping Cart</h1>
+              <h1 className="text-3xl font-black text-[#141414] font-sora">Shopping Cart</h1>
               <p className="text-gray-400 text-sm mt-0.5 font-bold">
                 Review your items and complete checkout with your delivery details.
               </p>
@@ -234,7 +234,7 @@ const Cart = () => {
           
           <Link 
             to="/store" 
-            className="flex items-center gap-1.5 text-[#0066FF] hover:text-[#0052CC] font-extrabold text-sm px-4 py-2 bg-white rounded-xl border border-gray-150 shadow-sm hover:shadow transition-all"
+            className="flex items-center gap-1.5 text-[#ED0027] hover:text-[#C8001F] font-extrabold text-sm px-4 py-2 bg-white rounded-xl border border-gray-150 shadow-sm hover:shadow transition-all"
           >
             <ArrowLeft size={16} /> Continue Shopping
           </Link>
@@ -246,16 +246,16 @@ const Cart = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="bg-white p-12 text-center border border-gray-100 rounded-3xl max-w-xl mx-auto space-y-6 shadow-sm"
           >
-            <div className="w-16 h-16 mx-auto rounded-full bg-blue-50 flex items-center justify-center text-[#0066FF]">
+            <div className="w-16 h-16 mx-auto rounded-full bg-blue-50 flex items-center justify-center text-[#ED0027]">
               <ShoppingBag size={32} />
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-black text-[#002244] font-sora">Your Cart is Empty</h2>
+              <h2 className="text-xl font-black text-[#141414] font-sora">Your Cart is Empty</h2>
               <p className="text-sm text-gray-500 max-w-xs mx-auto font-semibold">
-                Explore the OSCPETS store to find premium accessories, food, and toys for your pet.
+                Explore the ILovePets store to find premium accessories, food, and toys for your pet.
               </p>
             </div>
-            <Link to="/store" className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-md inline-flex items-center gap-2 transition-colors">
+            <Link to="/store" className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-md inline-flex items-center gap-2 transition-colors">
               Explore Store <ArrowLeft size={16} className="rotate-180" />
             </Link>
           </motion.div>
@@ -265,7 +265,7 @@ const Cart = () => {
             {/* LEFT COLUMN: ITEMS LIST */}
             <div className="lg:col-span-7 space-y-4">
               <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm space-y-5">
-                <h2 className="text-lg font-black text-[#002244] border-b border-gray-100 pb-3">
+                <h2 className="text-lg font-black text-[#141414] border-b border-gray-100 pb-3">
                   Items in Cart ({cart.length})
                 </h2>
                 
@@ -289,11 +289,11 @@ const Cart = () => {
 
                         {/* Item Details */}
                         <div className="flex-grow min-w-0 space-y-1">
-                          <span className="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#0066FF] text-[9px] font-black uppercase tracking-wider">
+                          <span className="inline-block px-2.5 py-0.5 rounded bg-blue-50 text-[#ED0027] text-[9px] font-black uppercase tracking-wider">
                             {item.category || "TOYS"}
                           </span>
                           
-                          <h3 className="font-extrabold text-sm sm:text-base text-[#002244] leading-tight truncate">
+                          <h3 className="font-extrabold text-sm sm:text-base text-[#141414] leading-tight truncate">
                             {item.name}
                           </h3>
                           
@@ -301,7 +301,7 @@ const Cart = () => {
                             {item.description || "Premium quality pet product selected for your companion."}
                           </p>
                           
-                          <p className="text-sm sm:text-base font-black text-[#002244]">
+                          <p className="text-sm sm:text-base font-black text-[#141414]">
                             ₹{item.price.toLocaleString()}
                           </p>
                         </div>
@@ -313,14 +313,14 @@ const Cart = () => {
                         <div className="flex items-center bg-slate-50 border border-gray-200/80 p-1.5 rounded-full shadow-sm">
                           <button
                             onClick={() => updateQty(item._id, -1)}
-                            className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-500 hover:text-[#0066FF] transition-colors shadow-sm"
+                            className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-500 hover:text-[#ED0027] transition-colors shadow-sm"
                           >
                             <Minus size={10} />
                           </button>
-                          <span className="px-3 text-xs font-black text-[#002244]">{item.qty}</span>
+                          <span className="px-3 text-xs font-black text-[#141414]">{item.qty}</span>
                           <button
                             onClick={() => updateQty(item._id, 1)}
-                            className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-500 hover:text-[#0066FF] transition-colors shadow-sm"
+                            className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-gray-500 hover:text-[#ED0027] transition-colors shadow-sm"
                           >
                             <Plus size={10} />
                           </button>
@@ -348,13 +348,13 @@ const Cart = () => {
               {/* Delivery Address Card */}
               <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm space-y-4">
                 <div className="flex justify-between items-center border-b border-gray-100 pb-3">
-                  <h3 className="text-[17px] font-black text-[#002244] flex items-center gap-2">
-                    <MapPin size={18} className="text-[#0066FF]" /> Delivery Address
+                  <h3 className="text-[17px] font-black text-[#141414] flex items-center gap-2">
+                    <MapPin size={18} className="text-[#ED0027]" /> Delivery Address
                   </h3>
                   {addresses.length < 3 && !addingAddress && (
                     <button
                       onClick={() => setAddingAddress(true)}
-                      className="text-xs font-extrabold text-[#0066FF] flex items-center gap-1 hover:underline"
+                      className="text-xs font-extrabold text-[#ED0027] flex items-center gap-1 hover:underline"
                     >
                       <PlusCircle size={14} /> Add New
                     </button>
@@ -388,7 +388,7 @@ const Cart = () => {
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-full shadow-sm"
+                        className="px-4 py-2 bg-[#ED0027] hover:bg-[#C8001F] text-white text-xs font-bold rounded-full shadow-sm"
                       >
                         Save
                       </button>
@@ -417,13 +417,13 @@ const Cart = () => {
                           name="address"
                           checked={selectedAddress === a.address}
                           onChange={() => setSelectedAddress(a.address)}
-                          className="mt-1 text-[#0066FF] focus:ring-blue-100"
+                          className="mt-1 text-[#ED0027] focus:ring-blue-100"
                         />
                         <div className="min-w-0">
-                          <span className="inline-block px-2.5 py-0.5 text-[9px] font-black bg-blue-50 text-[#0066FF] rounded-full mb-1 border border-blue-100/50">
+                          <span className="inline-block px-2.5 py-0.5 text-[9px] font-black bg-blue-50 text-[#ED0027] rounded-full mb-1 border border-blue-100/50">
                             {a.label}
                           </span>
-                          <p className="text-xs text-[#002244] font-semibold leading-relaxed truncate">
+                          <p className="text-xs text-[#141414] font-semibold leading-relaxed truncate">
                             {a.address}
                           </p>
                         </div>
@@ -444,21 +444,21 @@ const Cart = () => {
 
               {/* Payment Summary & Checkout Card */}
               <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm space-y-4">
-                <h3 className="text-[17px] font-black text-[#002244] border-b border-gray-100 pb-3 flex items-center gap-2">
+                <h3 className="text-[17px] font-black text-[#141414] border-b border-gray-100 pb-3 flex items-center gap-2">
                   <FileText size={18} className="text-gray-400" /> Payment Summary
                 </h3>
 
                 <div className="space-y-3 font-semibold text-[#475569] text-sm">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
-                    <span className="text-[#002244] font-bold">₹{total.toLocaleString()}</span>
+                    <span className="text-[#141414] font-bold">₹{total.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Shipping fee</span>
                     <span className="text-green-500 font-extrabold">FREE</span>
                   </div>
                   
-                  <div className="border-t border-gray-100 pt-3 flex justify-between items-center font-black text-lg text-[#002244]">
+                  <div className="border-t border-gray-100 pt-3 flex justify-between items-center font-black text-lg text-[#141414]">
                     <span>Total Amount</span>
                     <span className="font-sora text-xl">₹{total.toLocaleString()}</span>
                   </div>
@@ -509,7 +509,7 @@ const Cart = () => {
                 <button
                   onClick={checkout}
                   disabled={loading}
-                  className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold py-4 px-6 rounded-full w-full flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 hover:shadow-blue-500/15 hover:scale-[1.01] transition-all text-base mt-4 disabled:opacity-50"
+                  className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold py-4 px-6 rounded-full w-full flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 hover:shadow-blue-500/15 hover:scale-[1.01] transition-all text-base mt-4 disabled:opacity-50"
                 >
                   <ShieldCheck size={18} />
                   {loading

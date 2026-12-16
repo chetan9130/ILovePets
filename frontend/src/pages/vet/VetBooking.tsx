@@ -181,7 +181,7 @@ const VetBooking = () => {
               contact: user.phone || "",
               email: user.email || "",
             },
-            theme: { color: "#2563EB" },
+            theme: { color: "#ED0027" },
             handler: async (response) => {
               try {
                 await axios.post("/payments/verify", {
@@ -229,7 +229,7 @@ const VetBooking = () => {
   return (
     <div className="min-h-screen bg-gradient-to-tr from-white via-blue-50/20 to-sky-100/10 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 flex flex-col font-sans">
       <Helmet>
-        <title>Book Vet Appointment | Telehealth Consultation | OSCPETS</title>
+        <title>Book Vet Appointment | Telehealth Consultation | ILovePets</title>
       </Helmet>
       <Header />
       

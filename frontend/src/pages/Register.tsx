@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import AuthLayout from "@/components/AuthLayout";
 import axios from "../lib/axios";
 import { AlertCircle, CheckCircle2, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
@@ -83,9 +84,9 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-white via-blue-50/30 to-sky-100/20 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 px-4 py-8 font-sans">
+    <AuthLayout>
       <Helmet>
-        <title>Create Account | Register | OSCPETS</title>
+        <title>Create Account | Register | ILovePets</title>
       </Helmet>
 
       <motion.div
@@ -94,29 +95,29 @@ const Register: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-[24px] shadow-[0_12px_40px_0_rgba(59,130,246,0.04)] border border-white/40 dark:border-gray-700/30 px-8 py-10">
+        <div className="bg-white dark:bg-gray-800 rounded-[10px] shadow-[0_8px_30px_rgba(20,20,20,0.06)] border border-line dark:border-gray-700/30 px-8 py-10">
           {/* Logo */}
-          <div className="flex justify-center mb-4">
+          <div className="flex justify-center mb-4 lg:hidden">
             <img
-              src="/lovable-uploads/oscnew.png"
-              alt="OSCPETS Logo"
+              src="/brand/logo.webp"
+              alt="I Love Pets"
               className="h-10 md:h-12 object-contain"
             />
           </div>
 
-          <h2 className="text-3xl font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
+          <h1 className="text-3xl md:text-[34px] font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
             Create an Account
-          </h2>
+          </h1>
 
           <p className="text-center text-gray-500 dark:text-gray-400 text-sm mb-6 font-medium">
-            Start your journey with OSCPETS today 🐶🐱
+            Start your journey with ILovePets today 🐶🐱
           </p>
 
           {error && (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-[16px] bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
+              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
             >
               <AlertCircle className="h-5 w-5 flex-shrink-0" />
               <span>{error}</span>
@@ -127,7 +128,7 @@ const Register: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-[16px] bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
+              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
             >
               <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
               <span>{success}</span>
@@ -141,7 +142,7 @@ const Register: React.FC = () => {
                 placeholder="First Name"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 required
               />
               <input
@@ -149,7 +150,7 @@ const Register: React.FC = () => {
                 placeholder="Last Name"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 required
               />
             </div>
@@ -159,7 +160,7 @@ const Register: React.FC = () => {
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+              className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               required
             />
 
@@ -169,7 +170,7 @@ const Register: React.FC = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
               maxLength={10}
-              className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+              className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               required
             />
 
@@ -178,14 +179,14 @@ const Register: React.FC = () => {
               placeholder="Password (min 6 characters)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+              className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               required
             />
 
             <motion.button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3.5 rounded-[16px] bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white font-bold disabled:opacity-50 shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+              className="w-full mt-2 py-3.5 rounded-lg bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white font-bold disabled:opacity-50 shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
               whileTap={{ scale: 0.97 }}
             >
               {loading ? (
@@ -209,7 +210,7 @@ const Register: React.FC = () => {
           </p>
         </div>
       </motion.div>
-    </div>
+    </AuthLayout>
   );
 };
 

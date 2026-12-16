@@ -1,5 +1,5 @@
 /**
- * OSCPETS V2 — Firebase Cloud Messaging Service Worker
+ * ILovePets V2 — Firebase Cloud Messaging Service Worker
  * Handles background push notifications, system notifications, and click deep-linking.
  */
 
@@ -25,8 +25,8 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   console.log("[firebase-messaging-sw.js] Received background message:", payload);
 
-  const title = payload.notification?.title || payload.data?.title || "OSCPETS Alert 🐾";
-  const body = payload.notification?.body || payload.data?.message || payload.data?.body || "You have a new update in OSCPETS.";
+  const title = payload.notification?.title || payload.data?.title || "ILovePets Alert 🐾";
+  const body = payload.notification?.body || payload.data?.message || payload.data?.body || "You have a new update in ILovePets.";
   const clickAction = payload.data?.route || payload.fcmOptions?.link || "/myorders";
 
   const notificationOptions = {

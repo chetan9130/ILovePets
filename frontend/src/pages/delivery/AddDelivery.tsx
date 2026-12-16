@@ -67,7 +67,7 @@ const AddDelivery = () => {
                   placeholder="e.g. Jane Doe"
                   value={partner.name}
                   onChange={(e) => setPartner({ ...partner, name: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>
@@ -80,10 +80,10 @@ const AddDelivery = () => {
                 <Mail size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="email"
-                  placeholder="delivery@oscpets.com"
+                  placeholder="delivery@ilovepets.com"
                   value={partner.email}
                   onChange={(e) => setPartner({ ...partner, email: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>
@@ -100,7 +100,7 @@ const AddDelivery = () => {
                   value={partner.phone}
                   onChange={(e) => setPartner({ ...partner, phone: e.target.value.replace(/\D/g, "") })}
                   maxLength={10}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ const AddDelivery = () => {
                   placeholder="••••••••"
                   value={partner.password}
                   onChange={(e) => setPartner({ ...partner, password: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>

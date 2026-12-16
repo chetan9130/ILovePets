@@ -92,7 +92,7 @@ const AddAgent = () => {
                   placeholder="Partner name"
                   value={agent.name}
                   onChange={(e) => setAgent({ ...agent, name: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>
@@ -104,10 +104,10 @@ const AddAgent = () => {
                 <Mail size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="email"
-                  placeholder="partner@oscpets.com"
+                  placeholder="partner@ilovepets.com"
                   value={agent.email}
                   onChange={(e) => setAgent({ ...agent, email: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>
@@ -122,7 +122,7 @@ const AddAgent = () => {
                   placeholder="••••••••"
                   value={agent.password}
                   onChange={(e) => setAgent({ ...agent, password: e.target.value })}
-                  className="w-full pl-12 pr-4 py-3 rounded-[16px] border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
+                  className="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-200/80 dark:border-gray-755 bg-transparent focus:ring-2 focus:ring-osc-blue/20 outline-none text-sm font-semibold transition"
                   required
                 />
               </div>

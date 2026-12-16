@@ -365,7 +365,7 @@ export default function CreatePetProfile() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col justify-between font-sans">
       <Helmet>
-        <title>Register Pet Profile | Health Records | OSCPETS</title>
+        <title>Register Pet Profile | Health Records | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -378,11 +378,11 @@ export default function CreatePetProfile() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
               <div>
                 <div className="flex items-center gap-2.5 mb-1">
-                  <h1 className="text-3xl font-extrabold font-sans text-[#002244] dark:text-white">
+                  <h1 className="text-3xl font-extrabold font-sans text-[#141414] dark:text-white">
                     Pet Profiles
                   </h1>
                   {user && (
-                    <span className="bg-[#EFF6FF] text-[#0066FF] text-xs font-extrabold px-3 py-1 rounded-full">
+                    <span className="bg-[#FFF1F2] text-[#ED0027] text-xs font-extrabold px-3 py-1 rounded-full">
                       {pets.length} {pets.length === 1 ? "Pet" : "Pets"}
                     </span>
                   )}
@@ -395,7 +395,7 @@ export default function CreatePetProfile() {
               {user && (
                 <button
                   onClick={handleAddClick}
-                  className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold text-sm px-6 py-3 rounded-[12px] shadow-sm hover:shadow-md transition-all flex items-center gap-2"
+                  className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold text-sm px-6 py-3 rounded-[12px] shadow-sm hover:shadow-md transition-all flex items-center gap-2"
                 >
                   <Plus size={18} />
                   Register New Pet
@@ -405,7 +405,7 @@ export default function CreatePetProfile() {
 
             {/* User Not Logged In */}
             {!user ? (
-              <div className="bg-white dark:bg-gray-900 rounded-[28px] p-12 text-center shadow-sm border border-gray-100 dark:border-gray-800 max-w-md mx-auto mt-12">
+              <div className="bg-white dark:bg-gray-900 rounded-xl p-12 text-center shadow-sm border border-gray-100 dark:border-gray-800 max-w-md mx-auto mt-12">
                 <div className="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-6">
                   <AlertCircle size={32} />
                 </div>
@@ -415,22 +415,22 @@ export default function CreatePetProfile() {
                 </p>
                 <button
                   onClick={() => window.location.href = "/login"}
-                  className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold w-full py-3 rounded-[12px] shadow-sm transition-all"
+                  className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold w-full py-3 rounded-[12px] shadow-sm transition-all"
                 >
                   Login Now
                 </button>
               </div>
             ) : loadingPets ? (
               <div className="flex flex-col items-center justify-center py-20 text-gray-500">
-                <Loader2 className="animate-spin text-[#0066FF] mb-4" size={40} />
+                <Loader2 className="animate-spin text-[#ED0027] mb-4" size={40} />
                 <p className="text-sm font-medium">Fetching pet profiles...</p>
               </div>
             ) : pets.length === 0 ? (
-              <div className="bg-white dark:bg-gray-900 rounded-[28px] p-12 text-center shadow-sm border border-gray-100 dark:border-gray-800">
-                <div className="w-20 h-20 bg-[#EFF6FF] text-[#0066FF] rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-white dark:bg-gray-900 rounded-xl p-12 text-center shadow-sm border border-gray-100 dark:border-gray-800">
+                <div className="w-20 h-20 bg-[#FFF1F2] text-[#ED0027] rounded-full flex items-center justify-center mx-auto mb-6">
                   <PawPrint size={40} className="transform rotate-12" />
                 </div>
-                <h3 className="text-2xl font-bold mb-2 text-[#002244] dark:text-white">
+                <h3 className="text-2xl font-bold mb-2 text-[#141414] dark:text-white">
                   No Pets Registered Yet
                 </h3>
                 <p className="text-gray-500 max-w-sm mx-auto mb-6 text-sm">
@@ -438,7 +438,7 @@ export default function CreatePetProfile() {
                 </p>
                 <button
                   onClick={handleAddClick}
-                  className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold text-sm px-6 py-3 rounded-[12px] shadow-sm hover:shadow-md transition-all flex items-center gap-2 mx-auto"
+                  className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold text-sm px-6 py-3 rounded-[12px] shadow-sm hover:shadow-md transition-all flex items-center gap-2 mx-auto"
                 >
                   <PlusCircle size={18} />
                   Register Your First Pet
@@ -451,10 +451,10 @@ export default function CreatePetProfile() {
                   return (
                     <div
                       key={pet._id}
-                      className="bg-white dark:bg-gray-900 rounded-[24px] border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col h-full relative"
+                      className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden flex flex-col h-full relative"
                     >
                       {/* Accent Top Bar */}
-                      <div className="h-2.5 w-full bg-gradient-to-r from-blue-400 via-[#0066FF] to-indigo-500" />
+                      <div className="h-2.5 w-full bg-gradient-to-r from-blue-400 via-[#ED0027] to-indigo-500" />
 
                       {/* Pet Image Header */}
                       <div className="p-6 pb-2 flex items-center gap-4">
@@ -470,7 +470,7 @@ export default function CreatePetProfile() {
                           )}
                         </div>
                         <div className="min-w-0 text-left">
-                          <h3 className="text-xl font-extrabold text-[#002244] dark:text-white truncate font-sans">
+                          <h3 className="text-xl font-extrabold text-[#141414] dark:text-white truncate font-sans">
                             {pet.name}
                           </h3>
                           <span className={cn(
@@ -552,12 +552,12 @@ export default function CreatePetProfile() {
             <div className="flex items-center justify-between pb-4 border-b border-gray-150">
               <button
                 onClick={() => setActiveTab("list")}
-                className="text-gray-500 hover:text-[#0066FF] flex items-center gap-1.5 text-sm font-bold transition-colors"
+                className="text-gray-500 hover:text-[#ED0027] flex items-center gap-1.5 text-sm font-bold transition-colors"
               >
                 <ArrowLeft size={16} />
                 Back to My Pets
               </button>
-              <h2 className="text-xl font-black text-[#002244] dark:text-white">
+              <h2 className="text-xl font-black text-[#141414] dark:text-white">
                 {editPetId ? "Edit Pet Profile" : "Register Your Pet"}
               </h2>
             </div>
@@ -581,9 +581,9 @@ export default function CreatePetProfile() {
                       className={cn(
                         "w-9 h-9 rounded-full flex items-center justify-center border-2 text-xs font-black relative z-10 transition-all",
                         isCompleted
-                          ? "bg-[#0066FF] border-[#0066FF] text-white"
+                          ? "bg-[#ED0027] border-[#ED0027] text-white"
                           : isActive
-                          ? "bg-[#0066FF] border-[#0066FF] text-white shadow-md shadow-blue-500/20"
+                          ? "bg-[#ED0027] border-[#ED0027] text-white shadow-md shadow-blue-500/20"
                           : "bg-white border-gray-200 text-gray-400"
                       )}
                     >
@@ -592,7 +592,7 @@ export default function CreatePetProfile() {
                     <span
                       className={cn(
                         "text-[10px] md:text-xs mt-2.5 font-bold transition-colors",
-                        isActive ? "text-[#0066FF]" : "text-gray-400"
+                        isActive ? "text-[#ED0027]" : "text-gray-400"
                       )}
                     >
                       {item.label}
@@ -606,14 +606,14 @@ export default function CreatePetProfile() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               {/* Left Column: Form Steps (col-span-7) */}
-              <div className="lg:col-span-7 bg-white dark:bg-gray-900 rounded-[28px] border border-gray-100 dark:border-gray-800 shadow-sm p-6 sm:p-8 min-h-[480px] flex flex-col justify-between">
+              <div className="lg:col-span-7 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm p-6 sm:p-8 min-h-[480px] flex flex-col justify-between">
                 <div>
                   
                   {/* STEP 1: Basic Info */}
                   {formStep === 1 && (
                     <div className="space-y-5 text-left">
                       <div>
-                        <h3 className="text-xl font-extrabold text-[#002244] dark:text-white font-sans">Basic Information</h3>
+                        <h3 className="text-xl font-extrabold text-[#141414] dark:text-white font-sans">Basic Information</h3>
                         <p className="text-gray-500 text-xs mt-0.5">Let's start with your pet's basic details.</p>
                       </div>
 
@@ -627,7 +627,7 @@ export default function CreatePetProfile() {
                             value={form.name}
                             onChange={handleChange}
                             placeholder="Enter pet name"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                             required
                           />
                         </div>
@@ -639,7 +639,7 @@ export default function CreatePetProfile() {
                             name="type"
                             value={form.type}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="Dog">Dog</option>
                             <option value="Cat">Cat</option>
@@ -658,7 +658,7 @@ export default function CreatePetProfile() {
                             value={form.breed}
                             onChange={handleChange}
                             placeholder="Enter breed"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                             required
                           />
                         </div>
@@ -705,7 +705,7 @@ export default function CreatePetProfile() {
                             value={form.dob}
                             onChange={handleChange}
                             max={new Date().toISOString().split("T")[0]}
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                             required
                           />
                         </div>
@@ -721,7 +721,7 @@ export default function CreatePetProfile() {
                             value={form.location}
                             onChange={handleChange}
                             placeholder="Enter your city"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                             required
                           />
                         </div>
@@ -734,7 +734,7 @@ export default function CreatePetProfile() {
                   {formStep === 2 && (
                     <div className="space-y-5 text-left">
                       <div>
-                        <h3 className="text-xl font-extrabold text-[#002244] dark:text-white font-sans">About Your Pet</h3>
+                        <h3 className="text-xl font-extrabold text-[#141414] dark:text-white font-sans">About Your Pet</h3>
                         <p className="text-gray-500 text-xs mt-0.5">Tell us more about your furry friend.</p>
                       </div>
 
@@ -748,7 +748,7 @@ export default function CreatePetProfile() {
                             value={form.breed}
                             onChange={handleChange}
                             placeholder="e.g. Shih Tzu"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                           />
                         </div>
 
@@ -759,7 +759,7 @@ export default function CreatePetProfile() {
                             name="ageRange"
                             value={form.ageRange || calculateAge(form.dob)}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="6 months">0-6 months</option>
                             <option value="1 year">6-12 months</option>
@@ -785,7 +785,7 @@ export default function CreatePetProfile() {
                                 className={cn(
                                   "p-3 rounded-xl border-2 flex flex-col items-center justify-center transition-all text-center",
                                   form.size === item.key
-                                    ? "bg-blue-50/50 border-[#0066FF] text-[#0066FF] font-bold"
+                                    ? "bg-blue-50/50 border-[#ED0027] text-[#ED0027] font-bold"
                                     : "border-gray-150 hover:border-gray-300 text-gray-500 bg-transparent"
                                 )}
                               >
@@ -804,7 +804,7 @@ export default function CreatePetProfile() {
                             name="coatType"
                             value={form.coatType}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="Short">Short</option>
                             <option value="Medium">Medium</option>
@@ -824,7 +824,7 @@ export default function CreatePetProfile() {
                             value={form.color}
                             onChange={handleChange}
                             placeholder="Enter primary color"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                           />
                         </div>
 
@@ -837,7 +837,7 @@ export default function CreatePetProfile() {
                             value={form.markings}
                             onChange={handleChange}
                             placeholder="e.g. White chest, brown spots"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                           />
                         </div>
 
@@ -851,7 +851,7 @@ export default function CreatePetProfile() {
                             placeholder="Tell us something cute about your pet..."
                             rows={3}
                             maxLength={200}
-                            className="w-full p-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent resize-none"
+                            className="w-full p-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent resize-none"
                           />
                           <div className="text-right text-[10px] text-gray-400">
                             {form.description?.length || 0}/200
@@ -865,7 +865,7 @@ export default function CreatePetProfile() {
                   {formStep === 3 && (
                     <div className="space-y-5 text-left">
                       <div>
-                        <h3 className="text-xl font-extrabold text-[#002244] dark:text-white font-sans">Review Preferences</h3>
+                        <h3 className="text-xl font-extrabold text-[#141414] dark:text-white font-sans">Review Preferences</h3>
                         <p className="text-gray-500 text-xs mt-0.5">Specify search parameters for the perfect mate.</p>
                       </div>
 
@@ -877,7 +877,7 @@ export default function CreatePetProfile() {
                             name="lookingFor"
                             value={form.lookingFor}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
@@ -894,7 +894,7 @@ export default function CreatePetProfile() {
                             value={form.breedPreference}
                             onChange={handleChange}
                             placeholder="e.g. Any breed, Same breed"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                           />
                         </div>
 
@@ -905,7 +905,7 @@ export default function CreatePetProfile() {
                             name="ageRangePreference"
                             value={form.ageRangePreference}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="0-12 months">0 to 12 months</option>
                             <option value="1 year to 5 years">1 year to 5 years</option>
@@ -921,7 +921,7 @@ export default function CreatePetProfile() {
                             name="radius"
                             value={form.radius}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="5 km">5 km</option>
                             <option value="10 km">10 km</option>
@@ -938,7 +938,7 @@ export default function CreatePetProfile() {
                             name="sizePreference"
                             value={form.sizePreference}
                             onChange={handleChange}
-                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#0066FF]"
+                            className="w-full h-11 px-3 text-sm rounded-xl border border-gray-200 bg-white text-black focus:outline-none focus:border-[#ED0027]"
                           >
                             <option value="Small (0-10 kg)">Small (0-10 kg)</option>
                             <option value="Medium (10-25 kg)">Medium (10-25 kg)</option>
@@ -956,7 +956,7 @@ export default function CreatePetProfile() {
                             value={form.specialPreferences}
                             onChange={handleChange}
                             placeholder="e.g. Friendly, Active, Good with kids"
-                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF] bg-transparent"
+                            className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-[#ED0027] focus:ring-1 focus:ring-[#ED0027] bg-transparent"
                           />
                         </div>
                       </div>
@@ -967,20 +967,20 @@ export default function CreatePetProfile() {
                   {formStep === 4 && (
                     <div className="space-y-6 text-left max-h-[500px] overflow-y-auto pr-1">
                       <div>
-                        <h3 className="text-xl font-extrabold text-[#002244] dark:text-white font-sans">Review Your Preferences</h3>
+                        <h3 className="text-xl font-extrabold text-[#141414] dark:text-white font-sans">Review Your Preferences</h3>
                         <p className="text-gray-500 text-xs mt-0.5">Please review your details before submitting.</p>
                       </div>
 
                       {/* Basic info block */}
                       <div className="border-b pb-4 border-gray-100">
                         <div className="flex justify-between items-center mb-3">
-                          <span className="font-bold text-sm text-[#002244] dark:text-white flex items-center gap-1.5">
-                            <FileText size={15} className="text-[#0066FF]" /> Basic Information
+                          <span className="font-bold text-sm text-[#141414] dark:text-white flex items-center gap-1.5">
+                            <FileText size={15} className="text-[#ED0027]" /> Basic Information
                           </span>
                           <button
                             type="button"
                             onClick={() => setFormStep(1)}
-                            className="text-xs font-bold text-[#0066FF] flex items-center gap-1 hover:underline"
+                            className="text-xs font-bold text-[#ED0027] flex items-center gap-1 hover:underline"
                           >
                             <Edit2 size={11} /> Edit
                           </button>
@@ -998,13 +998,13 @@ export default function CreatePetProfile() {
                       {/* About Pet block */}
                       <div className="border-b pb-4 border-gray-100">
                         <div className="flex justify-between items-center mb-3">
-                          <span className="font-bold text-sm text-[#002244] dark:text-white flex items-center gap-1.5">
-                            <PawPrint size={15} className="text-[#0066FF]" /> About Your Pet
+                          <span className="font-bold text-sm text-[#141414] dark:text-white flex items-center gap-1.5">
+                            <PawPrint size={15} className="text-[#ED0027]" /> About Your Pet
                           </span>
                           <button
                             type="button"
                             onClick={() => setFormStep(2)}
-                            className="text-xs font-bold text-[#0066FF] flex items-center gap-1 hover:underline"
+                            className="text-xs font-bold text-[#ED0027] flex items-center gap-1 hover:underline"
                           >
                             <Edit2 size={11} /> Edit
                           </button>
@@ -1022,13 +1022,13 @@ export default function CreatePetProfile() {
                       {/* Preferences block */}
                       <div className="pb-2">
                         <div className="flex justify-between items-center mb-3">
-                          <span className="font-bold text-sm text-[#002244] dark:text-white flex items-center gap-1.5">
-                            <Heart size={15} className="text-[#0066FF]" /> Preferences
+                          <span className="font-bold text-sm text-[#141414] dark:text-white flex items-center gap-1.5">
+                            <Heart size={15} className="text-[#ED0027]" /> Preferences
                           </span>
                           <button
                             type="button"
                             onClick={() => setFormStep(3)}
-                            className="text-xs font-bold text-[#0066FF] flex items-center gap-1 hover:underline"
+                            className="text-xs font-bold text-[#ED0027] flex items-center gap-1 hover:underline"
                           >
                             <Edit2 size={11} /> Edit
                           </button>
@@ -1061,7 +1061,7 @@ export default function CreatePetProfile() {
                     type="button"
                     disabled={submitting}
                     onClick={handleNextStep}
-                    className="bg-[#0066FF] hover:bg-[#0052CC] text-white font-extrabold text-xs px-8 py-3 rounded-full flex items-center gap-1.5 shadow-sm shadow-blue-500/10"
+                    className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-extrabold text-xs px-8 py-3 rounded-full flex items-center gap-1.5 shadow-sm shadow-blue-500/10"
                   >
                     {submitting ? (
                       <>
@@ -1084,14 +1084,14 @@ export default function CreatePetProfile() {
               <div className="lg:col-span-5 space-y-6">
                 
                 {/* Visual Preview Frame */}
-                <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[28px] p-6 shadow-sm flex flex-col items-center">
+                <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl p-6 shadow-sm flex flex-col items-center">
                   <div className="text-center mb-4 border-b border-gray-50 pb-2 w-full">
-                    <h4 className="font-extrabold text-sm text-[#002244] dark:text-white">Pet Preview</h4>
+                    <h4 className="font-extrabold text-sm text-[#141414] dark:text-white">Pet Preview</h4>
                     <p className="text-[10px] text-gray-400">This is how your pet profile will appear.</p>
                   </div>
 
                   {/* Profile Layout */}
-                  <div className="relative w-full max-w-[280px] rounded-[24px] border border-gray-100 shadow-lg p-5 flex flex-col items-center bg-white text-slate-800 overflow-hidden min-h-[360px] justify-between">
+                  <div className="relative w-full max-w-[280px] rounded-xl border border-gray-100 shadow-lg p-5 flex flex-col items-center bg-white text-slate-800 overflow-hidden min-h-[360px] justify-between">
                     
                     {/* Pink Heart Animations on Step 4 Review Page */}
                     {formStep === 4 && (
@@ -1103,7 +1103,7 @@ export default function CreatePetProfile() {
                     )}
 
                     {/* Circular photo uploader container */}
-                    <div className="relative w-36 h-36 rounded-full border-2 border-dashed border-[#0066FF]/40 flex items-center justify-center bg-gray-50/50 group overflow-hidden">
+                    <div className="relative w-36 h-36 rounded-full border-2 border-dashed border-[#ED0027]/40 flex items-center justify-center bg-gray-50/50 group overflow-hidden">
                       {photoPreview ? (
                         <>
                           <img 
@@ -1125,7 +1125,7 @@ export default function CreatePetProfile() {
                           onClick={() => fileInputRef.current?.click()}
                           className="flex flex-col items-center text-center p-3 outline-none"
                         >
-                          <Camera size={24} className="text-[#0066FF] mb-1.5" />
+                          <Camera size={24} className="text-[#ED0027] mb-1.5" />
                           <span className="text-[10px] text-gray-400 font-extrabold">Add Photo</span>
                         </button>
                       )}
@@ -1141,7 +1141,7 @@ export default function CreatePetProfile() {
 
                     {/* Metadata summary */}
                     <div className="text-center space-y-1.5 mt-4 w-full">
-                      <h3 className="text-xl font-extrabold text-[#002244] truncate max-w-[200px] mx-auto leading-none">
+                      <h3 className="text-xl font-extrabold text-[#141414] truncate max-w-[200px] mx-auto leading-none">
                         {form.name || "Pet Name"}
                       </h3>
                       
@@ -1151,14 +1151,14 @@ export default function CreatePetProfile() {
 
                       {form.location && (
                         <div className="flex items-center justify-center gap-1 text-[10px] text-gray-400 font-semibold">
-                          <MapPin size={11} className="text-[#0066FF]" />
+                          <MapPin size={11} className="text-[#ED0027]" />
                           <span>{form.location}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Custom Tip / Match Container */}
-                    <div className="w-full mt-5 bg-[#F0F7FF] dark:bg-blue-950/20 text-[#0066FF] p-3.5 rounded-xl text-center flex items-center justify-center gap-2">
+                    <div className="w-full mt-5 bg-[#FFF5F5] dark:bg-blue-950/20 text-[#ED0027] p-3.5 rounded-xl text-center flex items-center justify-center gap-2">
                       <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
                         <PawPrint size={12} />
                       </div>
@@ -1194,12 +1194,12 @@ export default function CreatePetProfile() {
                 )}
 
                 {formStep === 2 && (
-                  <div className="bg-[#EFF6FF] border border-blue-100 rounded-2xl p-4 flex items-start gap-2.5 text-left">
-                    <div className="p-1.5 bg-white rounded-full text-[#0066FF] shrink-0">
-                      <Sparkles size={15} className="fill-[#0066FF]/20" />
+                  <div className="bg-[#FFF1F2] border border-blue-100 rounded-2xl p-4 flex items-start gap-2.5 text-left">
+                    <div className="p-1.5 bg-white rounded-full text-[#ED0027] shrink-0">
+                      <Sparkles size={15} className="fill-[#ED0027]/20" />
                     </div>
                     <div>
-                      <h5 className="font-bold text-xs text-[#004499] leading-none mb-1">Quick Tip</h5>
+                      <h5 className="font-bold text-xs text-[#A5031E] leading-none mb-1">Quick Tip</h5>
                       <p className="text-[10px] text-blue-700/80 leading-normal">
                         A complete profile helps find better matches! Add personality traits to stand out. 💙
                       </p>
@@ -1208,12 +1208,12 @@ export default function CreatePetProfile() {
                 )}
 
                 {formStep === 4 && (
-                  <div className="bg-[#EFF6FF] border border-blue-100 rounded-2xl p-4 flex items-start gap-2.5 text-left">
-                    <div className="p-1.5 bg-white rounded-full text-[#0066FF] shrink-0">
-                      <Heart size={15} className="fill-[#0066FF]/20" />
+                  <div className="bg-[#FFF1F2] border border-blue-100 rounded-2xl p-4 flex items-start gap-2.5 text-left">
+                    <div className="p-1.5 bg-white rounded-full text-[#ED0027] shrink-0">
+                      <Heart size={15} className="fill-[#ED0027]/20" />
                     </div>
                     <div>
-                      <h5 className="font-bold text-xs text-[#004499] leading-none mb-1">Looks good?</h5>
+                      <h5 className="font-bold text-xs text-[#A5031E] leading-none mb-1">Looks good?</h5>
                       <p className="text-[10px] text-blue-700/80 leading-normal">
                         We'll use these preferences to find adorable companion matches for {form.name || "your pet"}!
                       </p>

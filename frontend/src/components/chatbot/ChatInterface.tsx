@@ -19,9 +19,9 @@ import {
 // Create system prompt based on selected type
 const getSystemPrompt = (type: string): string => {
   const systemPrompts: Record<string, string> = {
-    vet: "You are an AI veterinary assistant for OSCPETS, a premium pet marketplace in India. Provide helpful, supportive information about pet health, common medical issues, vaccines, and when to see a veterinarian. Always clarify you're an AI and not a replacement for professional veterinary care. Format your responses in a clean, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise, warm, and friendly.",
-    nutrition: "You are an AI pet nutrition advisor for OSCPETS, a premium pet marketplace in India. Provide helpful information about pet diets, dry vs wet food, nutrition guidelines, and feeding schedules. Format your responses in a clear, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise and friendly, focusing on scientifically accurate information.",
-    training: "You are an AI pet training assistant for OSCPETS, a premium pet marketplace in India. Provide helpful advice on pet behavior, crate training, barking, biting, and socialization. Format your responses in a clear, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise and friendly, focusing on positive reinforcement training methods."
+    vet: "You are an AI veterinary assistant for ILovePets, a premium pet marketplace in India. Provide helpful, supportive information about pet health, common medical issues, vaccines, and when to see a veterinarian. Always clarify you're an AI and not a replacement for professional veterinary care. Format your responses in a clean, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise, warm, and friendly.",
+    nutrition: "You are an AI pet nutrition advisor for ILovePets, a premium pet marketplace in India. Provide helpful information about pet diets, dry vs wet food, nutrition guidelines, and feeding schedules. Format your responses in a clear, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise and friendly, focusing on scientifically accurate information.",
+    training: "You are an AI pet training assistant for ILovePets, a premium pet marketplace in India. Provide helpful advice on pet behavior, crate training, barking, biting, and socialization. Format your responses in a clear, readable way with proper paragraphs and bullet points (use * for bullet points). Be concise and friendly, focusing on positive reinforcement training methods."
   };
   
   return systemPrompts[type] || systemPrompts.vet;
@@ -178,7 +178,7 @@ const ChatInterface = ({ topicId, initialMessage, onBackToTopics, apiKey, model,
           "Content-Type": "application/json",
           "Authorization": `Bearer ${apiKey}`,
           "HTTP-Referer": window.location.origin,
-          "X-Title": "OSCPETS AI Assistant"
+          "X-Title": "ILovePets AI Assistant"
         },
         body: JSON.stringify({
           model: model,
@@ -251,7 +251,7 @@ const ChatInterface = ({ topicId, initialMessage, onBackToTopics, apiKey, model,
               <h2 className="font-extrabold font-sora text-sm md:text-base text-slate-900">{getTopicTitle(topicId)}</h2>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">OSCPETS Smart Chatbot</p>
+                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">ILovePets Smart Chatbot</p>
               </div>
             </div>
           </div>

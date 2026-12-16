@@ -364,7 +364,7 @@ const UserOrders = () => {
         key: keyId || "rzp_test_placeholder",
         amount: Math.round(order.totalAmount * 100),
         currency: "INR",
-        name: "OSCPETS Marketplace",
+        name: "ILovePets Marketplace",
         description: `Order Payment (#${order._id.slice(-6)})`,
         order_id: razorpayOrderId,
         prefill: {
@@ -372,7 +372,7 @@ const UserOrders = () => {
           contact: order.customer.phone,
           email: user?.email || "",
         },
-        theme: { color: "#2563EB" },
+        theme: { color: "#ED0027" },
         handler: async (response) => {
           try {
             await axios.post("/payments/verify", {
@@ -404,7 +404,7 @@ const UserOrders = () => {
             </div>
             <h2 className="text-xl font-bold font-sora text-slate-800">Please Sign In</h2>
             <p className="text-sm text-gray-500">
-              Sign in to your OSCPETS account to view and track your orders.
+              Sign in to your ILovePets account to view and track your orders.
             </p>
             <Link to="/login" className="btn-primary inline-block w-full">
               Sign In to Your Account
@@ -419,7 +419,7 @@ const UserOrders = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       <Helmet>
-        <title>Your Orders | Amazon & Flipkart Style Tracking | OSCPETS</title>
+        <title>Your Orders | Amazon & Flipkart Style Tracking | ILovePets</title>
       </Helmet>
       <Header />
 

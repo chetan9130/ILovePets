@@ -4,7 +4,7 @@ import axios from "@/lib/axios";
 import { ShoppingCart, Package, Zap, Search, ArrowUpDown, ChevronLeft, ChevronRight, HeartPulse, Scissors, Tag, Gamepad2, UtensilsCrossed, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { API_URL as API, formatImageUrl } from "@/lib/utils";
@@ -24,14 +24,20 @@ interface Product {
 const PetStore = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [cart, setCart] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  
-  // Filter and Search states
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  // Filter and Search states (seeded from ?q= and ?category= set by the header search / home categories)
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+  const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "All");
+
+  useEffect(() => {
+    setSearchQuery(searchParams.get("q") || "");
+    setSelectedCategory(searchParams.get("category") || "All");
+  }, [searchParams]);
   const [sortBy, setSortBy] = useState("default");
 
   // Pagination states
@@ -142,7 +148,7 @@ const PetStore = () => {
   return (
     <div className="min-h-screen bg-slate-50/50 flex flex-col font-sans">
       <Helmet>
-        <title>Products Store | OSCPETS</title>
+        <title>Products Store | ILovePets</title>
       </Helmet>
       <Header />
 
@@ -182,7 +188,7 @@ const PetStore = () => {
               onClick={() => navigate("/cart")}
               className="py-6 px-5 border border-gray-100 bg-white hover:bg-slate-50 rounded-2xl text-xs font-bold flex items-center gap-2 text-gray-700 shadow-sm"
             >
-              <ShoppingCart className="w-4 h-4 text-[#0066FF]" />
+              <ShoppingCart className="w-4 h-4 text-[#ED0027]" />
               Cart ({cart.reduce((sum, i) => sum + (i.qty || 1), 0)})
             </Button>
           </div>
@@ -198,8 +204,8 @@ const PetStore = () => {
                 onClick={() => setSelectedCategory(cat.name)}
                 className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm border ${
                   isActive
-                    ? "bg-[#0066FF] border-[#0066FF] text-white"
-                    : "bg-white border-gray-100 text-gray-500 hover:text-[#0066FF] hover:border-blue-100"
+                    ? "bg-[#ED0027] border-[#ED0027] text-white"
+                    : "bg-white border-gray-100 text-gray-500 hover:text-[#ED0027] hover:border-blue-100"
                 }`}
               >
                 {cat.icon}
@@ -215,7 +221,7 @@ const PetStore = () => {
             {[...Array(8)].map((_, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-[28px] border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 animate-pulse h-[390px]"
+                className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between p-5 space-y-4 animate-pulse h-[390px]"
               >
                 <div className="h-44 bg-slate-100 rounded-2xl w-full" />
                 <div className="space-y-2">
@@ -229,10 +235,10 @@ const PetStore = () => {
             ))}
           </div>
         ) : currentProducts.length === 0 ? (
-          <div className="bg-white p-16 text-center border border-gray-100 rounded-[28px] max-w-lg mx-auto space-y-4 shadow-sm">
+          <div className="bg-white p-16 text-center border border-gray-100 rounded-xl max-w-lg mx-auto space-y-4 shadow-sm">
             <Package className="w-16 h-16 mx-auto text-gray-300 animate-pulse" />
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-[#002244]">No Products Found</h3>
+              <h3 className="text-lg font-black text-[#141414]">No Products Found</h3>
               <p className="text-sm text-gray-500 font-semibold">We couldn't find any products matching your search query or category.</p>
             </div>
           </div>
@@ -242,11 +248,11 @@ const PetStore = () => {
               <div
                 key={product._id}
                 onClick={() => navigate(`/product/${product._id}`)}
-                className="group bg-white rounded-[28px] border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-300 cursor-pointer relative h-[410px]"
+                className="group bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all duration-300 cursor-pointer relative h-[410px]"
               >
                 <div>
                   {/* Category Badge on top of image */}
-                  <span className="absolute top-4 left-4 z-10 px-3 py-1 text-[9px] font-extrabold bg-[#EFF6FF] text-[#0066FF] border border-blue-50 rounded-full uppercase tracking-wider shadow-sm">
+                  <span className="absolute top-4 left-4 z-10 px-3 py-1 text-[9px] font-extrabold bg-[#FFF1F2] text-[#ED0027] border border-blue-50 rounded-full uppercase tracking-wider shadow-sm">
                     {product.category}
                   </span>
 
@@ -265,7 +271,7 @@ const PetStore = () => {
 
                   {/* Body Content */}
                   <div className="p-5 space-y-2">
-                    <h3 className="font-extrabold text-[#002244] text-[15px] font-sora line-clamp-1 group-hover:text-[#0066FF] transition-colors leading-tight">
+                    <h3 className="font-extrabold text-[#141414] text-[15px] font-sora line-clamp-1 group-hover:text-[#ED0027] transition-colors leading-tight">
                       {product.name}
                     </h3>
                     <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed font-semibold">
@@ -277,7 +283,7 @@ const PetStore = () => {
                 {/* Footer Content */}
                 <div className="p-5 pt-0 space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-xl font-black text-[#002244] font-sora">
+                    <span className="text-xl font-black text-[#141414] font-sora">
                       ₹{product.price.toLocaleString()}
                     </span>
                     <span className="text-[11px] font-extrabold">
@@ -299,7 +305,7 @@ const PetStore = () => {
                       disabled={product.stock <= 0}
                       className="flex-1 py-2.5 rounded-xl border border-gray-250 hover:bg-slate-50 text-gray-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
                     >
-                      <ShoppingCart size={13} className="text-[#0066FF]" /> Add
+                      <ShoppingCart size={13} className="text-[#ED0027]" /> Add
                     </button>
 
                     <button
@@ -308,7 +314,7 @@ const PetStore = () => {
                         buyNow(product);
                       }}
                       disabled={product.stock <= 0}
-                      className="flex-1 py-2.5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 shadow-md shadow-blue-500/10"
+                      className="flex-1 py-2.5 rounded-xl bg-[#ED0027] hover:bg-[#C8001F] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 shadow-md shadow-blue-500/10"
                     >
                       <Zap size={13} className="fill-current" /> Buy
                     </button>
@@ -339,7 +345,7 @@ const PetStore = () => {
                   onClick={() => setCurrentPage(pageNumber)}
                   className={`w-10 h-10 rounded-full text-xs font-bold transition-all border shadow-sm ${
                     isActive
-                      ? "bg-[#0066FF] border-[#0066FF] text-white"
+                      ? "bg-[#ED0027] border-[#ED0027] text-white"
                       : "bg-white border-gray-200 text-gray-600 hover:bg-slate-50"
                   }`}
                 >

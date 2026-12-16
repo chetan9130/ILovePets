@@ -49,7 +49,7 @@ const ForgotPassword: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-white via-blue-50/30 to-sky-100/20 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 px-4 py-8 relative font-sans">
       <Helmet>
-        <title>Forgot Password | OSCPETS</title>
+        <title>Forgot Password | ILovePets</title>
       </Helmet>
 
       <motion.div
@@ -58,7 +58,7 @@ const ForgotPassword: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-[24px] shadow-[0_12px_40px_0_rgba(59,130,246,0.06)] border border-white/40 dark:border-gray-700/30 px-6 py-8 md:px-8 md:py-10">
+        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-xl shadow-[0_12px_40px_0_rgba(237,0,39,0.06)] border border-white/40 dark:border-gray-700/30 px-6 py-8 md:px-8 md:py-10">
           <div className="flex justify-center mb-4">
             <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/40 text-osc-blue dark:text-blue-400 flex items-center justify-center shadow-inner">
               <KeyRound className="w-8 h-8" />
@@ -76,7 +76,7 @@ const ForgotPassword: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-3.5 mb-5 rounded-[14px] bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-xs font-semibold"
+              className="flex items-center gap-2.5 p-3.5 mb-5 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-xs font-semibold"
             >
               <AlertCircle className="h-4 w-4 flex-shrink-0" />
               <span>{error}</span>
@@ -87,7 +87,7 @@ const ForgotPassword: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-3.5 mb-5 rounded-[14px] bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-xs font-semibold"
+              className="flex items-center gap-2.5 p-3.5 mb-5 rounded-lg bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-xs font-semibold"
             >
               <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
               <span>{success}</span>
@@ -105,14 +105,14 @@ const ForgotPassword: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               />
             </div>
 
             <motion.button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-[16px] font-bold shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 hover:shadow-lg transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
               whileTap={{ scale: 0.98 }}
             >
               {loading ? (

@@ -42,7 +42,7 @@ const AdminAddVet = () => {
   return (
     <div className="p-6 max-w-xl mx-auto bg-white shadow rounded-xl">
       <Helmet>
-        <title>Add Veterinarian | Admin Tools | OSCPETS</title>
+        <title>Add Veterinarian | Admin Tools | ILovePets</title>
       </Helmet>
       <h2 className="text-2xl font-bold mb-4">Add Vet</h2>
 

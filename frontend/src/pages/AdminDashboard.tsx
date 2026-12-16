@@ -684,7 +684,7 @@ const AdminDashboard: React.FC = () => {
   return (
     <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
       <Helmet>
-        <title>Admin Command Center | OSCPETS Enterprise</title>
+        <title>Admin Command Center | ILovePets Enterprise</title>
       </Helmet>
 
       {/* ========================================================= */}
@@ -695,17 +695,17 @@ const AdminDashboard: React.FC = () => {
           {/* Brand Header */}
           <div className="flex items-center justify-between px-2 pt-1">
             <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 p-0.5 shadow-lg shadow-blue-500/20 flex items-center justify-center">
+              <div className="h-11 w-11 rounded-xl bg-white border border-line shadow-sm flex items-center justify-center">
                 <img
-                  src="/lovable-uploads/oscnew.png"
-                  alt="OSCPETS"
-                  className="h-8 w-8 object-contain filter brightness-0 invert"
+                  src="/favicon.svg"
+                  alt="ILovePets"
+                  className="h-8 w-8 object-contain"
                 />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-base tracking-tight font-sora text-slate-900 dark:text-white">
-                    OSCPETS
+                    ILovePets
                   </span>
                   <span className="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60">
                     Admin
@@ -886,7 +886,7 @@ const AdminDashboard: React.FC = () => {
               <p className="text-xs font-bold truncate text-slate-800 dark:text-slate-200">
                 Super Administrator
               </p>
-              <p className="text-[10px] text-slate-400 truncate">admin@oscpets.com</p>
+              <p className="text-[10px] text-slate-400 truncate">admin@ilovepets.com</p>
             </div>
           </div>
 

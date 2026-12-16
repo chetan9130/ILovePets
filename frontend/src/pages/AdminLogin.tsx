@@ -39,7 +39,7 @@ const AdminLogin: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-white via-blue-50/30 to-sky-100/20 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 relative overflow-hidden px-4 font-sans">
       <Helmet>
-        <title>Admin Console Login | OSCPETS</title>
+        <title>Admin Console Login | ILovePets</title>
       </Helmet>
       <motion.div
         className="relative z-10 w-full max-w-lg"
@@ -48,15 +48,15 @@ const AdminLogin: React.FC = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <motion.div
-          className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-[24px] shadow-[0_12px_40px_0_rgba(59,130,246,0.04)] border border-white/40 dark:border-gray-700/30 px-10 py-12"
+          className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-xl shadow-[0_12px_40px_0_rgba(237,0,39,0.04)] border border-white/40 dark:border-gray-700/30 px-10 py-12"
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
           <div className="flex justify-center mb-4">
             <img 
-              src="/lovable-uploads/oscnew.png" 
-              alt="OSCPETS Logo" 
+              src="/brand/logo.webp" 
+              alt="I Love Pets" 
               className="h-10 md:h-12"
             />
           </div>
@@ -87,7 +87,7 @@ const AdminLogin: React.FC = () => {
               placeholder="Enter your email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+              className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
@@ -97,7 +97,7 @@ const AdminLogin: React.FC = () => {
               placeholder="Enter your password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+              className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
@@ -116,7 +116,7 @@ const AdminLogin: React.FC = () => {
             </div>
             <motion.button
               type="submit"
-              className="w-full mt-2 py-3.5 rounded-[16px] bg-gradient-to-r from-osc-blue to-osc-cyan text-white font-bold hover:opacity-95 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition duration-200 disabled:opacity-50"
+              className="w-full mt-2 py-3.5 rounded-lg bg-gradient-to-r from-osc-blue to-osc-cyan text-white font-bold hover:opacity-95 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition duration-200 disabled:opacity-50"
               disabled={loading}
               whileTap={{ scale: 0.98 }}
               whileHover={{ scale: 1.01 }}

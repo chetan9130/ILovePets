@@ -559,7 +559,7 @@ const VideoConsultation: React.FC = () => {
   return (
     <div className="h-screen w-screen bg-gradient-to-tr from-sky-50 via-white to-blue-50/50 text-slate-800 flex flex-col font-sans overflow-hidden select-none relative">
       <Helmet>
-        <title>Live Video Consultation | OSCPETS</title>
+        <title>Live Video Consultation | ILovePets</title>
       </Helmet>
 
       {/* SaaS Ambient Glows */}
@@ -753,7 +753,7 @@ const VideoConsultation: React.FC = () => {
                             </span>
                           )}
                           <div
-                            className={`px-3.5 py-2.5 text-xs rounded-[16px] shadow-sm leading-relaxed ${
+                            className={`px-3.5 py-2.5 text-xs rounded-lg shadow-sm leading-relaxed ${
                               m.senderRole === "system"
                                 ? "bg-transparent text-slate-400 italic font-semibold text-center"
                                 : m.senderRole === role
@@ -887,7 +887,7 @@ const VideoConsultation: React.FC = () => {
         
         {/* Left Side: Call Info & Timer */}
         <div className="hidden md:flex items-center gap-3 text-xs md:text-sm text-slate-650 font-semibold">
-          <span className="font-sora tracking-wide text-slate-800">OSCPETS Telehealth</span>
+          <span className="font-sora tracking-wide text-slate-800">ILovePets Telehealth</span>
           <span className="text-sky-200">|</span>
           <span className="font-mono bg-sky-50 border border-sky-100 px-2.5 py-1 rounded text-xs text-sky-600 shadow-sm">
             {formatTime(callDuration)}
@@ -953,7 +953,7 @@ const VideoConsultation: React.FC = () => {
                 exitCall();
               }
             }}
-            className="w-12 h-10 sm:w-14 sm:h-12 bg-gradient-to-r from-red-500 to-rose-500 hover:from-red-600 hover:to-rose-600 text-white rounded-[20px] sm:rounded-[24px] flex items-center justify-center shadow-lg shadow-red-500/20 hover:scale-[1.05] active:scale-[0.98] transition-all border border-red-500/20"
+            className="w-12 h-10 sm:w-14 sm:h-12 bg-gradient-to-r from-red-500 to-rose-500 hover:from-red-600 hover:to-rose-600 text-white rounded-xl sm:rounded-xl flex items-center justify-center shadow-lg shadow-red-500/20 hover:scale-[1.05] active:scale-[0.98] transition-all border border-red-500/20"
             title="Leave Session"
           >
             <PhoneOff size={18} className="sm:size-5" />

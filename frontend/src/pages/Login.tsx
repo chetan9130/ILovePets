@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import AuthLayout from "@/components/AuthLayout";
 import axios from "../lib/axios";
 import {
   User as UserIcon,
@@ -132,39 +133,35 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-white via-blue-50/30 to-sky-100/20 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 px-4 py-8 relative overflow-hidden font-sans">
+    <AuthLayout>
       <Helmet>
-        <title>Login | Sign In | OSCPETS</title>
+        <title>Login | Sign In | ILovePets</title>
       </Helmet>
-      
-      {/* Visual Background Elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] rounded-full bg-blue-100/40 dark:bg-blue-900/10 blur-3xl -z-10 animate-float" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[45rem] h-[45rem] rounded-full bg-cyan-100/30 dark:bg-cyan-900/10 blur-3xl -z-10" />
- 
+
       <motion.div
-        className="w-full max-w-2xl z-10"
+        className="w-full max-w-xl z-10"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-[24px] shadow-[0_12px_40px_0_rgba(59,130,246,0.04)] border border-white/40 dark:border-gray-700/30 px-6 py-8 md:px-10 md:py-10">
-          <div className="flex justify-center mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-[10px] shadow-[0_8px_30px_rgba(20,20,20,0.06)] border border-line dark:border-gray-700/30 px-6 py-8 md:px-10 md:py-9">
+          <div className="flex justify-center mb-6 lg:hidden">
             <img
-              src="/lovable-uploads/oscnew.png"
-              alt="OSCPETS"
+              src="/brand/logo.webp"
+              alt="ILovePets"
               className="h-12 md:h-14 object-contain"
             />
           </div>
  
-          <h2 className="text-3xl font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
-            Welcome to OSCPETS
-          </h2>
+          <h1 className="text-3xl md:text-[34px] font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
+            Welcome back
+          </h1>
           <p className="text-center text-gray-500 dark:text-gray-400 text-sm mb-6 font-medium">
             Access your portal to explore deals, manage appointments, or track sales.
           </p>
  
           {/* Unified Login Role Tabs */}
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-1.5 bg-gray-100/60 dark:bg-gray-900/60 p-1.5 rounded-[18px] mb-8">
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-1.5 bg-gray-100/60 dark:bg-gray-900/60 p-1.5 rounded-lg mb-6">
             {(["user", "vet", "vendor", "agent", "delivery", "admin"] as Role[]).map((role) => (
               <button
                 key={role}
@@ -191,7 +188,7 @@ const Login: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-[16px] bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
+              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
             >
               <AlertCircle className="h-5 w-5 flex-shrink-0" />
               <span>{error}</span>
@@ -202,7 +199,7 @@ const Login: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-[16px] bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
+              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
             >
               <CheckCircle className="h-5 w-5 flex-shrink-0" />
               <span>{success}</span>
@@ -224,7 +221,7 @@ const Login: React.FC = () => {
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                   maxLength={10}
                   required
-                  className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                  className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 />
               </div>
             )}
@@ -241,7 +238,7 @@ const Login: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required={activeTab === "admin"}
-                  className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                  className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 />
               </div>
             )}
@@ -268,7 +265,7 @@ const Login: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 rounded-[16px] border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                  className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 />
               </div>
             )}
@@ -283,7 +280,7 @@ const Login: React.FC = () => {
             <motion.button
               type="submit"
               disabled={loading}
-              className="w-full mt-4 py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-[16px] font-bold shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-4 py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
               whileTap={{ scale: 0.98 }}
             >
               {loading ? "Authenticating..." : `Login as ${activeTab.toUpperCase()}`}
@@ -303,7 +300,7 @@ const Login: React.FC = () => {
           )}
         </div>
       </motion.div>
-    </div>
+    </AuthLayout>
   );
 };
 

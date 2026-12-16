@@ -1,0 +1,14 @@
+Pixel sprites used in the header play lane (src/components/PetPlayLane.tsx)
+
+shepherd-run.png, shepherd-bark.png
+  "German Shepherd" by Shepardskin - CC0 (public domain)
+  https://opengameart.org/content/german-shepherd-0
+  Frames re-packed into horizontal strips (x1 size).
+
+cat-idle.png, cat-sit.png, cat-walk.png, cat-run.png
+  "Cat Sprites" by Shepardskin - CC0 (public domain)
+  https://opengameart.org/content/cat-sprites
+  Frames cut from catspritesoriginal.gif into 22x16 cells, background made transparent.
+
+ball.png
+  Original 8x8 pixel tennis ball (2 frames) made for ILovePets.

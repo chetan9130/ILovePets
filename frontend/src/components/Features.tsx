@@ -67,7 +67,7 @@ const Features = () => {
         
         {/* Section Label, Title & Subtitle */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#0066FF] shadow-sm">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#ED0027] shadow-sm">
             <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 14c-1.8 0-3.3 1.1-3.8 2.6-.4 1.1.2 2.3 1.2 2.8.8.4 1.7.6 2.6.6s1.8-.2 2.6-.6c1-.5 1.6-1.7 1.2-2.8-.5-1.5-2-2.6-3.8-2.6z" />
               <circle cx="7.5" cy="11.5" r="2" />
@@ -78,8 +78,8 @@ const Features = () => {
             <span>Our Services</span>
           </div>
           
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#002244] tracking-tight">
-            Everything Your Pet Needs, <span className="text-[#0066FF]">All in One Place</span>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#141414] tracking-tight">
+            Everything Your Pet Needs, <span className="text-[#ED0027]">All in One Place</span>
           </h2>
           
           <p className="text-[#475569] text-base font-semibold max-w-2xl mx-auto leading-relaxed">
@@ -109,7 +109,7 @@ const Features = () => {
                   </div>
                   
                   {/* Title & Description */}
-                  <h3 className="text-[17px] font-black text-[#002244] group-hover:text-[#0066FF] transition-colors mb-2 leading-snug">
+                  <h3 className="text-[17px] font-black text-[#141414] group-hover:text-[#ED0027] transition-colors mb-2 leading-snug">
                     {service.title}
                   </h3>
                   <p className="text-[#64748B] text-[13px] leading-relaxed font-bold font-sans">
@@ -118,7 +118,7 @@ const Features = () => {
                 </div>
 
                 {/* Arrow Icon at bottom right */}
-                <div className="absolute bottom-5 right-5 text-gray-300 group-hover:text-[#0066FF] group-hover:translate-x-0.5 transition-all">
+                <div className="absolute bottom-5 right-5 text-gray-300 group-hover:text-[#ED0027] group-hover:translate-x-0.5 transition-all">
                   <ArrowRight size={18} />
                 </div>
               </CardWrapper>

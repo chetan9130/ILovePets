@@ -1296,7 +1296,7 @@ const AdminDashboard: React.FC = () => {
                         <td className="p-4 pl-6">
                           <div className="flex items-center gap-3">
                             <img
-                              src={v.photo || "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=150"}
+                              src={v.photo || "/placeholder.svg"}
                               alt={v.name}
                               className="w-10 h-10 object-cover rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs"
                             />
@@ -2386,7 +2386,7 @@ const AdminDashboard: React.FC = () => {
                   className="max-h-[500px] object-contain rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"
                   onError={(e: any) => {
                     e.target.onerror = null;
-                    e.target.src = "https://via.placeholder.com/500x300?text=Document+File+Preview";
+                    e.target.src = "/placeholder.svg";
                   }}
                 />
               </div>

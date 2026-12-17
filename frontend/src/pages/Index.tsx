@@ -43,14 +43,14 @@ const ADOPT = [
 ];
 
 const BREEDS = [
-  { name: 'Labrador', img: 'pet-4' },
-  { name: 'Golden Retriever', img: 'pet-5' },
-  { name: 'German Shepherd', img: 'pet-6' },
-  { name: 'French Bulldog', img: 'pet-7' },
-  { name: 'Poodle', img: 'pet-8' },
-  { name: 'Beagle', img: 'pet-9' },
-  { name: 'Ragdoll', img: 'pet-10' },
-  { name: 'Maine Coon', img: 'pet-11' },
+  { name: 'Golden Retriever', img: 'pet-5', to: '/breeds/dogs/golden-retriever' },
+  { name: 'German Shepherd', img: 'pet-6', to: '/breeds/dogs/german-shepherd-dog' },
+  { name: 'French Bulldog', img: 'pet-7', to: '/breeds/dogs/french-bulldog' },
+  { name: 'Labradoodle', img: 'pet-4', to: '/breeds/dogs/labradoodle' },
+  { name: 'Pomeranian', img: 'pet-8', to: '/breeds/dogs/pomeranian-dog' },
+  { name: 'Beagle', img: 'pet-9', to: '/breeds/dogs/beagle' },
+  { name: 'Persian Cat', img: 'pet-10', to: '/breeds/cats/persian-cats' },
+  { name: 'Siamese Cat', img: 'pet-11', to: '/breeds/cats/siamese-cat' },
 ];
 
 const PERKS = [
@@ -322,10 +322,10 @@ const Index = () => {
             </section>
 
             <section className="ilp-panel px-2.5 pb-3">
-              <PanelTitle icon={<PawPrint className="h-7 w-7" />} title="Find by Breed" sub="Match with the perfect companion" to="/breeding-match" linkLabel="Breeding Match" />
+              <PanelTitle icon={<PawPrint className="h-7 w-7" />} title="Explore Breed Guides" sub="Temperament, care & facts by breed" to="/breeds/dogs" linkLabel="All Breeds" />
               <div className="grid grid-cols-4 gap-2 text-center">
                 {BREEDS.map((b) => (
-                  <Link key={b.name} to={`/store?q=${encodeURIComponent(b.name)}`} className="group hover:no-underline">
+                  <Link key={b.name} to={b.to} className="group hover:no-underline">
                     <img src={img(b.img)} alt={b.name} loading="lazy" className="mx-auto mb-1 aspect-square w-[86%] max-w-[110px] rounded-full object-cover transition group-hover:scale-105" />
                     <b className="block text-[13px] leading-tight group-hover:text-brand-600 md:text-[14px]">{b.name}</b>
                   </Link>

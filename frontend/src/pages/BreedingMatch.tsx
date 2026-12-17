@@ -40,139 +40,6 @@ import {
   Stethoscope
 } from "lucide-react";
 
-// Fallback high-quality mock pets when no other profiles are available
-const MOCK_PETS_POOL = [
-  {
-    _id: "mock-1",
-    name: "Bella",
-    type: "Dog",
-    breed: "Siberian Husky",
-    age: "2 years",
-    gender: "Female",
-    location: "Seattle, WA",
-    description: "Super active, friendly, and loves running in the snow! Fully vaccinated, dewormed, and has an excellent pedigree. Looking for a healthy male companion.",
-    photo: "https://images.unsplash.com/photo-1531804055935-76f44d7c3621?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Sarah Miller"
-  },
-  {
-    _id: "mock-2",
-    name: "Milo",
-    type: "Dog",
-    breed: "French Bulldog",
-    age: "1.5 years",
-    gender: "Male",
-    location: "Los Angeles, CA",
-    description: "Gentle couch potato who loves belly rubs and squeaky toys. Very friendly and loves socializing. Fully vaccinated. Looking for a female Frenchie.",
-    photo: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Robert Dow"
-  },
-  {
-    _id: "mock-3",
-    name: "Luna",
-    type: "Cat",
-    breed: "Persian Cat",
-    age: "2 years",
-    gender: "Female",
-    location: "New York, NY",
-    description: "Fluffy white princess looking for a handsome Persian prince. Calm, clean, and fully vaccinated. Likes window watching and high perches.",
-    photo: "https://images.unsplash.com/photo-1618826411640-d6df44dd3f7a?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Emma Watson"
-  },
-  {
-    _id: "mock-4",
-    name: "Rocky",
-    type: "Dog",
-    breed: "German Shepherd",
-    age: "3 years",
-    gender: "Male",
-    location: "Chicago, IL",
-    description: "Loyal, protective, and highly trained. Certified pedigree, excellent hip scores, and active in agility training. Looking for a responsible breeding match.",
-    photo: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "James Carter"
-  },
-  {
-    _id: "mock-5",
-    name: "Coco",
-    type: "Dog",
-    breed: "Golden Retriever",
-    age: "3 years",
-    gender: "Female",
-    location: "Seattle, WA",
-    description: "Loves swimming, retrieving tennis balls, and long beach walks! Extremely gentle temperament, loves kids, and has a rich golden coat. Fully up to date on shots.",
-    photo: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Michael Chang"
-  },
-  {
-    _id: "mock-6",
-    name: "Daisy",
-    type: "Dog",
-    breed: "Pembroke Welsh Corgi",
-    age: "2 years",
-    gender: "Female",
-    location: "Seattle, WA",
-    description: "Stubby legs but infinite energy! Smart, playful, and very affectionate. Excellent structure. Looking for a male Corgi for mating.",
-    photo: "https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Olivia Rose"
-  },
-  {
-    _id: "mock-7",
-    name: "Oliver",
-    type: "Cat",
-    breed: "Persian Cat",
-    age: "3 years",
-    gender: "Male",
-    location: "Seattle, WA",
-    description: "Charming Persian male with rich copper eyes. Calm demeanor, friendly with dogs, and fully vaccinated. Ready for a matching Persian queen.",
-    photo: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&auto=format&fit=crop&q=80",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Leo Bennett"
-  }
-];
-
-const MOCK_LIKES_RECEIVED = [
-  {
-    _id: "like-1",
-    name: "Teddy",
-    breed: "Toy Poodle",
-    type: "Dog",
-    age: "2 years",
-    gender: "Male",
-    location: "Denver, CO",
-    photo: "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=300&auto=format&fit=crop&q=80",
-    description: "Tiny curly fluffball! Extremely smart and energetic.",
-    vaccinated: true,
-    dewormed: true,
-    ownerName: "Lily Evans"
-  },
-  {
-    _id: "like-2",
-    name: "Max",
-    breed: "Rottweiler",
-    type: "Dog",
-    age: "4 years",
-    gender: "Male",
-    location: "Houston, TX",
-    photo: "https://images.unsplash.com/photo-1567752881298-894bb81f9379?w=300&auto=format&fit=crop&q=80",
-    description: "Big protective teddy bear. AKC registered pedigree.",
-    vaccinated: true,
-    dewormed: false,
-    ownerName: "David Cole"
-  }
-];
-
 // Helper to calculate pet compatibility score
 const calculateCompatibility = (userPet: any, candidatePet: any) => {
   if (!userPet || !candidatePet) return 0;
@@ -489,7 +356,7 @@ const PetMatchmaking = () => {
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [dislikedIds, setDislikedIds] = useState<string[]>([]);
   const [matches, setMatches] = useState<any[]>([]);
-  const [likesReceived, setLikesReceived] = useState<any[]>(MOCK_LIKES_RECEIVED);
+  const [likesReceived, setLikesReceived] = useState<any[]>([]);
   const [chatMessages, setChatMessages] = useState<Record<string, any[]>>({});
 
   // Overlay states
@@ -534,7 +401,7 @@ const PetMatchmaking = () => {
               ? (p.photo.startsWith("http") || p.photo.startsWith("data:")
                   ? p.photo
                   : `${API}/${p.photo}`)
-              : "https://placehold.co/400x500?text=Pet"
+              : "/placeholder.svg"
           }));
         setUserPets(userRegistered);
 
@@ -546,7 +413,7 @@ const PetMatchmaking = () => {
       })
       .catch((err) => {
         console.error("Fetch pets error:", err);
-        setAllPets(MOCK_PETS_POOL);
+        setAllPets([]);
         setUserPets([]);
         setSelectedUserPet(null);
       });
@@ -632,16 +499,12 @@ const PetMatchmaking = () => {
           ? (p.photo.startsWith("http") || p.photo.startsWith("data:")
               ? p.photo
               : `${API}/${p.photo}`)
-          : "https://placehold.co/400x500?text=Pet",
+          : "/placeholder.svg",
         ownerName: p.ownerName || "Pet Parent"
       }));
 
-    // Combine with high quality mock profiles (mock pets are posted for breeding by default)
-    const mockPets = MOCK_PETS_POOL.map(p => ({ ...p, postedForBreeding: true }));
-    const combinedPool = [...otherPets, ...mockPets];
-    
     // Remove duplicates
-    const uniquePool = combinedPool.filter(
+    const uniquePool = otherPets.filter(
       (pet, index, self) => self.findIndex((p) => p._id === pet._id) === index
     );
 
@@ -861,31 +724,6 @@ const PetMatchmaking = () => {
 
     saveChatMessage(activeChatPet._id, userMsg);
     setChatInput("");
-
-    // Simulate Reply
-    setIsTyping(true);
-    setTimeout(() => {
-      setIsTyping(false);
-      
-      const responsePool = [
-        `Hi! Thanks for matching! ${activeChatPet.name} is a healthy ${activeChatPet.breed}. Where are you guys located?`,
-        `Aww, ${selectedUserPet?.name || "your pet"} looks so cute! Mating date sounds like a plan. When are you free for a meet?`,
-        `${activeChatPet.name} is fully vaccinated and dewormed. Let's arrange a friendly playdate first to see if they get along!`,
-        `Hello! Yes, we're definitely interested. Is your pet pedigree certified?`,
-      ];
-      
-      const prevMsgsCount = (chatMessages[activeChatPet._id] || []).filter(m => m.sender === "other").length;
-      const botResponseText = responsePool[Math.min(prevMsgsCount, responsePool.length - 1)];
-
-      const botMsg = {
-        _id: `msg-bot-${Date.now()}`,
-        text: botResponseText,
-        sender: "other",
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-
-      saveChatMessage(activeChatPet._id, botMsg);
-    }, 1800);
   };
 
   // Schedule Playdate Handler
@@ -915,40 +753,6 @@ const PetMatchmaking = () => {
     setShowPlaydateModal(false);
     setPlaydateDate("");
     setPlaydateLocation("");
-
-    // Simulate approval reply
-    setIsTyping(true);
-    setTimeout(() => {
-      setIsTyping(false);
-      
-      const botMsg = {
-        _id: `msg-bot-${Date.now()}`,
-        text: `That works perfectly for us! Looking forward to meeting you and ${selectedUserPet?.name}! We should check in at a clinic first. 🐾`,
-        sender: "other",
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-
-      saveChatMessage(activeChatPet._id, botMsg);
-      
-      // Update proposal status to accepted in localStorage
-      const profileId = selectedUserPet._id;
-      const currentChats = JSON.parse(localStorage.getItem(`oscpets_chats_${profileId}`) || "{}");
-      const petChats = currentChats[activeChatPet._id] || [];
-      const updatedChatsList = petChats.map((m: any) => {
-        if (m.isProposal) {
-          return { ...m, proposalStatus: "accepted" };
-        }
-        return m;
-      });
-
-      const updatedAllChats = {
-        ...chatMessages,
-        [activeChatPet._id]: updatedChatsList
-      };
-      setChatMessages(updatedAllChats);
-      localStorage.setItem(`oscpets_chats_${profileId}`, JSON.stringify(updatedAllChats));
-
-    }, 2000);
   };
 
   // Get top 3 compatible pets for the Fast Match view
@@ -963,13 +767,11 @@ const PetMatchmaking = () => {
           ? (p.photo.startsWith("http") || p.photo.startsWith("data:")
               ? p.photo
               : `${API}/${p.photo}`)
-          : "https://placehold.co/400x500?text=Pet",
+          : "/placeholder.svg",
         ownerName: p.ownerName || "Pet Parent"
       }));
 
-    const mockPets = MOCK_PETS_POOL.map(p => ({ ...p, postedForBreeding: true }));
-    const combinedPool = [...otherPets, ...mockPets];
-    const uniquePool = combinedPool.filter(
+    const uniquePool = otherPets.filter(
       (pet, index, self) => self.findIndex((p) => p._id === pet._id) === index
     );
 

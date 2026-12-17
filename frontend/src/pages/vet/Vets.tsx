@@ -260,7 +260,7 @@ export default function BookTherapist() {
           await openRazorpayModal({
             key: keyId || "rzp_test_placeholder",
             amount: Math.round(bookingFee * 100),
-            currency: "INR",
+            currency: "USD",
             name: selectedTherapist.name,
             description: `${selectedAppointmentType.name} (${formattedDate} at ${selectedTime})`,
             order_id: razorpayOrderId,
@@ -578,7 +578,7 @@ export default function BookTherapist() {
 
                         {/* Price & Radio Check */}
                         <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100 dark:border-gray-800">
-                          <span className="text-lg sm:text-xl font-black text-[#ED0027]">₹{type.price}</span>
+                          <span className="text-lg sm:text-xl font-black text-[#ED0027]">${type.price}</span>
                           <div className="relative flex items-center justify-center shrink-0 w-6 h-6 rounded-full border-2 border-gray-300 select-none">
                             {isSelected && (
                               <div className="w-3.5 h-3.5 rounded-full bg-[#ED0027]" />
@@ -760,7 +760,7 @@ export default function BookTherapist() {
                     <div className="pt-3 border-t border-gray-150 dark:border-gray-800 space-y-2">
                       <div className="flex justify-between text-xs text-gray-500">
                         <span>Consultation Fee</span>
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">₹{selectedAppointmentType.price}</span>
+                        <span className="font-semibold text-slate-700 dark:text-slate-300">${selectedAppointmentType.price}</span>
                       </div>
                       <div className="flex justify-between text-xs text-gray-500">
                         <span>Platform Fee & Service</span>
@@ -771,7 +771,7 @@ export default function BookTherapist() {
                     <div className="pt-3 border-t border-gray-200 dark:border-gray-700 flex justify-between items-center mt-2">
                       <span className="font-extrabold text-xs sm:text-sm text-[#141414] dark:text-white">Total Payable Amount</span>
                       <span className="text-xl sm:text-2xl font-black text-[#ED0027]">
-                        ₹{selectedAppointmentType.price}
+                        ${selectedAppointmentType.price}
                       </span>
                     </div>
 

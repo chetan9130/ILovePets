@@ -134,7 +134,7 @@ const AdoptionMarketplace = () => {
       await openRazorpayModal({
         key: keyId || "rzp_test_placeholder",
         amount: Math.round(fee * 100),
-        currency: "INR",
+        currency: "USD",
         name: `Adoption: ${pet.name}`,
         description: `Adoption & Processing Fee (${pet.breed})`,
         order_id: razorpayOrderId,
@@ -351,7 +351,7 @@ const AdoptionMarketplace = () => {
                 <div className="p-5 pt-0 space-y-4">
                   <div className="flex justify-between items-center border-t border-gray-50 dark:border-gray-800 pt-3">
                     <span className="text-lg font-black text-[#141414] dark:text-white font-sora">
-                      {pet.isForSale ? `₹${pet.price.toLocaleString()}` : "Free"}
+                      {pet.isForSale ? `$${pet.price.toLocaleString()}` : "Free"}
                     </span>
                     <button
                       onClick={() => handleOpenContactModal(pet)}
@@ -500,7 +500,7 @@ const AdoptionMarketplace = () => {
                       className="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3.5 rounded-2xl text-xs transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
                     >
                       <CreditCard size={15} />
-                      Pay Adoption Fee (₹{selectedPet.price.toLocaleString()})
+                      Pay Adoption Fee (${selectedPet.price.toLocaleString()})
                     </button>
                   )}
                   <button

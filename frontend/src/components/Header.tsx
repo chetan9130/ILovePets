@@ -123,7 +123,7 @@ const Header = () => {
                 {l.label}
               </Link>
             ))}
-            <span className="pl-3.5">🇮🇳 INR</span>
+            <span className="pl-3.5">🇺🇸 USD</span>
           </div>
 
           {/* Mast: logo · search · account */}

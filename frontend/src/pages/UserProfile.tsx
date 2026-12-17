@@ -1089,12 +1089,12 @@ const UserProfile = () => {
                             </div>
 
                             <div>
-                              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Price (₹) *</label>
+                              <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Price ($) *</label>
                               <input
                                 type="number"
                                 value={salePetForm.price}
                                 onChange={(e) => setSalePetForm({ ...salePetForm, price: e.target.value })}
-                                placeholder="Sale Price in INR"
+                                placeholder="Sale Price in USD"
                                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:ring-1 focus:ring-osc-blue text-sm font-semibold"
                                 required
                               />
@@ -1223,7 +1223,7 @@ const UserProfile = () => {
                                 <div className="space-y-1">
                                   <h4 className="font-extrabold text-osc-slate dark:text-white text-base">{pet.name}</h4>
                                   <p className="text-xs text-gray-450 font-bold uppercase">{pet.breed || "Mixed Breed"} &bull; {pet.gender}</p>
-                                  <p className="text-xs font-black text-blue-600">₹{pet.price.toLocaleString()}</p>
+                                  <p className="text-xs font-black text-blue-600">${pet.price.toLocaleString()}</p>
                                 </div>
 
                                 <button
@@ -1302,7 +1302,7 @@ const UserProfile = () => {
                               </span>
                             </td>
                             <td className="py-3.5 font-extrabold text-sm text-slate-900 dark:text-white">
-                              ₹{p.amount?.toLocaleString()}
+                              ${p.amount?.toLocaleString()}
                             </td>
                             <td className="py-3.5 uppercase text-gray-500 font-semibold text-[11px]">
                               {p.paymentMethod || "Razorpay"}

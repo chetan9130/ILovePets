@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import axios from "../lib/axios";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { IndianRupee, Loader2, ArrowLeft, ShieldCheck, MapPin, User, Phone, CheckCircle } from "lucide-react";
+import { DollarSign, Loader2, ArrowLeft, ShieldCheck, MapPin, User, Phone, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -96,7 +96,7 @@ const Checkout = () => {
         await openRazorpayModal({
           key: keyId || "rzp_test_placeholder",
           amount: Math.round(totalAmount * 100),
-          currency: "INR",
+          currency: "USD",
           name: "ILovePets Marketplace",
           description: `Order Payment (#${primaryOrderId.slice(-6)})`,
           order_id: razorpayOrderId,
@@ -299,11 +299,11 @@ const Checkout = () => {
                     </>
                   ) : paymentMethod === "razorpay" ? (
                     <>
-                      Pay with Razorpay (₹{totalAmount.toLocaleString()})
+                      Pay with Razorpay (${totalAmount.toLocaleString()})
                     </>
                   ) : (
                     <>
-                      Place COD Order (₹{totalAmount.toLocaleString()})
+                      Place COD Order (${totalAmount.toLocaleString()})
                     </>
                   )}
                 </button>
@@ -323,10 +323,10 @@ const Checkout = () => {
                   <div key={i} className={`flex justify-between items-start gap-4 ${i > 0 ? "pt-3.5" : ""}`}>
                     <div className="space-y-0.5">
                       <p className="font-bold text-sm text-osc-slate dark:text-white leading-tight">{item.name}</p>
-                      <p className="text-xs text-gray-400 font-bold">Qty: {item.qty} × ₹{item.price}</p>
+                      <p className="text-xs text-gray-400 font-bold">Qty: {item.qty} × ${item.price}</p>
                     </div>
                     <span className="font-bold text-sm text-osc-slate dark:text-white shrink-0">
-                      ₹{(item.price * item.qty).toLocaleString()}
+                      ${(item.price * item.qty).toLocaleString()}
                     </span>
                   </div>
                 ))}
@@ -334,7 +334,7 @@ const Checkout = () => {
 
               <div className="border-t border-gray-100 dark:border-gray-750 pt-4 flex justify-between items-center font-bold text-lg text-osc-slate dark:text-white">
                 <span>Total Payment</span>
-                <span className="font-sora text-xl">₹{totalAmount.toLocaleString()}</span>
+                <span className="font-sora text-xl">${totalAmount.toLocaleString()}</span>
               </div>
             </div>
           </div>

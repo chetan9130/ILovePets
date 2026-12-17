@@ -61,7 +61,7 @@ const PERKS = [
 ];
 
 const img = (name: string) => `/brand/${name}.webp`;
-const inr = (n: number) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
+const usd = (n: number) => `$${Number(n || 0).toLocaleString('en-US')}`;
 
 /* Section title row used by every panel (icon · heading · subtext · "View All") */
 const PanelTitle = ({ icon, title, sub, to, linkLabel = 'View All' }: {
@@ -157,7 +157,7 @@ const Index = () => {
         </div>
         <small className="text-[12px] font-semibold uppercase tracking-wide text-[#515151]">{p.category}</small>
         <b className="line-clamp-2 text-[14px] leading-tight group-hover:text-brand-600 md:text-[15px]">{p.name}</b>
-        <span className="mt-auto pt-1 text-[20px] font-bold text-brand-600">{inr(p.price)}</span>
+        <span className="mt-auto pt-1 text-[20px] font-bold text-brand-600">{usd(p.price)}</span>
       </Link>
       <button onClick={() => addToCart(p)} disabled={p.stock <= 0} className="ilp-cta mt-1 w-full text-[14px] disabled:opacity-50">
         <ShoppingCart size={16} /> {p.stock > 0 ? 'Add to Cart' : 'Out of Stock'}

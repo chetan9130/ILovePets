@@ -23,7 +23,6 @@ import {
   RefreshCw,
   Sparkles,
   TrendingUp,
-  IndianRupee,
   RotateCcw,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -516,11 +515,11 @@ const DeliveryDashboard: React.FC = () => {
                       Estimated Earnings
                     </span>
                     <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 rounded-xl">
-                      <IndianRupee size={18} />
+                      <DollarSign size={18} />
                     </div>
                   </div>
                   <p className="text-3xl font-black font-sora mt-3 text-emerald-600 dark:text-emerald-400">
-                    ₹{totalEarnings}
+                    ${totalEarnings}
                   </p>
                   <p className="text-[11px] text-slate-400 mt-1">{completedShipments.length} completed dropoffs</p>
                 </div>
@@ -626,8 +625,8 @@ const DeliveryDashboard: React.FC = () => {
                     </div>
 
                     <div className="flex justify-between items-center text-xs font-semibold text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800">
-                      <span>Order Value: ₹{order.totalAmount}</span>
-                      <span className="text-teal-600 dark:text-teal-400 font-bold">+₹40 Fee</span>
+                      <span>Order Value: ${order.totalAmount}</span>
+                      <span className="text-teal-600 dark:text-teal-400 font-bold">+$40 Fee</span>
                     </div>
                   </div>
 
@@ -817,7 +816,7 @@ const DeliveryDashboard: React.FC = () => {
                         </td>
                         <td className="p-4 text-slate-500">{o.updatedAt ? new Date(o.updatedAt).toLocaleDateString() : "—"}</td>
                         <td className="p-4 pr-6 text-right font-bold text-emerald-600 dark:text-emerald-400">
-                          +₹40.00
+                          +$40.00
                         </td>
                       </tr>
                     ))}

@@ -20,7 +20,7 @@ const SettlementSchema = new mongoose.Schema(
     },
     currency: {
       type: String,
-      default: "INR",
+      default: "USD",
     },
     status: {
       type: String,

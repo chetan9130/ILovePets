@@ -172,7 +172,7 @@ const VetBooking = () => {
           await openRazorpayModal({
             key: keyId || "rzp_test_placeholder",
             amount: Math.round(vetFee * 100),
-            currency: "INR",
+            currency: "USD",
             name: `Dr. ${vetName}`,
             description: `Telehealth Consultation Fee (${date} ${chosenTime})`,
             order_id: razorpayOrderId,
@@ -263,7 +263,7 @@ const VetBooking = () => {
                   <Video size={12} /> Video Consultation
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] sm:text-[11px]">
-                  Fee: ₹{vetFee}
+                  Fee: ${vetFee}
                 </span>
               </div>
             </div>
@@ -409,7 +409,7 @@ const VetBooking = () => {
               <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto border-t sm:border-t-0 border-blue-200/50 pt-2 sm:pt-0">
                 <span className="text-[10px] font-bold text-gray-400 uppercase">Consult Fee</span>
                 <span className="text-lg font-black text-blue-600 dark:text-blue-400 font-sora">
-                  ₹{vetFee}
+                  ${vetFee}
                 </span>
               </div>
             </div>
@@ -428,7 +428,7 @@ const VetBooking = () => {
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 size={18} /> Confirm & Pay ₹{vetFee}
+                    <CheckCircle2 size={18} /> Confirm & Pay ${vetFee}
                   </>
                 )}
               </button>

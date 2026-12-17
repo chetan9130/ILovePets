@@ -18,7 +18,6 @@ import {
   FileCode,
   UserCheck,
   Truck,
-  IndianRupee,
   ShieldCheck,
   AlertCircle,
   RotateCcw,
@@ -181,9 +180,9 @@ const AdminDashboard: React.FC = () => {
       { header: "Customer Name", key: (p) => (p.userId?.firstName ? `${p.userId.firstName} ${p.userId.lastName || ""}` : p.customer?.name || "Customer") },
       { header: "Customer Email", key: (p) => p.userId?.email || p.customer?.email || "—" },
       { header: "Customer Phone", key: (p) => p.userId?.phone || p.customer?.phone || "—" },
-      { header: "Gross Amount (INR)", key: (p) => p.grossAmount || p.amount || 0 },
-      { header: "Platform Fee (INR)", key: (p) => p.platformCommission || 0 },
-      { header: "Provider Share (INR)", key: (p) => p.providerAmount || 0 },
+      { header: "Gross Amount (USD)", key: (p) => p.grossAmount || p.amount || 0 },
+      { header: "Platform Fee (USD)", key: (p) => p.platformCommission || 0 },
+      { header: "Provider Share (USD)", key: (p) => p.providerAmount || 0 },
       { header: "Payment Method", key: (p) => p.paymentMethod || "Online / UPI" },
       { header: "Status", key: (p) => p.status || "PAID" },
       { header: "Created At", key: (p) => (p.createdAt ? new Date(p.createdAt).toLocaleString() : "—") },
@@ -197,7 +196,7 @@ const AdminDashboard: React.FC = () => {
       { header: "Customer Phone", key: (o) => o.customer?.phone || o.shippingAddress?.phone || "—" },
       { header: "Customer Email", key: (o) => o.customer?.email || "—" },
       { header: "Items Count", key: (o) => o.items?.length || 0 },
-      { header: "Total Amount (INR)", key: (o) => o.totalAmount || 0 },
+      { header: "Total Amount (USD)", key: (o) => o.totalAmount || 0 },
       { header: "Payment Method", key: (o) => o.paymentMethod || "online" },
       { header: "Payment Status", key: (o) => o.paymentStatus || "paid" },
       { header: "Order Status", key: (o) => o.status || "pending" },
@@ -214,7 +213,7 @@ const AdminDashboard: React.FC = () => {
       { header: "Email", key: "email" },
       { header: "Mobile", key: "mobile" },
       { header: "Experience (Years)", key: (v) => v.experience || 0 },
-      { header: "Consultation Fee (INR)", key: (v) => v.fee || 500 },
+      { header: "Consultation Fee (USD)", key: (v) => v.fee || 500 },
       { header: "Verification Status", key: (v) => (v.isVerified ? "Verified" : "Pending") },
       { header: "Joined Date", key: (v) => (v.createdAt ? new Date(v.createdAt).toLocaleDateString() : "—") },
     ]);
@@ -261,7 +260,7 @@ const AdminDashboard: React.FC = () => {
       { header: "Return ID", key: "_id" },
       { header: "Order ID", key: (r) => r.orderId?._id || r.orderId || "—" },
       { header: "Customer Name", key: (r) => r.userId?.name || r.userId?.email || "Customer" },
-      { header: "Refund Amount (INR)", key: (r) => r.refundAmount || r.orderId?.totalAmount || 0 },
+      { header: "Refund Amount (USD)", key: (r) => r.refundAmount || r.orderId?.totalAmount || 0 },
       { header: "Reason", key: "reason" },
       { header: "Status", key: "status" },
       { header: "Created At", key: (r) => (r.createdAt ? new Date(r.createdAt).toLocaleString() : "—") },
@@ -273,7 +272,7 @@ const AdminDashboard: React.FC = () => {
       { header: "Settlement ID", key: "_id" },
       { header: "Provider Name", key: (s) => s.providerId?.name || s.providerId?.shopName || "Provider" },
       { header: "Provider Type", key: "providerType" },
-      { header: "Payable Amount (INR)", key: (s) => s.netPayableAmount ?? s.amount ?? 0 },
+      { header: "Payable Amount (USD)", key: (s) => s.netPayableAmount ?? s.amount ?? 0 },
       { header: "Hold Release Date", key: (s) => (s.eligibleAt ? new Date(s.eligibleAt).toLocaleDateString() : "—") },
       { header: "Status", key: "status" },
       { header: "Date", key: (s) => (s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "—") },
@@ -285,10 +284,10 @@ const AdminDashboard: React.FC = () => {
       { header: "Ledger ID", key: "_id" },
       { header: "Provider ID", key: (l) => l.providerId || "—" },
       { header: "Entry Type", key: "type" },
-      { header: "Gross Amount (INR)", key: (l) => l.grossAmount || 0 },
-      { header: "Platform Fee (INR)", key: (l) => l.platformFee || 0 },
-      { header: "Net Credit (INR)", key: (l) => l.netAmount || 0 },
-      { header: "Balance After (INR)", key: (l) => l.balanceAfter || 0 },
+      { header: "Gross Amount (USD)", key: (l) => l.grossAmount || 0 },
+      { header: "Platform Fee (USD)", key: (l) => l.platformFee || 0 },
+      { header: "Net Credit (USD)", key: (l) => l.netAmount || 0 },
+      { header: "Balance After (USD)", key: (l) => l.balanceAfter || 0 },
       { header: "Status", key: "status" },
       { header: "Date", key: (l) => (l.createdAt ? new Date(l.createdAt).toLocaleDateString() : "—") },
     ]);
@@ -782,7 +781,7 @@ const AdminDashboard: React.FC = () => {
               }`}
             >
               <div className="flex items-center gap-3">
-                <IndianRupee size={18} />
+                <DollarSign size={18} />
                 <span>Financials & Payouts</span>
               </div>
               {pendingSettlementsCount > 0 && (
@@ -1067,11 +1066,11 @@ const AdminDashboard: React.FC = () => {
                         Total Gross Revenue
                       </span>
                       <div className="p-2 bg-white/15 backdrop-blur-md rounded-xl">
-                        <IndianRupee size={18} />
+                        <DollarSign size={18} />
                       </div>
                     </div>
                     <p className="text-3xl font-black font-sora tracking-tight">
-                      ₹{(stats.totalRevenue || financialOverview?.totalGrossRevenue || 0).toLocaleString()}
+                      ${(stats.totalRevenue || financialOverview?.totalGrossRevenue || 0).toLocaleString()}
                     </p>
                     <div className="flex items-center gap-1.5 text-[11px] text-blue-100 font-medium">
                       <TrendingUp size={14} className="text-emerald-300" />
@@ -1190,7 +1189,7 @@ const AdminDashboard: React.FC = () => {
                         Retained Platform Commissions
                       </span>
                       <span className="text-2xl font-black font-sora text-blue-700 dark:text-blue-400">
-                        ₹{(financialOverview?.totalPlatformCommission ?? 0).toLocaleString()}
+                        ${(financialOverview?.totalPlatformCommission ?? 0).toLocaleString()}
                       </span>
                       <p className="text-[11px] text-blue-600/80 dark:text-blue-400/80 mt-0.5">
                         Direct platform margin after provider disbursements
@@ -1235,7 +1234,7 @@ const AdminDashboard: React.FC = () => {
                     >
                       <div className="flex items-center gap-3">
                         <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 group-hover:scale-110 transition-transform">
-                          <IndianRupee size={16} />
+                          <DollarSign size={16} />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Disburse Settlements</p>
@@ -1654,14 +1653,14 @@ const AdminDashboard: React.FC = () => {
                   <div>
                     <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Gross GMV</p>
                     <p className="text-2xl font-black font-sora text-slate-900 dark:text-white mt-1">
-                      ₹{(financialOverview?.totalGrossRevenue ?? 0).toLocaleString()}
+                      ${(financialOverview?.totalGrossRevenue ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-emerald-600 font-semibold mt-1">
                       {financialOverview?.paidTransactionsCount ?? payments.length} settled checkouts
                     </p>
                   </div>
                   <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center font-bold text-xl">
-                    ₹
+                    $
                   </div>
                 </div>
 
@@ -1669,7 +1668,7 @@ const AdminDashboard: React.FC = () => {
                   <div>
                     <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Platform Commission</p>
                     <p className="text-2xl font-black font-sora text-blue-600 dark:text-blue-400 mt-1">
-                      ₹{(financialOverview?.totalPlatformCommission ?? 0).toLocaleString()}
+                      ${(financialOverview?.totalPlatformCommission ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Direct platform net retained fee</p>
                   </div>
@@ -1682,7 +1681,7 @@ const AdminDashboard: React.FC = () => {
                   <div>
                     <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Provider Payouts</p>
                     <p className="text-2xl font-black font-sora text-emerald-600 dark:text-emerald-400 mt-1">
-                      ₹{(financialOverview?.totalProviderPayable ?? financialOverview?.totalProviderEarnings ?? 0).toLocaleString()}
+                      ${(financialOverview?.totalProviderPayable ?? financialOverview?.totalProviderEarnings ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">In vendor/vet ledgers</p>
                   </div>
@@ -1695,7 +1694,7 @@ const AdminDashboard: React.FC = () => {
                   <div>
                     <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Customer Refunds</p>
                     <p className="text-2xl font-black font-sora text-rose-600 dark:text-rose-400 mt-1">
-                      ₹{(financialOverview?.totalRefundAmount ?? financialOverview?.totalRefunded ?? 0).toLocaleString()}
+                      ${(financialOverview?.totalRefundAmount ?? financialOverview?.totalRefunded ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Reversed via Razorpay gateway</p>
                   </div>
@@ -1887,13 +1886,13 @@ const AdminDashboard: React.FC = () => {
                                 </span>
                               </td>
                               <td className="p-4 font-black font-sora text-sm text-slate-900 dark:text-white">
-                                ₹{(p.grossAmount || p.amount || 0).toLocaleString()}
+                                ${(p.grossAmount || p.amount || 0).toLocaleString()}
                               </td>
                               <td className="p-4 font-semibold text-rose-500">
-                                +₹{(p.platformCommission || 0).toLocaleString()}
+                                +${(p.platformCommission || 0).toLocaleString()}
                               </td>
                               <td className="p-4 font-bold text-emerald-600 dark:text-emerald-400">
-                                ₹{(p.providerAmount || 0).toLocaleString()}
+                                ${(p.providerAmount || 0).toLocaleString()}
                               </td>
                               <td className="p-4">
                                 <div className="flex flex-col gap-1">
@@ -1983,7 +1982,7 @@ const AdminDashboard: React.FC = () => {
                               </span>
                             </td>
                             <td className="p-4 font-black font-sora text-sm text-emerald-600 dark:text-emerald-400">
-                              ₹{(s.netPayableAmount ?? s.amount ?? 0).toLocaleString()}
+                              ${(s.netPayableAmount ?? s.amount ?? 0).toLocaleString()}
                             </td>
                             <td className="p-4 text-slate-500 text-[11px]">
                               {s.eligibleAt ? new Date(s.eligibleAt).toLocaleDateString() : "—"}
@@ -2067,16 +2066,16 @@ const AdminDashboard: React.FC = () => {
                               <p className="text-[10px] text-slate-400 font-mono">{l.referenceId || "Transaction"}</p>
                             </td>
                             <td className="p-4 text-slate-600 dark:text-slate-300">
-                              ₹{(l.grossAmount || 0).toLocaleString()}
+                              ${(l.grossAmount || 0).toLocaleString()}
                             </td>
                             <td className="p-4 text-rose-500 font-semibold">
-                              -₹{(l.platformFee || 0).toLocaleString()}
+                              -${(l.platformFee || 0).toLocaleString()}
                             </td>
                             <td className="p-4 font-black font-sora text-sm text-emerald-600 dark:text-emerald-400">
-                              ₹{(l.netAmount || 0).toLocaleString()}
+                              ${(l.netAmount || 0).toLocaleString()}
                             </td>
                             <td className="p-4 font-mono text-slate-600 dark:text-slate-300">
-                              ₹{(l.balanceAfter || 0).toLocaleString()}
+                              ${(l.balanceAfter || 0).toLocaleString()}
                             </td>
                             <td className="p-4 text-slate-500 text-[11px]">
                               {l.createdAt ? new Date(l.createdAt).toLocaleDateString() : "—"}
@@ -2145,7 +2144,7 @@ const AdminDashboard: React.FC = () => {
                             {config.commissionPercentage}%
                           </p>
                           <p className="text-[11px] text-slate-400 mt-0.5">
-                            Base Fee: ₹{config.fixedFee || 0}
+                            Base Fee: ${config.fixedFee || 0}
                           </p>
                         </div>
 
@@ -2303,7 +2302,7 @@ const AdminDashboard: React.FC = () => {
                             </td>
 
                             <td className="p-4 font-black font-sora text-sm text-blue-600 dark:text-blue-400">
-                              ₹{ret.totalRefundAmount?.toLocaleString() || 0}
+                              ${ret.totalRefundAmount?.toLocaleString() || 0}
                             </td>
 
                             <td className="p-4">
@@ -2747,7 +2746,7 @@ const AdminDashboard: React.FC = () => {
                   </div>
                   <p className="text-xs text-slate-400 mt-1">
                     Order Ref: #{selectedReturnDetail.orderNumber} • Submitted on{" "}
-                    {new Date(selectedReturnDetail.createdAt).toLocaleString("en-IN")}
+                    {new Date(selectedReturnDetail.createdAt).toLocaleString("en-US")}
                   </p>
                 </div>
 
@@ -2770,7 +2769,7 @@ const AdminDashboard: React.FC = () => {
                 <div className="text-right">
                   <span className="text-slate-400 font-bold uppercase text-[10px] block">Refund Payable</span>
                   <span className="text-base font-black font-sora text-emerald-600">
-                    ₹{selectedReturnDetail.totalRefundAmount}
+                    ${selectedReturnDetail.totalRefundAmount}
                   </span>
                 </div>
               </div>
@@ -2804,7 +2803,7 @@ const AdminDashboard: React.FC = () => {
                         <span className="font-bold text-slate-900 dark:text-white text-sm">
                           {item.name} (Qty: {item.quantity})
                         </span>
-                        <span className="font-black text-blue-600 font-sora">₹{item.refundAmount}</span>
+                        <span className="font-black text-blue-600 font-sora">${item.refundAmount}</span>
                       </div>
                       <p className="text-amber-700 dark:text-amber-300 font-semibold text-[11px]">
                         Reason: {item.reason.replace(/_/g, " ")}
@@ -2846,7 +2845,7 @@ const AdminDashboard: React.FC = () => {
                           <span className="text-slate-400 capitalize text-[10px]">Actor: {event.actorRole || "System"}</span>
                         </div>
                         <span className="text-slate-400 font-mono text-[10px]">
-                          {new Date(event.timestamp).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+                          {new Date(event.timestamp).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
                     ))}
@@ -2929,7 +2928,7 @@ const AdminDashboard: React.FC = () => {
                         Ready for Refund & Ledger Settlement
                       </span>
                       <span className="text-[11px] text-emerald-700 dark:text-emerald-400">
-                        Will credit customer source account (₹{selectedReturnDetail.totalRefundAmount}) and record vendor ledger debit.
+                        Will credit customer source account (${selectedReturnDetail.totalRefundAmount}) and record vendor ledger debit.
                       </span>
                     </div>
 
@@ -2938,7 +2937,7 @@ const AdminDashboard: React.FC = () => {
                       disabled={processingReturnAction}
                       className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center gap-1.5 shrink-0"
                     >
-                      <IndianRupee size={15} /> Process Razorpay Refund
+                      <DollarSign size={15} /> Process Razorpay Refund
                     </button>
                   </div>
                 )}
@@ -2948,7 +2947,7 @@ const AdminDashboard: React.FC = () => {
                   <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-center justify-between text-xs">
                     <span className="font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
                       <CheckCircle2 size={16} className="text-emerald-600" />
-                      Refund of ₹{selectedReturnDetail.totalRefundAmount} completed successfully.
+                      Refund of ${selectedReturnDetail.totalRefundAmount} completed successfully.
                     </span>
                     {selectedReturnDetail.refund?.razorpayRefundId && (
                       <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
@@ -3001,19 +3000,19 @@ const AdminDashboard: React.FC = () => {
                   <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                     <span>Gross Customer Payment:</span>
                     <span className="font-black font-sora text-sm text-slate-900 dark:text-white">
-                      ₹{(selectedTransactionDetail.grossAmount || selectedTransactionDetail.amount || 0).toLocaleString()}
+                      ${(selectedTransactionDetail.grossAmount || selectedTransactionDetail.amount || 0).toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between items-center text-rose-500">
                     <span>Platform Commission (Retained):</span>
                     <span className="font-bold">
-                      -₹{(selectedTransactionDetail.platformCommission || 0).toLocaleString()}
+                      -${(selectedTransactionDetail.platformCommission || 0).toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400 pt-2 border-t border-slate-200 dark:border-slate-700">
                     <span className="font-bold">Net Provider Payable:</span>
                     <span className="font-black font-sora text-base">
-                      ₹{(selectedTransactionDetail.providerAmount || 0).toLocaleString()}
+                      ${(selectedTransactionDetail.providerAmount || 0).toLocaleString()}
                     </span>
                   </div>
                 </div>
@@ -3124,7 +3123,7 @@ const AdminDashboard: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-400 uppercase mb-1">
-                    Fixed Base Fee (₹)
+                    Fixed Base Fee ($)
                   </label>
                   <input
                     type="number"

@@ -26,7 +26,7 @@ const POLICIES: Record<Exclude<PageKey, "about">, { title: string; intro: string
     intro: "These terms govern your use of ILovePets. By creating an account or placing an order you agree to them.",
     sections: [
       { h: "Your account", p: "You are responsible for keeping your login details secure and for activity on your account. Information you provide must be accurate and up to date." },
-      { h: "Orders & payments", p: "Prices are shown in Indian Rupees (₹) and include applicable taxes unless stated otherwise. An order is confirmed once payment succeeds. Product availability depends on seller stock." },
+      { h: "Orders & payments", p: "Prices are shown in US Dollars ($) and include applicable taxes unless stated otherwise. An order is confirmed once payment succeeds. Product availability depends on seller stock." },
       { h: "Returns & refunds", p: "Eligible items can be returned from My Orders within the return window shown on the order. Refunds are issued to the original payment method once the return is approved." },
       { h: "Adoption & breeding listings", p: "Listings are created by pet owners and sellers. Please meet pets and verify health and vaccination records before completing any adoption or breeding arrangement. ILovePets is not party to agreements between users." },
       { h: "Veterinary consultations", p: "Online consultations offer professional guidance but are not a substitute for in-person emergency care. In an emergency, contact your nearest veterinary clinic immediately." },

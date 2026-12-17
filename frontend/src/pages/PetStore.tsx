@@ -284,7 +284,7 @@ const PetStore = () => {
                 <div className="p-5 pt-0 space-y-4">
                   <div className="flex justify-between items-center">
                     <span className="text-xl font-black text-[#141414] font-sora">
-                      ₹{product.price.toLocaleString()}
+                      ${product.price.toLocaleString()}
                     </span>
                     <span className="text-[11px] font-extrabold">
                       {product.stock > 0 ? (

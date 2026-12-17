@@ -175,7 +175,7 @@ const Cart = () => {
         await openRazorpayModal({
           key: keyId || "rzp_test_placeholder",
           amount: Math.round(total * 100),
-          currency: "INR",
+          currency: "USD",
           name: "ILovePets Marketplace",
           description: `Order Payment (#${primaryOrderId.slice(-6)})`,
           order_id: razorpayOrderId,
@@ -318,7 +318,7 @@ const Cart = () => {
                           </p>
                           
                           <p className="text-sm sm:text-base font-black text-[#141414]">
-                            ₹{item.price.toLocaleString()}
+                            ${item.price.toLocaleString()}
                           </p>
                         </div>
                       </div>
@@ -480,7 +480,7 @@ const Cart = () => {
                 <div className="space-y-3 font-semibold text-[#475569] text-sm">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
-                    <span className="text-[#141414] font-bold">₹{total.toLocaleString()}</span>
+                    <span className="text-[#141414] font-bold">${total.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Shipping fee</span>
@@ -489,7 +489,7 @@ const Cart = () => {
                   
                   <div className="border-t border-gray-100 pt-3 flex justify-between items-center font-black text-lg text-[#141414]">
                     <span>Total Amount</span>
-                    <span className="font-sora text-xl">₹{total.toLocaleString()}</span>
+                    <span className="font-sora text-xl">${total.toLocaleString()}</span>
                   </div>
                 </div>
 
@@ -544,8 +544,8 @@ const Cart = () => {
                   {loading
                     ? "Processing..."
                     : paymentMethod === "razorpay"
-                    ? `Pay with Razorpay (₹${total.toLocaleString()})`
-                    : `Place COD Order (₹${total.toLocaleString()})`}
+                    ? `Pay with Razorpay ($${total.toLocaleString()})`
+                    : `Place COD Order ($${total.toLocaleString()})`}
                 </button>
 
                 <p className="text-center text-[10px] text-gray-400 font-bold flex items-center justify-center gap-1 mt-3">

@@ -24,7 +24,7 @@ const VendorSchema = new mongoose.Schema({
 
   settings: {
     payoutMethod: { type: String, default: "bank" },
-    currency: { type: String, default: "INR" }
+    currency: { type: String, default: "USD" }
   },
 
   status: { type: String, enum: ["active", "inactive"], default: "active" },

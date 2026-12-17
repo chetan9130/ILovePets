@@ -16,7 +16,7 @@ import {
   Truck,
   PackageCheck,
   RotateCcw,
-  IndianRupee,
+  DollarSign,
   Search,
   Power,
   ChevronRight,
@@ -373,7 +373,7 @@ const VendorDashboard: React.FC = () => {
               }`}
             >
               <div className="flex items-center gap-3">
-                <IndianRupee size={18} />
+                <DollarSign size={18} />
                 <span>Earnings & Ledger</span>
               </div>
               <ChevronRight size={14} className="opacity-40" />
@@ -474,11 +474,11 @@ const VendorDashboard: React.FC = () => {
                         Total Store Revenue
                       </span>
                       <div className="p-2 bg-white/15 backdrop-blur-md rounded-xl">
-                        <IndianRupee size={18} />
+                        <DollarSign size={18} />
                       </div>
                     </div>
                     <p className="text-3xl font-black font-sora tracking-tight">
-                      ₹{stats.totalRevenue.toLocaleString()}
+                      ${stats.totalRevenue.toLocaleString()}
                     </p>
                     <div className="flex items-center gap-1.5 text-[11px] text-amber-100 font-medium">
                       <TrendingUp size={14} className="text-emerald-300" />
@@ -524,11 +524,11 @@ const VendorDashboard: React.FC = () => {
                       Available Balance
                     </span>
                     <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 rounded-xl">
-                      <IndianRupee size={18} />
+                      <DollarSign size={18} />
                     </div>
                   </div>
                   <p className="text-3xl font-black font-sora mt-3 text-emerald-600 dark:text-emerald-400">
-                    ₹{(ledgerSummary.availableBalance || 0).toLocaleString()}
+                    ${(ledgerSummary.availableBalance || 0).toLocaleString()}
                   </p>
                   <p className="text-[11px] text-slate-400 mt-1">Ready for settlement payout</p>
                 </div>
@@ -555,7 +555,7 @@ const VendorDashboard: React.FC = () => {
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-750">
                       <span className="text-[10px] font-bold uppercase text-slate-400 block">In Hold Queue</span>
                       <span className="text-2xl font-black font-sora text-blue-600 mt-1 block">
-                        ₹{(ledgerSummary.pendingHold || 0).toLocaleString()}
+                        ${(ledgerSummary.pendingHold || 0).toLocaleString()}
                       </span>
                     </div>
                   </div>
@@ -627,7 +627,7 @@ const VendorDashboard: React.FC = () => {
                       <div>
                         <span className="text-[10px] text-slate-400 font-bold uppercase block">Stock: {p.stock}</span>
                         <span className="font-black font-sora text-base text-slate-900 dark:text-white">
-                          ₹{p.price}
+                          ${p.price}
                         </span>
                       </div>
 
@@ -719,7 +719,7 @@ const VendorDashboard: React.FC = () => {
                           ))}
                         </td>
                         <td className="p-4 font-black font-sora text-sm text-slate-900 dark:text-white">
-                          ₹{o.totalAmount.toLocaleString()}
+                          ${o.totalAmount.toLocaleString()}
                         </td>
                         <td className="p-4">
                           {o.agentId ? (
@@ -870,7 +870,7 @@ const VendorDashboard: React.FC = () => {
                           </div>
                         </td>
                         <td className="p-4 font-black font-sora text-sm text-blue-600 dark:text-blue-400">
-                          ₹{ret.totalRefundAmount?.toLocaleString() || 0}
+                          ${ret.totalRefundAmount?.toLocaleString() || 0}
                         </td>
                         <td className="p-4 pr-6 text-right">
                           <span
@@ -913,12 +913,12 @@ const VendorDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Available Balance</span>
                     <p className="text-2xl font-black font-sora text-emerald-600 dark:text-emerald-400 mt-1">
-                      ₹{(ledgerSummary.availableBalance || 0).toLocaleString()}
+                      ${(ledgerSummary.availableBalance || 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Disbursable payout credit</p>
                   </div>
                   <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600">
-                    <IndianRupee size={22} />
+                    <DollarSign size={22} />
                   </div>
                 </div>
 
@@ -926,7 +926,7 @@ const VendorDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Hold Queue</span>
                     <p className="text-2xl font-black font-sora text-amber-600 dark:text-amber-400 mt-1">
-                      ₹{(ledgerSummary.pendingHold || 0).toLocaleString()}
+                      ${(ledgerSummary.pendingHold || 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Held during 7-day return window</p>
                   </div>
@@ -939,7 +939,7 @@ const VendorDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Settled</span>
                     <p className="text-2xl font-black font-sora text-blue-600 dark:text-blue-400 mt-1">
-                      ₹{(ledgerSummary.totalSettled || 0).toLocaleString()}
+                      ${(ledgerSummary.totalSettled || 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Paid to vendor bank account</p>
                   </div>
@@ -983,16 +983,16 @@ const VendorDashboard: React.FC = () => {
                             <p className="text-[10px] text-slate-400 font-mono">{entry.referenceId || "Store Sale"}</p>
                           </td>
                           <td className="p-4 text-slate-600 dark:text-slate-300">
-                            ₹{entry.grossAmount?.toLocaleString() || 0}
+                            ${entry.grossAmount?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 text-rose-500 font-semibold">
-                            -₹{entry.platformFee?.toLocaleString() || 0}
+                            -${entry.platformFee?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 font-black font-sora text-sm text-emerald-600 dark:text-emerald-400">
-                            ₹{entry.netAmount?.toLocaleString()}
+                            ${entry.netAmount?.toLocaleString()}
                           </td>
                           <td className="p-4 font-mono text-slate-600 dark:text-slate-300">
-                            ₹{entry.balanceAfter?.toLocaleString()}
+                            ${entry.balanceAfter?.toLocaleString()}
                           </td>
                           <td className="p-4 text-slate-500 text-[11px]">
                             {new Date(entry.createdAt).toLocaleDateString()}
@@ -1063,7 +1063,7 @@ const VendorDashboard: React.FC = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <input
                     type="number"
-                    placeholder="Price (₹)"
+                    placeholder="Price ($)"
                     required
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:ring-2 focus:ring-amber-500/20 outline-none"
                     value={productForm.price}

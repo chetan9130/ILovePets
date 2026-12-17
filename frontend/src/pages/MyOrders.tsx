@@ -363,7 +363,7 @@ const UserOrders = () => {
       await openRazorpayModal({
         key: keyId || "rzp_test_placeholder",
         amount: Math.round(order.totalAmount * 100),
-        currency: "INR",
+        currency: "USD",
         name: "ILovePets Marketplace",
         description: `Order Payment (#${order._id.slice(-6)})`,
         order_id: razorpayOrderId,
@@ -518,7 +518,7 @@ const UserOrders = () => {
                           <span className="text-gray-300">•</span>
                           <span className="text-[11px] font-semibold text-gray-500">
                             {o.createdAt
-                              ? new Date(o.createdAt).toLocaleDateString("en-IN", {
+                              ? new Date(o.createdAt).toLocaleDateString("en-US", {
                                   day: "numeric",
                                   month: "short",
                                   year: "numeric",
@@ -537,7 +537,7 @@ const UserOrders = () => {
                           </span>
                           <span>•</span>
                           <span className="font-extrabold text-slate-900 font-sora">
-                            ₹{o.totalAmount.toLocaleString()}
+                            ${o.totalAmount.toLocaleString()}
                           </span>
                         </div>
                       </div>
@@ -671,7 +671,7 @@ const UserOrders = () => {
                                     ? "Package was delivered to your shipping address."
                                     : `Estimated delivery by ${
                                         o.estimatedDelivery
-                                          ? new Date(o.estimatedDelivery).toLocaleDateString("en-IN", {
+                                          ? new Date(o.estimatedDelivery).toLocaleDateString("en-US", {
                                               weekday: "short",
                                               month: "short",
                                               day: "numeric",
@@ -775,7 +775,7 @@ const UserOrders = () => {
                                           </span>
                                           <span>•</span>
                                           <span>
-                                            Price: <strong className="text-slate-800">₹{item.price}</strong>
+                                            Price: <strong className="text-slate-800">${item.price}</strong>
                                           </span>
                                           <span>•</span>
                                           <span className="text-emerald-600 font-bold flex items-center gap-1">
@@ -787,7 +787,7 @@ const UserOrders = () => {
 
                                     <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-100">
                                       <span className="font-sora font-extrabold text-sm text-slate-900">
-                                        ₹{((item.price || 0) * (item.qty || 1)).toLocaleString()}
+                                        ${((item.price || 0) * (item.qty || 1)).toLocaleString()}
                                       </span>
 
                                       <div className="flex items-center gap-2">
@@ -839,7 +839,7 @@ const UserOrders = () => {
                                         <span className="font-bold text-slate-800">
                                           Refund Amount:{" "}
                                           <strong className="text-emerald-600 font-extrabold font-sora">
-                                            ₹{ret.totalRefundAmount}
+                                            ${ret.totalRefundAmount}
                                           </strong>
                                         </span>
                                       </div>
@@ -917,7 +917,7 @@ const UserOrders = () => {
                                       <div className="p-2.5 bg-emerald-50 text-emerald-800 rounded-lg text-xs flex items-center justify-between">
                                         <span className="font-bold flex items-center gap-1.5">
                                           <CheckCircle2 size={13} />
-                                          Refund of ₹{ret.totalRefundAmount} credited to original payment method.
+                                          Refund of ${ret.totalRefundAmount} credited to original payment method.
                                         </span>
                                         {ret.refund?.razorpayRefundId && (
                                           <span className="font-mono text-[10px] text-emerald-700">
@@ -976,7 +976,7 @@ const UserOrders = () => {
                                     className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs"
                                   >
                                     <CreditCard size={13} />
-                                    Pay Now (₹{o.totalAmount.toLocaleString()})
+                                    Pay Now (${o.totalAmount.toLocaleString()})
                                   </button>
                                 )}
 
@@ -1045,7 +1045,7 @@ const UserOrders = () => {
                 )}
                 <div>
                   <h4 className="font-bold text-sm text-slate-900 line-clamp-1">{returnModalItem.name}</h4>
-                  <p className="text-gray-500 font-semibold mt-0.5">Price: ₹{returnModalItem.price} each</p>
+                  <p className="text-gray-500 font-semibold mt-0.5">Price: ${returnModalItem.price} each</p>
                   <p className="text-gray-400 text-[11px]">Purchased Qty: {returnModalItem.qty}</p>
                 </div>
               </div>
@@ -1153,7 +1153,7 @@ const UserOrders = () => {
                   </span>
                 </div>
                 <span className="text-lg font-extrabold font-sora text-osc-blue">
-                  ₹{(returnModalItem.price * returnQty).toLocaleString()}
+                  ${(returnModalItem.price * returnQty).toLocaleString()}
                 </span>
               </div>
 

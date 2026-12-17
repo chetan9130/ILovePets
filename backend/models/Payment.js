@@ -39,7 +39,7 @@ const PaymentSchema = new mongoose.Schema(
     },
     currency: {
       type: String,
-      default: "INR",
+      default: "USD",
     },
     platformCommission: {
       type: Number,

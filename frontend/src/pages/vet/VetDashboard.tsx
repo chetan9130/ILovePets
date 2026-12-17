@@ -19,7 +19,7 @@ import {
   RefreshCw,
   Plus,
   X,
-  IndianRupee,
+  DollarSign,
   FileText,
   Settings,
   Printer,
@@ -271,7 +271,7 @@ const VetDashboard: React.FC = () => {
       const updatedVet = { ...vet, fee: res.data.fee };
       setVet(updatedVet);
       localStorage.setItem("vet", JSON.stringify(updatedVet));
-      toast({ title: `✅ Consultation fee updated to ₹${res.data.fee}!` });
+      toast({ title: `✅ Consultation fee updated to $${res.data.fee}!` });
     } catch (err) {
       console.error("Failed to update consultation fee:", err);
       toast({ title: "Failed to update consultation fee", variant: "destructive" });
@@ -678,11 +678,11 @@ const VetDashboard: React.FC = () => {
                         Total Practice Revenue
                       </span>
                       <div className="p-2 bg-white/15 backdrop-blur-md rounded-xl">
-                        <IndianRupee size={18} />
+                        <DollarSign size={18} />
                       </div>
                     </div>
                     <p className="text-3xl font-black font-sora tracking-tight">
-                      ₹{(stats?.totalRevenue ?? 0).toLocaleString()}
+                      ${(stats?.totalRevenue ?? 0).toLocaleString()}
                     </p>
                     <div className="flex items-center gap-1.5 text-[11px] text-cyan-100 font-medium">
                       <TrendingUp size={14} className="text-emerald-300" />
@@ -728,11 +728,11 @@ const VetDashboard: React.FC = () => {
                       Available Balance
                     </span>
                     <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 rounded-xl">
-                      <IndianRupee size={18} />
+                      <DollarSign size={18} />
                     </div>
                   </div>
                   <p className="text-3xl font-black font-sora mt-3 text-emerald-600 dark:text-emerald-400">
-                    ₹{(ledgerSummary?.availableBalance ?? 0).toLocaleString()}
+                    ${(ledgerSummary?.availableBalance ?? 0).toLocaleString()}
                   </p>
                   <p className="text-[11px] text-slate-400 mt-1">Disbursable payout credit</p>
                 </div>
@@ -751,7 +751,7 @@ const VetDashboard: React.FC = () => {
                   </p>
                   <div className="space-y-3">
                     <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">₹</span>
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">$</span>
                       <input
                         type="number"
                         placeholder="e.g. 500"
@@ -901,7 +901,7 @@ const VetDashboard: React.FC = () => {
                                   : "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-950/40"
                               }`}
                             >
-                              {a.paymentStatus === "paid" ? `Paid ₹${a.amount || 500}` : a.paymentStatus === "free" ? "Free" : "Pending"}
+                              {a.paymentStatus === "paid" ? `Paid $${a.amount || 500}` : a.paymentStatus === "free" ? "Free" : "Pending"}
                             </span>
                           </td>
                           <td className="p-4">
@@ -1104,12 +1104,12 @@ const VetDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Available Balance</span>
                     <p className="text-2xl font-black font-sora text-emerald-600 dark:text-emerald-400 mt-1">
-                      ₹{(ledgerSummary?.availableBalance ?? 0).toLocaleString()}
+                      ${(ledgerSummary?.availableBalance ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Disbursable payout credit</p>
                   </div>
                   <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600">
-                    <IndianRupee size={22} />
+                    <DollarSign size={22} />
                   </div>
                 </div>
 
@@ -1117,7 +1117,7 @@ const VetDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Hold Queue</span>
                     <p className="text-2xl font-black font-sora text-amber-600 dark:text-amber-400 mt-1">
-                      ₹{(ledgerSummary?.pendingHold ?? 0).toLocaleString()}
+                      ${(ledgerSummary?.pendingHold ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Settlement security window</p>
                   </div>
@@ -1130,7 +1130,7 @@ const VetDashboard: React.FC = () => {
                   <div>
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Settled</span>
                     <p className="text-2xl font-black font-sora text-blue-600 dark:text-blue-400 mt-1">
-                      ₹{(ledgerSummary?.totalSettled ?? 0).toLocaleString()}
+                      ${(ledgerSummary?.totalSettled ?? 0).toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-400 mt-1">Paid to doctor bank account</p>
                   </div>
@@ -1175,16 +1175,16 @@ const VetDashboard: React.FC = () => {
                             <p className="text-[10px] text-slate-400 font-mono">{entry.referenceId || "Telemedicine"}</p>
                           </td>
                           <td className="p-4 text-slate-600 dark:text-slate-300">
-                            ₹{entry.grossAmount?.toLocaleString() || 0}
+                            ${entry.grossAmount?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 text-rose-500 font-semibold">
-                            -₹{entry.platformFee?.toLocaleString() || 0}
+                            -${entry.platformFee?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 font-black font-sora text-sm text-emerald-600 dark:text-emerald-400">
-                            ₹{entry.netAmount?.toLocaleString() || 0}
+                            ${entry.netAmount?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 font-mono text-slate-600 dark:text-slate-300">
-                            ₹{entry.balanceAfter?.toLocaleString() || 0}
+                            ${entry.balanceAfter?.toLocaleString() || 0}
                           </td>
                           <td className="p-4 text-slate-500 text-[11px]">
                             {new Date(entry.createdAt).toLocaleDateString()}
@@ -1285,7 +1285,7 @@ const VetDashboard: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1">Consultation Fee (₹)</label>
+                    <label className="block text-xs font-bold text-slate-500 mb-1">Consultation Fee ($)</label>
                     <input
                       type="number"
                       min={100}

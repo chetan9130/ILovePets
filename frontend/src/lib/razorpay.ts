@@ -90,7 +90,7 @@ export const openRazorpayModal = async (
   modalContainer.style.justifyContent = "center";
   modalContainer.style.padding = "16px";
 
-  const amountInRupees = (options.amount / 100).toLocaleString("en-IN");
+  const amountInRupees = (options.amount / 100).toLocaleString("en-US");
 
   modalContainer.innerHTML = `
     <div style="background: white; border-radius: 24px; max-width: 440px; width: 100%; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); font-family: system-ui, -apple-system, sans-serif; animation: fadeIn 0.2s ease-out;">
@@ -109,7 +109,7 @@ export const openRazorpayModal = async (
         <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <span style="font-size: 12px; font-weight: 600; color: #64748B; text-transform: uppercase;">Amount Payable</span>
-            <div style="font-size: 24px; font-weight: 900; color: #0F172A; margin-top: 2px;">₹${amountInRupees}</div>
+            <div style="font-size: 24px; font-weight: 900; color: #0F172A; margin-top: 2px;">$${amountInRupees}</div>
           </div>
           <div style="background: #ECFDF5; color: #059669; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 12px; border: 1px solid #A7F3D0;">
             Test Order
@@ -129,7 +129,7 @@ export const openRazorpayModal = async (
         </div>
 
         <button id="rzp-pay-success-btn" style="width: 100%; background: #ED0027; color: white; font-weight: 700; font-size: 15px; padding: 14px; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); transition: transform 0.1s;">
-          Simulate Successful Payment (₹${amountInRupees})
+          Simulate Successful Payment ($${amountInRupees})
         </button>
 
         <p style="text-align: center; font-size: 11px; color: #94A3B8; margin-top: 14px; margin-bottom: 0;">

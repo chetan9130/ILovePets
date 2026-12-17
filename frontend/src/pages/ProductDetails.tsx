@@ -223,7 +223,7 @@ const ProductDetails = () => {
               <div className="space-y-1">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Best Purchase Price</span>
                 <span className="text-4xl font-black text-osc-slate dark:text-white font-sora">
-                  ₹{product.price.toLocaleString()}
+                  ${product.price.toLocaleString()}
                 </span>
               </div>
 

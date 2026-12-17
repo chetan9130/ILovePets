@@ -82,7 +82,7 @@ const VetsOnly = () => {
 
               <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
                 <span className="text-green-600 dark:text-green-400 font-bold text-base sm:text-lg">
-                  ₹{vet.fee}
+                  ${vet.fee}
                 </span>
 
                 <button

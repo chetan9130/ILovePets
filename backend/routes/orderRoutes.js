@@ -98,7 +98,7 @@ router.post("/orders/checkout", async (req, res) => {
             type: "ORDER_PLACED",
             category: "order",
             title: "🛒 Order Placed Successfully",
-            message: `Your order #${order.trackingNumber} for ${items.length} item(s) (₹${totalAmount}) has been placed.`,
+            message: `Your order #${order.trackingNumber} for ${items.length} item(s) ($${totalAmount}) has been placed.`,
             referenceId: order._id,
             referenceType: "Order",
             metadata: {

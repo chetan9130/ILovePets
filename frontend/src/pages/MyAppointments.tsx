@@ -156,7 +156,7 @@ const UserAppointments = () => {
       await openRazorpayModal({
         key: keyId || "rzp_test_placeholder",
         amount: Math.round(fee * 100),
-        currency: "INR",
+        currency: "USD",
         name: a.vetId?.name ? `Dr. ${a.vetId.name}` : "Dr. ILovePets Specialist",
         description: `Video Consultation Fee (${a.petName})`,
         order_id: razorpayOrderId,
@@ -181,7 +181,7 @@ const UserAppointments = () => {
 
           toast({
             title: "🎉 Consultation Fee Paid & Verified!",
-            description: `Payment of ₹${fee} was successful.`,
+            description: `Payment of $${fee} was successful.`,
           });
           fetchAppointments();
         },
@@ -389,12 +389,12 @@ const UserAppointments = () => {
                         onClick={() => handlePayConsultationFee(a)}
                         className="bg-[#ED0027] hover:bg-[#C8001F] text-white font-bold text-[10px] py-1.5 px-3 h-auto rounded-lg flex items-center gap-1.5 shadow-sm shadow-blue-500/20"
                       >
-                        <CreditCard size={12} /> Pay ₹{a.amount || 500}
+                        <CreditCard size={12} /> Pay ${a.amount || 500}
                       </Button>
                     )}
                     {a.amount !== undefined && (
                       <span className="text-xs font-extrabold text-osc-slate dark:text-white normal-case">
-                        Fee: ₹{a.amount}
+                        Fee: ${a.amount}
                       </span>
                     )}
                   </div>

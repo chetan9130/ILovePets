@@ -44,6 +44,8 @@ const VetBooking = lazy(() => import("./pages/vet/VetBooking"));
 const VideoConsultation = lazy(() => import("./pages/vet/VideoConsultation"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const ContentHub = lazy(() => import("./pages/ContentHub"));
+const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
 
 /* Reset scroll on page change (keeps #anchor jumps working). */
 const ScrollToTop = () => {
@@ -102,6 +104,18 @@ const App = () => {
                   <Route path="/privacy" element={<InfoPage page="privacy" />} />
                   <Route path="/terms" element={<InfoPage page="terms" />} />
 
+                  {/* Migrated Breeds, Guides, Articles & Policies (SEO-ready) */}
+                  <Route path="/guides" element={<ContentHub />} />
+                  <Route path="/articles" element={<ContentHub />} />
+                  <Route path="/breeds/dogs" element={<ContentHub presetCategory="dog-breeds" />} />
+                  <Route path="/breeds/cats" element={<ContentHub presetCategory="cat-breeds" />} />
+                  <Route path="/category/:categorySlug" element={<ContentHub />} />
+                  <Route path="/breeds/:species/:slug" element={<ArticleDetail />} />
+                  <Route path="/articles/:slug" element={<ArticleDetail />} />
+                  <Route path="/policies/:slug" element={<ArticleDetail />} />
+                  <Route path="/dmca" element={<ArticleDetail forcedSlug="dmca-policy" />} />
+                  <Route path="/scholarship" element={<ArticleDetail forcedSlug="scholarship" />} />
+
                   {/* Auth & Verification Routes */}
                   <Route path="/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
@@ -128,6 +142,9 @@ const App = () => {
                   <Route path="/addseller" element={<AddSeller />} />
                   <Route path="/addvendor" element={<AddSeller />} />
                   <Route path="/admin/add-vendor" element={<AddSeller />} />
+
+                  {/* Legacy WordPress root-slug fallback (preserves SEO backlinks; renders NotFound if slug doesn't exist) */}
+                  <Route path="/:slug" element={<ArticleDetail />} />
 
                   {/* 404 Catch-All */}
                   <Route path="*" element={<NotFound />} />

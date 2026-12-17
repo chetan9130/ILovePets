@@ -12,12 +12,12 @@ const NAV_LINKS: { label: string; to: string; match?: string[] }[] = [
   { label: "Shop All", to: "/store", match: ["/store", "/product"] },
   { label: "Adoption", to: "/adoption-marketplace" },
   { label: "Breeding Match", to: "/breeding-match", match: ["/breeding-match", "/createpetprofile"] },
+  { label: "Dog Breeds", to: "/breeds/dogs", match: ["/breeds/dogs"] },
+  { label: "Cat Breeds", to: "/breeds/cats", match: ["/breeds/cats"] },
+  { label: "Pet Guides", to: "/guides", match: ["/guides", "/articles", "/category"] },
   { label: "Veterinarians", to: "/vets", match: ["/vets", "/vetbooking", "/book"] },
   { label: "Grooming", to: "/grooming-vet" },
-  { label: "Appointments", to: "/my-appointments" },
-  { label: "My Orders", to: "/myorders" },
   { label: "AI Pet Assistant", to: "/chat" },
-  { label: "Contact", to: "/contact" },
   { label: "Deals", to: "/store" },
 ];
 

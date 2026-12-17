@@ -25,23 +25,23 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
     ],
   },
   {
-    title: 'Help',
+    title: 'Pet Library',
     links: [
-      { label: 'Help Center', to: '/contact' },
-      { label: 'Order Tracking', to: '/myorders' },
-      { label: 'My Appointments', to: '/my-appointments' },
-      { label: 'Returns & Exchanges', to: '/myorders' },
-      { label: 'Contact Us', to: '/contact' },
+      { label: 'Dog Breeds Guide', to: '/breeds/dogs' },
+      { label: 'Cat Breeds Guide', to: '/breeds/cats' },
+      { label: 'Dog Stories & Facts', to: '/category/dogs' },
+      { label: 'Cat Stories & Facts', to: '/category/cats' },
+      { label: 'Pet Rescue Stories', to: '/category/pet-rescue' },
     ],
   },
   {
     title: 'Our Company',
     links: [
       { label: 'About ILovePets', to: '/about' },
+      { label: 'Scholarship', to: '/scholarship' },
+      { label: 'DMCA Policy', to: '/dmca' },
       { label: 'Sell on ILovePets', to: '/contact' },
-      { label: 'Partner as a Vet', to: '/contact' },
-      { label: 'Careers', to: '/contact' },
-      { label: 'Press', to: '/contact' },
+      { label: 'Contact Us', to: '/contact' },
     ],
   },
 ];
@@ -132,6 +132,7 @@ const Footer = () => {
           <div className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white">Terms of Service</Link>
+            <Link to="/dmca" className="hover:text-white">DMCA</Link>
             <span className="flex items-center gap-1 font-serif text-base italic">
               For the love of pets <Heart size={14} className="fill-brand-600 text-brand-600" />
             </span>

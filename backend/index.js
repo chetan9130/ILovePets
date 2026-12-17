@@ -140,6 +140,7 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const adminPaymentRoutes = require("./routes/adminPaymentRoutes");
 const returnRoutes = require("./routes/returnRoutes");
+const contentRoutes = require("./routes/contentRoutes");
 const { initNotificationSocket } = require("./sockets/notificationSocket");
 const { startNotificationJobs } = require("./jobs/notificationJobs");
 
@@ -176,6 +177,7 @@ const featureRouters = [
   paymentRoutes,
   adminPaymentRoutes,
   returnRoutes,
+  contentRoutes,
 ];
 
 // Mount on both `/api` (for modern Mobile & Web apps) and root (for legacy routes)

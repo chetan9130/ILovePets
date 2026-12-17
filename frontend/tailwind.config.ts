@@ -138,6 +138,7 @@ const config = {
   },
   plugins: [
     require("tailwindcss-animate"),
+    require("@tailwindcss/typography"),
     plugin(function({ addUtilities }) {
       addUtilities({
         ".animated-element": {

@@ -37,8 +37,10 @@ app.use((req, res, next) => {
   return authenticatedLimiter(req, res, next);
 });
 
-// Ensure uploads folder exists
-if (!fs.existsSync("uploads")) fs.mkdirSync("uploads");
+// Ensure uploads folder exists (skip on read-only serverless filesystems like Vercel)
+if (!process.env.VERCEL && !fs.existsSync("uploads")) {
+  fs.mkdirSync("uploads");
+}
 
 // Serve uploads folder safely (nosniff, script execution prevented)
 app.use(
@@ -54,11 +56,34 @@ app.use(
 // Store Socket.io instance on app to use in routers
 app.set("io", io);
 
-// MongoDB Connection
+// MongoDB Connection (cached for serverless cold starts)
 const MONGO_URI = process.env.MONGO_URI || process.env.ATLAS_URI || "mongodb://127.0.0.1:27017/oscpets";
-mongoose.connect(MONGO_URI)
-  .then(() => console.log("MongoDB connected successfully"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+let mongoConnectPromise = null;
+const ensureDbConnected = async () => {
+  if (mongoose.connection.readyState === 1) return;
+  if (!mongoConnectPromise) {
+    mongoConnectPromise = mongoose.connect(MONGO_URI)
+      .then(() => console.log("MongoDB connected successfully"))
+      .catch((err) => {
+        mongoConnectPromise = null;
+        console.error("MongoDB connection error:", err);
+        throw err;
+      });
+  }
+  await mongoConnectPromise;
+};
+
+ensureDbConnected().catch(() => {});
+
+app.use(async (req, res, next) => {
+  if (req.path === "/health" || req.path === "/api/health") return next();
+  try {
+    await ensureDbConnected();
+  } catch (err) {
+    console.error("DB connection middleware error:", err.message);
+  }
+  next();
+});
 
 // Socket.io connection listener
 io.on("connection", (socket) => {
@@ -162,10 +187,14 @@ featureRouters.forEach((router) => {
 // Global Error Handler Middleware
 app.use(errorHandler);
 
-// Start Server & Background Schedulers
-const PORT = process.env.PORT || 3001;
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  startNotificationJobs();
-});
+// Start Server & Background Schedulers (local / traditional host only; Vercel imports `app`)
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3001;
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    startNotificationJobs();
+  });
+}
+
+module.exports = app;
 

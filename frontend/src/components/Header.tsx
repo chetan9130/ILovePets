@@ -83,7 +83,7 @@ const Header = () => {
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     const q = query.trim();
-    navigate(q ? `/store?q=${encodeURIComponent(q)}` : "/store");
+    navigate(q ? `/guides?q=${encodeURIComponent(q)}` : "/guides");
   };
 
   const isActive = (link: (typeof NAV_LINKS)[number]) =>
@@ -100,8 +100,8 @@ const Header = () => {
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search for food, toys, pets & more"
-        aria-label="Search products"
+        placeholder="Search dog breeds, cat breeds, stories & guides"
+        aria-label="Search guides and breeds"
         className="w-full min-w-0 border-0 bg-transparent px-3.5 text-[15px] outline-none placeholder:text-gray-500"
       />
       <button type="submit" aria-label="Search" className="flex items-center bg-brand-600 px-4 text-white hover:bg-brand-700">

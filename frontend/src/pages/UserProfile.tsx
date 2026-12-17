@@ -269,7 +269,15 @@ const UserProfile = () => {
 
   const handleAddAddress = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user?._id) return;
+    if (!user?._id) {
+      toast({
+        title: "Login required",
+        description: "Please log in to save an address.",
+        variant: "destructive",
+      });
+      navigate("/login");
+      return;
+    }
     if (!newAddress.trim()) {
       toast({ title: "Please enter an address", variant: "destructive" });
       return;

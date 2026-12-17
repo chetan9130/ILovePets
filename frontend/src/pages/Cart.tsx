@@ -4,7 +4,7 @@ import axios from "../lib/axios";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Minus, Plus, Trash2, ShoppingBag, MapPin, PlusCircle, ArrowLeft, ShieldCheck, FileText, ShoppingCart, CreditCard } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, MapPin, PlusCircle, ArrowLeft, ShieldCheck, FileText, ShoppingCart, CreditCard, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -80,7 +80,23 @@ const Cart = () => {
 
   const addAddress = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAddress.trim() || !user?._id) return;
+    if (!user?._id) {
+      toast({
+        title: "Login required",
+        description: "Please log in to save a delivery address.",
+        variant: "destructive",
+      });
+      navigate("/login");
+      return;
+    }
+    if (!newAddress.trim()) {
+      toast({
+        title: "Address required",
+        description: "Please enter a full delivery address.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     try {
       const res = await axios.post(`${API}/users/${user._id}/addresses`, {
@@ -360,6 +376,19 @@ const Cart = () => {
                     </button>
                   )}
                 </div>
+
+                {!user?._id && (
+                  <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+                    <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+                    <div className="text-xs font-semibold leading-relaxed">
+                      Please{" "}
+                      <Link to="/login" className="underline font-extrabold text-[#ED0027] hover:text-[#C8001F]">
+                        log in
+                      </Link>{" "}
+                      to save a delivery address and complete your order.
+                    </div>
+                  </div>
+                )}
 
                 {addingAddress ? (
                   <form onSubmit={addAddress} className="space-y-3.5 pt-2">

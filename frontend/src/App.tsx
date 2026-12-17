@@ -105,6 +105,7 @@ const App = () => {
                   <Route path="/terms" element={<InfoPage page="terms" />} />
 
                   {/* Migrated Breeds, Guides, Articles & Policies (SEO-ready) */}
+                  <Route path="/blogs" element={<ContentHub />} />
                   <Route path="/guides" element={<ContentHub />} />
                   <Route path="/articles" element={<ContentHub />} />
                   <Route path="/breeds/dogs" element={<ContentHub presetCategory="dog-breeds" />} />

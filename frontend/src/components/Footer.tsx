@@ -25,12 +25,12 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
     ],
   },
   {
-    title: 'Pet Library',
+    title: 'Blogs',
     links: [
+      { label: 'All Blogs & Guides', to: '/blogs' },
       { label: 'Dog Breeds Guide', to: '/breeds/dogs' },
       { label: 'Cat Breeds Guide', to: '/breeds/cats' },
-      { label: 'Dog Stories & Facts', to: '/category/dogs' },
-      { label: 'Cat Stories & Facts', to: '/category/cats' },
+      { label: 'Dog & Cat Stories', to: '/category/dogs' },
       { label: 'Pet Rescue Stories', to: '/category/pet-rescue' },
     ],
   },

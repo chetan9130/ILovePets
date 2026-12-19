@@ -12,6 +12,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import apiClient from "@/lib/axios";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -138,70 +139,31 @@ const PetAIAssistant = () => {
     setIsLoading(true);
 
     try {
-      const systemPrompts: Record<string, string> = {
-        vet: `You are an AI veterinary assistant for ILovePets in India.
-The user's name is ${userName}. Address them by name.
-Give helpful medical guidance but clarify you are not a replacement for a vet.
-Be friendly and concise.`,
+      const response = await apiClient.post("/ai/chat", {
+        message: question,
+        topic: selectedType || "vet",
+        userName,
+        history: messages.map((m) => ({ type: m.type, content: m.content })),
+        apiKey: apiKey || undefined,
+        model: model || undefined,
+      });
 
-        nutrition: `You are an AI pet nutrition advisor for ILovePets.
-The user's name is ${userName}. Address them personally.
-Give accurate diet and feeding advice.`,
-
-        training: `You are an AI pet training assistant for ILovePets.
-The user's name is ${userName}. Be encouraging and positive.
-Focus on reward-based training.`,
-      };
-
-      const response = await fetch(
-        "https://openrouter.ai/api/v1/chat/completions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
-            Referer: window.location.origin,
-            "X-Title": "ILovePets AI Assistant",
-          },
-          body: JSON.stringify({
-            model,
-            messages: [
-              { role: "system", content: systemPrompts[selectedType!] },
-              ...messages.map((m) => ({
-                role: m.type === "user" ? "user" : "assistant",
-                content: m.content,
-              })),
-              { role: "user", content: question },
-            ],
-            max_tokens: 500,
-          }),
-        }
-      );
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        console.error("API error details:", errorData);
-        throw new Error(`API error: ${response.status} - ${errorData.error?.message || response.statusText}`);
-      }
-
-      const data = await response.json();
       const aiReply =
-        data.choices?.[0]?.message?.content ||
+        response.data?.reply ||
         "Sorry, I couldn’t generate a response.";
 
       setMessages((prev) => [...prev, { type: "ai", content: aiReply }]);
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error calling AI API:", err);
-      const is401 = err instanceof Error && (err.message.includes("401") || err.message.toLowerCase().includes("unauthorized") || err.message.toLowerCase().includes("user not found"));
-      const errorMsg = is401 
-        ? "Authorization failed (401 - User not found / Unauthorized). The default API key is invalid or has expired. Please click the Settings gear icon in the top-right corner to configure your own OpenRouter API key."
-        : "Failed to connect to AI service. Please check your API key.";
+      const errorMsg =
+        err?.response?.data?.message ||
+        "Could not reach the ILovePets AI service right now. Please try again.";
 
       setMessages((prev) => [...prev, { type: "ai", content: errorMsg }]);
       
       toast({
-        title: is401 ? "API Key Authorization Failed" : "AI Error",
-        description: err instanceof Error ? err.message : "Failed to connect to AI service.",
+        title: "AI Assistant Error",
+        description: errorMsg,
         variant: "destructive",
       });
     } finally {

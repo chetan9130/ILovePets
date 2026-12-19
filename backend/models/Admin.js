@@ -1,8 +1,5 @@
-const mongoose = require('mongoose');
+const { createSupabaseModel } = require("../lib/supabaseModel");
 
-const AdminSchema = new mongoose.Schema({
-  email: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
+module.exports = createSupabaseModel("Admin", "admins", {
+  columns: { email: "email" },
 });
-
-module.exports = mongoose.model("Admin", AdminSchema);

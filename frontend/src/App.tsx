@@ -46,6 +46,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const ContentHub = lazy(() => import("./pages/ContentHub"));
 const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
+const PetContest = lazy(() => import("./pages/PetContest"));
 
 /* Reset scroll on page change (keeps #anchor jumps working). */
 const ScrollToTop = () => {
@@ -105,6 +106,8 @@ const App = () => {
                   <Route path="/terms" element={<InfoPage page="terms" />} />
 
                   {/* Migrated Breeds, Guides, Articles & Policies (SEO-ready) */}
+                  <Route path="/pet-contest" element={<PetContest />} />
+                  <Route path="/pet-contests" element={<PetContest />} />
                   <Route path="/blogs" element={<ContentHub />} />
                   <Route path="/guides" element={<ContentHub />} />
                   <Route path="/articles" element={<ContentHub />} />

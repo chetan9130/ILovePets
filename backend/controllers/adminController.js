@@ -21,8 +21,15 @@ exports.loginAdmin = async (req, res) => {
     return res.status(401).json({ error: "Wrong password" });
   }
 
-  const token = jwt.sign({ id: admin._id }, "adminsecret");
-  res.json({ token, admin, message: "Login successful" });
+  const JWT_SECRET = process.env.JWT_SECRET || "supersecretjwtkeyforoscpetsdashboards";
+  const token = jwt.sign(
+    { id: admin._id, _id: admin._id, email: admin.email, role: "admin" },
+    JWT_SECRET,
+    { expiresIn: "7d" }
+  );
+  const safeAdmin = { ...admin };
+  delete safeAdmin.password;
+  res.json({ token, admin: safeAdmin, user: safeAdmin, message: "Login successful" });
 };
 
 exports.addAgent = async (req, res) => {

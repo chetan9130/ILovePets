@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowLeft, Send, Bot, User, Loader2, Settings, Eye, EyeOff, Sparkles, Stethoscope, Dumbbell, Apple, AlertCircle } from 'lucide-react';
 import { cn } from "@/lib/utils";
+import apiClient from "@/lib/axios";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -161,50 +162,29 @@ const ChatInterface = ({ topicId, initialMessage, onBackToTopics, apiKey, model,
     setQuestion('');
     
     try {
-      const systemPrompt = getSystemPrompt(topicId);
-      
-      const apiMessages = [
-        { role: "system", content: systemPrompt },
-        ...messages.map(msg => ({
-          role: msg.type === 'user' ? 'user' : 'assistant',
-          content: msg.content
+      const response = await apiClient.post("/ai/chat", {
+        message: msgContent,
+        topic: topicId,
+        userName,
+        history: messages.map((msg) => ({
+          type: msg.type,
+          content: msg.content,
         })),
-        { role: "user", content: msgContent }
-      ];
-      
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`,
-          "HTTP-Referer": window.location.origin,
-          "X-Title": "ILovePets AI Assistant"
-        },
-        body: JSON.stringify({
-          model: model,
-          messages: apiMessages,
-          max_tokens: 800,
-        }),
+        apiKey: apiKey || undefined,
+        model: model || undefined,
       });
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        console.error("API error details:", errorData);
-        throw new Error(`API error: ${response.status} - ${errorData.error?.message || response.statusText}`);
-      }
-      
-      const data = await response.json();
-      let aiResponse = data.choices[0]?.message?.content || "I'm sorry, I couldn't generate a response. Please try again.";
-      
+
+      let aiResponse =
+        response.data?.reply ||
+        "I'm sorry, I couldn't generate a response. Please try again.";
+
       aiResponse = formatAIResponse(aiResponse);
       setMessages(prev => [...prev, { type: 'ai', content: aiResponse }]);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error calling AI API:", error);
-      
-      const is401 = error instanceof Error && (error.message.includes("401") || error.message.toLowerCase().includes("unauthorized") || error.message.toLowerCase().includes("user not found"));
-      const errorMsg = is401 
-        ? "Authorization failed (401 - User not found / Unauthorized). The default API key is invalid or has expired. Please click the Settings gear icon in the top-right corner to configure your own OpenRouter API key."
-        : "I'm sorry, I encountered an error processing your request. Please check if your API key is valid in settings and try again.";
+      const errorMsg =
+        error?.response?.data?.message ||
+        "I'm sorry, I couldn't reach the ILovePets AI service right now. Please try again in a moment.";
 
       setMessages(prev => [...prev, { 
         type: 'ai', 
@@ -212,8 +192,8 @@ const ChatInterface = ({ topicId, initialMessage, onBackToTopics, apiKey, model,
       }]);
       
       toast({
-        title: is401 ? "API Key Authorization Failed" : "Error",
-        description: error instanceof Error ? error.message : "Failed to connect to the AI service.",
+        title: "AI Assistant Error",
+        description: errorMsg,
         variant: "destructive"
       });
     } finally {

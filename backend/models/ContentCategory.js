@@ -1,33 +1,20 @@
-const mongoose = require("mongoose");
+const { createSupabaseModel } = require("../lib/supabaseModel");
 
-const contentCategorySchema = new mongoose.Schema(
-  {
-    name: { type: String, required: true, trim: true },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
-    description: { type: String, default: "" },
-    species: {
-      type: String,
-      enum: ["dog", "cat", "both", "general"],
-      default: "general",
-    },
-    contentType: {
-      type: String,
-      enum: ["breed-guide", "article", "page"],
-      default: "article",
-    },
-    icon: { type: String, default: "paw" },
-    coverImage: { type: String, default: "" },
-    displayOrder: { type: Number, default: 0 },
-    articleCount: { type: Number, default: 0 },
-    seo: {
-      title: { type: String, default: "" },
-      description: { type: String, default: "" },
-      keywords: [{ type: String }],
-      canonicalPath: { type: String, default: "" },
-    },
-    wpCategoryId: { type: Number, default: null },
+module.exports = createSupabaseModel("ContentCategory", "content_categories", {
+  columns: {
+    slug: "slug",
+    name: "name",
+    species: "species",
+    content_type: "contentType",
+    display_order: (d) => Number(d.displayOrder || 0),
+    article_count: (d) => Number(d.articleCount || 0),
+    cover_image: "coverImage",
   },
-  { timestamps: true }
-);
-
-module.exports = mongoose.model("ContentCategory", contentCategorySchema);
+  defaults: {
+    species: "general",
+    contentType: "article",
+    displayOrder: 0,
+    articleCount: 0,
+    coverImage: "",
+  },
+});

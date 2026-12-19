@@ -8,18 +8,18 @@ import PetPlayLane from "./PetPlayLane";
 export const BRAND_LOGO = "/brand/logo.webp";
 
 /* Main category navigation (mirrors the ILovePets category bar, mapped to app routes) */
-const NAV_LINKS: { label: string; to: string; match?: string[] }[] = [
+const NAV_LINKS: { label: string; to: string; match?: string[]; pill?: boolean }[] = [
   { label: "Shop All", to: "/store", match: ["/store", "/product"] },
   { label: "Adoption", to: "/adoption-marketplace" },
   { label: "Breeding Match", to: "/breeding-match", match: ["/breeding-match", "/createpetprofile"] },
   { label: "Blogs", to: "/blogs", match: ["/blogs", "/guides", "/breeds", "/articles", "/category"] },
+  { label: "PET CONTEST", to: "/pet-contest", match: ["/pet-contest"], pill: true },
   { label: "Veterinarians", to: "/vets", match: ["/vets", "/vetbooking", "/book"] },
   { label: "Grooming", to: "/grooming-vet" },
   { label: "Appointments", to: "/my-appointments" },
   { label: "My Orders", to: "/myorders" },
   { label: "AI Pet Assistant", to: "/chat" },
   { label: "Contact", to: "/contact" },
-  { label: "Deals", to: "/store" },
 ];
 
 const UTILITY_LINKS = [
@@ -207,9 +207,12 @@ const Header = () => {
                 key={l.label}
                 to={l.to}
                 className={cn(
-                  "relative py-2.5 hover:text-brand-600 hover:no-underline",
-                  l.label === "Deals" && "text-brand-600",
-                  isActive(l) && "text-brand-600 after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-brand-600"
+                  l.pill
+                    ? "rounded-md bg-[#D91E2A] px-3 py-1.5 text-white shadow-sm transition hover:bg-[#b81722] hover:text-white hover:no-underline"
+                    : "relative py-2.5 hover:text-brand-600 hover:no-underline",
+                  !l.pill &&
+                    isActive(l) &&
+                    "text-brand-600 after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-brand-600"
                 )}
               >
                 {l.label}

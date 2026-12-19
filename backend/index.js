@@ -1,12 +1,12 @@
 // index.js
 require("dotenv").config();
 const express = require("express");
-const mongoose = require("mongoose");
 const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 const http = require("http");
 const { Server } = require("socket.io");
+const { isSupabaseConfigured, testSupabaseConnection } = require("./config/supabase");
 
 const { publicLimiter, authenticatedLimiter } = require("./middleware/rateLimiter");
 const errorHandler = require("./middleware/errorHandler");
@@ -56,34 +56,12 @@ app.use(
 // Store Socket.io instance on app to use in routers
 app.set("io", io);
 
-// MongoDB Connection (cached for serverless cold starts)
-const MONGO_URI = process.env.MONGO_URI || process.env.ATLAS_URI || "mongodb://127.0.0.1:27017/oscpets";
-let mongoConnectPromise = null;
-const ensureDbConnected = async () => {
-  if (mongoose.connection.readyState === 1) return;
-  if (!mongoConnectPromise) {
-    mongoConnectPromise = mongoose.connect(MONGO_URI)
-      .then(() => console.log("MongoDB connected successfully"))
-      .catch((err) => {
-        mongoConnectPromise = null;
-        console.error("MongoDB connection error:", err);
-        throw err;
-      });
-  }
-  await mongoConnectPromise;
-};
-
-ensureDbConnected().catch(() => {});
-
-app.use(async (req, res, next) => {
-  if (req.path === "/health" || req.path === "/api/health") return next();
-  try {
-    await ensureDbConnected();
-  } catch (err) {
-    console.error("DB connection middleware error:", err.message);
-  }
-  next();
-});
+// Database: Supabase PostgreSQL (configured via SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY)
+if (isSupabaseConfigured()) {
+  console.log("Supabase PostgreSQL client configured");
+} else {
+  console.warn("WARNING: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set in environment.");
+}
 
 // Socket.io connection listener
 io.on("connection", (socket) => {
@@ -141,6 +119,8 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const adminPaymentRoutes = require("./routes/adminPaymentRoutes");
 const returnRoutes = require("./routes/returnRoutes");
 const contentRoutes = require("./routes/contentRoutes");
+const petContestRoutes = require("./routes/petContestRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 const { initNotificationSocket } = require("./sockets/notificationSocket");
 const { startNotificationJobs } = require("./jobs/notificationJobs");
 
@@ -152,11 +132,14 @@ app.use("/api/auth", authRoutes);
 app.use(authRoutes); // Fallback for root POST /login, POST /register, etc.
 
 // Health Check endpoint for Mobile & Frontend
-app.get(["/health", "/api/health"], (req, res) => {
+app.get(["/health", "/api/health"], async (req, res) => {
+  const dbStatus = await testSupabaseConnection();
   res.json({
     status: "ok",
-    service: "OSCPETS Backend API",
-    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    service: "ILovePets Backend API",
+    provider: "supabase",
+    database: dbStatus.connected ? "connected" : "disconnected",
+    ...(dbStatus.reason ? { reason: dbStatus.reason } : {}),
     timestamp: new Date().toISOString(),
   });
 });
@@ -178,6 +161,8 @@ const featureRouters = [
   adminPaymentRoutes,
   returnRoutes,
   contentRoutes,
+  petContestRoutes,
+  aiRoutes,
 ];
 
 // Mount on both `/api` (for modern Mobile & Web apps) and root (for legacy routes)

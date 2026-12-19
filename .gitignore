@@ -8,6 +8,7 @@ build/
 
 # Uploads, Archives & Logs
 backend/uploads/
+backend/supabase/mongo-backup/
 ILovePets-Media-Checkpoint/
 *.log
 **/logs/

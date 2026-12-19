@@ -61,7 +61,7 @@ const resolveRecipientUser = async (rawRecipient) => {
 
       // 2. If not found in User, check if it's a Vet ID whose email matches a User
       try {
-        const Vet = mongoose.model("Vet");
+        const Vet = require("../models/Vet");
         const vet = await Vet.findById(idStr).select("email").lean();
         if (vet && vet.email) {
           const vetUser = await User.findOne({ email: vet.email.toLowerCase() })
@@ -77,7 +77,7 @@ const resolveRecipientUser = async (rawRecipient) => {
 
       // 3. Check if it's a Vendor ID
       try {
-        const Vendor = mongoose.model("Vendor");
+        const Vendor = require("../models/Vendor");
         const vendor = await Vendor.findById(idStr).select("email userId").lean();
         if (vendor) {
           if (vendor.userId) {

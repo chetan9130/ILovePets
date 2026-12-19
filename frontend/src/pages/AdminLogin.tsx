@@ -21,12 +21,18 @@ const AdminLogin: React.FC = () => {
       const result = await axios.post("/adminlogin", { email, password });
       setLoading(false);
       if (result.data.message === "Login successful") {
-        setSuccess("Login successful! Redirecting to home...");
-        const user = result.data.user;
-        localStorage.setItem("admin", JSON.stringify(user));    
-       setTimeout(() => {
-        window.location.href = "/admindashboard";
-       }, 2000);
+        setSuccess("Login successful! Redirecting to dashboard...");
+        const adminUser = result.data.admin || result.data.user;
+        if (adminUser) {
+          localStorage.setItem("admin", JSON.stringify(adminUser));
+        }
+        if (result.data.token) {
+          localStorage.setItem("osc_token", result.data.token);
+          localStorage.setItem("token", result.data.token);
+        }
+        setTimeout(() => {
+          window.location.href = "/admindashboard";
+        }, 1200);
       } else {
         setError(result.data.error || "Login failed. Please try again.");
       }

@@ -41,6 +41,7 @@ import {
   Heart,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { clearRoleSession } from "@/lib/session";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -948,14 +949,22 @@ const AdminDashboard: React.FC = () => {
               <p className="text-xs font-bold truncate text-slate-800 dark:text-slate-200">
                 Super Administrator
               </p>
-              <p className="text-[10px] text-slate-400 truncate">admin@ilovepets.com</p>
+              <p className="text-[10px] text-slate-400 truncate">
+                {(() => {
+                  try {
+                    return JSON.parse(localStorage.getItem("admin") || "{}")?.email || "admin@ilovepets.com";
+                  } catch {
+                    return "admin@ilovepets.com";
+                  }
+                })()}
+              </p>
             </div>
           </div>
 
           <button
             onClick={() => {
-              localStorage.removeItem("admin");
-              window.location.href = "/login";
+              clearRoleSession("admin");
+              window.location.href = "/admin/login";
             }}
             className="flex items-center justify-center gap-2 w-full py-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-xl transition text-xs font-bold border border-rose-200/60 dark:border-rose-900/30"
           >

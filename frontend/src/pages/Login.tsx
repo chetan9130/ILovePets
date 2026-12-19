@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "@/components/AuthLayout";
 import axios from "../lib/axios";
+import { isRoleSessionActive, ROLE_SESSION_META, startRoleSession } from "@/lib/session";
 import {
   User as UserIcon,
   Stethoscope,
@@ -85,21 +86,28 @@ const ROLE_CONFIG: Record<
 const Login: React.FC<LoginProps> = ({ role = "user" }) => {
   const cfg = ROLE_CONFIG[role];
   const RoleIcon = cfg.Icon;
+  const [searchParams] = useSearchParams();
 
   const [phone, setPhone] = useState("");
   const [emailOrPhone, setEmailOrPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() =>
+    searchParams.get("expired") === "1" ? "Your session has expired. Please sign in again." : ""
+  );
   const [success, setSuccess] = useState("");
 
-  const saveTokenIfPresent = (token?: string) => {
-    if (token) {
-      localStorage.setItem("osc_token", token);
-      localStorage.setItem("token", token);
+  useEffect(() => {
+    if (searchParams.get("expired") === "1") {
+      setError("Your session has expired. Please sign in again.");
     }
-  };
+  }, [searchParams]);
+
+  // If session is already active for this role, go straight to its dashboard
+  if (isRoleSessionActive(role)) {
+    return <Navigate to={ROLE_SESSION_META[role].dashboardPath} replace />;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,12 +120,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         const res = await axios.post("/login", { phone, password });
         if (res.data.success) {
           setSuccess("Login successful! Redirecting to home...");
-          localStorage.setItem("user", JSON.stringify(res.data.user));
-          localStorage.setItem("osc_user", JSON.stringify(res.data.user));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("user", res.data.user, res.data.token);
           setTimeout(() => {
             window.location.href = "/";
-          }, 1200);
+          }, 1000);
         } else {
           setError(res.data.error || "Login failed");
         }
@@ -125,11 +131,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         const res = await axios.post("/auth/vet/login", { phone });
         if (res.data.success) {
           setSuccess("Vet authorization successful! Redirecting...");
-          localStorage.setItem("vet", JSON.stringify(res.data.vet));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("vet", res.data.vet, res.data.token);
           setTimeout(() => {
             window.location.href = "/vet/dashboard";
-          }, 1200);
+          }, 1000);
         } else {
           setError(res.data.message || "Vet login failed");
         }
@@ -137,11 +142,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         const res = await axios.post("/vendor-login", { phone });
         if (res.data.success) {
           setSuccess("Vendor authorization successful! Redirecting...");
-          localStorage.setItem("vendor", JSON.stringify(res.data.vendor));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("vendor", res.data.vendor, res.data.token);
           setTimeout(() => {
             window.location.href = "/vendor/dashboard";
-          }, 1200);
+          }, 1000);
         } else {
           setError(res.data.message || "Vendor login failed");
         }
@@ -152,11 +156,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         });
         if (res.data.success) {
           setSuccess("Agent login successful! Redirecting...");
-          localStorage.setItem("agent", JSON.stringify(res.data.agent));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("agent", res.data.agent, res.data.token);
           setTimeout(() => {
             window.location.href = "/agent/dashboard";
-          }, 1200);
+          }, 1000);
         } else {
           setError(res.data.error || "Agent login failed");
         }
@@ -167,11 +170,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         });
         if (res.data.success) {
           setSuccess("Delivery Partner login successful! Redirecting...");
-          localStorage.setItem("delivery", JSON.stringify(res.data.deliveryPartner));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("delivery", res.data.deliveryPartner, res.data.token);
           setTimeout(() => {
             window.location.href = "/delivery/dashboard";
-          }, 1200);
+          }, 1000);
         } else {
           setError(res.data.error || "Delivery Partner login failed");
         }
@@ -179,11 +181,10 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
         const res = await axios.post("/adminlogin", { email, password });
         if (res.data.message === "Login successful") {
           setSuccess("Admin login successful! Redirecting to panel...");
-          localStorage.setItem("admin", JSON.stringify(res.data.admin || res.data.user));
-          saveTokenIfPresent(res.data.token);
+          startRoleSession("admin", res.data.admin || res.data.user, res.data.token);
           setTimeout(() => {
-            window.location.href = "/admindashboard";
-          }, 1200);
+            window.location.href = "/admin/dashboard";
+          }, 1000);
         } else {
           setError(res.data.error || "Admin login failed");
         }

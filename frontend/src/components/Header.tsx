@@ -4,6 +4,7 @@ import { Menu, X, Search, Heart, ShoppingCart, User, Bell, LogOut, ChevronRight 
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { NotificationBell } from "./NotificationBell";
 import PetPlayLane from "./PetPlayLane";
+import { clearRoleSession, isRoleSessionActive } from "@/lib/session";
 
 export const BRAND_LOGO = "/brand/logo.webp";
 
@@ -37,9 +38,13 @@ const Header = () => {
   const [cartCount, setCartCount] = useState(0);
   const [query, setQuery] = useState("");
 
-  // Load user
+  // Load user (respecting session expiry)
   useEffect(() => {
     try {
+      if (!isRoleSessionActive("user")) {
+        setUser(null);
+        return;
+      }
       const stored = localStorage.getItem("osc_user") || localStorage.getItem("user");
       if (stored && stored !== "undefined") {
         setUser(JSON.parse(stored));
@@ -47,7 +52,7 @@ const Header = () => {
     } catch (e) {
       console.error("Failed to parse user data:", e);
     }
-  }, []);
+  }, [location.pathname]);
 
   // Sync cart count
   useEffect(() => {
@@ -77,7 +82,7 @@ const Header = () => {
   }, [location.pathname]);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    clearRoleSession("user");
     window.location.href = "/login";
   };
 

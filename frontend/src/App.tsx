@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
+import { PortalEntryRedirect, RoleSessionGuard } from "./components/routes/RoleSessionGuard";
 import Index from "./pages/Index";
 
 /* Route-level code splitting: each page loads only when visited. */
@@ -138,23 +139,72 @@ const App = () => {
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/unauthorized" element={<Unauthorized />} />
 
-                  {/* Portals & Dashboards */}
-                  <Route path="/adminlogin" element={<AdminLogin />} />
-                  <Route path="/admindashboard" element={<AdminDashboard />} />
-                  <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                  <Route path="/agent/dashboard" element={<AgentDashboard />} />
-                  <Route path="/delivery/dashboard" element={<DeliveryDashboard />} />
-                  <Route path="/vendor/dashboard" element={<VendorDashboard />} />
-                  <Route path="/vet/dashboard" element={<VetDashboard />} />
+                  {/* Portal Root Entry Routes (auto-open dashboard if session active, else dedicated login) */}
+                  <Route path="/admin" element={<PortalEntryRedirect role="admin" />} />
+                  <Route path="/vet" element={<PortalEntryRedirect role="vet" />} />
+                  <Route path="/vendor" element={<PortalEntryRedirect role="vendor" />} />
+                  <Route path="/agent" element={<PortalEntryRedirect role="agent" />} />
+                  <Route path="/delivery" element={<PortalEntryRedirect role="delivery" />} />
 
-                  {/* Administrative Onboarding Tools */}
-                  <Route path="/addagent" element={<AddAgent />} />
-                  <Route path="/adddelivery" element={<AddDelivery />} />
-                  <Route path="/addvet" element={<AdminAddVet />} />
-                  <Route path="/admin/add-vet" element={<AdminAddVet />} />
-                  <Route path="/addseller" element={<AddSeller />} />
-                  <Route path="/addvendor" element={<AddSeller />} />
-                  <Route path="/admin/add-vendor" element={<AddSeller />} />
+                  {/* Portals & Dashboards (Session-Protected with Auto-Logout on Expiry) */}
+                  <Route path="/adminlogin" element={<AdminLogin />} />
+                  <Route
+                    path="/admindashboard"
+                    element={
+                      <RoleSessionGuard role="admin">
+                        <AdminDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+                  <Route
+                    path="/admin/dashboard"
+                    element={
+                      <RoleSessionGuard role="admin">
+                        <AdminDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+                  <Route
+                    path="/agent/dashboard"
+                    element={
+                      <RoleSessionGuard role="agent">
+                        <AgentDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+                  <Route
+                    path="/delivery/dashboard"
+                    element={
+                      <RoleSessionGuard role="delivery">
+                        <DeliveryDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+                  <Route
+                    path="/vendor/dashboard"
+                    element={
+                      <RoleSessionGuard role="vendor">
+                        <VendorDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+                  <Route
+                    path="/vet/dashboard"
+                    element={
+                      <RoleSessionGuard role="vet">
+                        <VetDashboard />
+                      </RoleSessionGuard>
+                    }
+                  />
+
+                  {/* Administrative Onboarding Tools (Admin Session Protected) */}
+                  <Route path="/addagent" element={<RoleSessionGuard role="admin"><AddAgent /></RoleSessionGuard>} />
+                  <Route path="/adddelivery" element={<RoleSessionGuard role="admin"><AddDelivery /></RoleSessionGuard>} />
+                  <Route path="/addvet" element={<RoleSessionGuard role="admin"><AdminAddVet /></RoleSessionGuard>} />
+                  <Route path="/admin/add-vet" element={<RoleSessionGuard role="admin"><AdminAddVet /></RoleSessionGuard>} />
+                  <Route path="/addseller" element={<RoleSessionGuard role="admin"><AddSeller /></RoleSessionGuard>} />
+                  <Route path="/addvendor" element={<RoleSessionGuard role="admin"><AddSeller /></RoleSessionGuard>} />
+                  <Route path="/admin/add-vendor" element={<RoleSessionGuard role="admin"><AddSeller /></RoleSessionGuard>} />
 
                   {/* Legacy WordPress root-slug fallback (preserves SEO backlinks; renders NotFound if slug doesn't exist) */}
                   <Route path="/:slug" element={<ArticleDetail />} />

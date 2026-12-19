@@ -1,16 +1,24 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { Navigate, useSearchParams } from "react-router-dom";
 import axios from "../lib/axios";
+import { isRoleSessionActive, startRoleSession } from "@/lib/session";
 
-import bcrypt from "bcryptjs";
 const AdminLogin: React.FC = () => {
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() =>
+    searchParams.get("expired") === "1" ? "Your admin session has expired. Please sign in again." : ""
+  );
   const [success, setSuccess] = useState("");
+
+  if (isRoleSessionActive("admin")) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,16 +31,10 @@ const AdminLogin: React.FC = () => {
       if (result.data.message === "Login successful") {
         setSuccess("Login successful! Redirecting to dashboard...");
         const adminUser = result.data.admin || result.data.user;
-        if (adminUser) {
-          localStorage.setItem("admin", JSON.stringify(adminUser));
-        }
-        if (result.data.token) {
-          localStorage.setItem("osc_token", result.data.token);
-          localStorage.setItem("token", result.data.token);
-        }
+        startRoleSession("admin", adminUser, result.data.token);
         setTimeout(() => {
-          window.location.href = "/admindashboard";
-        }, 1200);
+          window.location.href = "/admin/dashboard";
+        }, 1000);
       } else {
         setError(result.data.error || "Login failed. Please try again.");
       }

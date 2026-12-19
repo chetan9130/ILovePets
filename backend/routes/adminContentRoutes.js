@@ -1,5 +1,6 @@
 const express = require("express");
 const crypto = require("crypto");
+const bcrypt = require("bcryptjs");
 const multer = require("multer");
 const router = express.Router();
 
@@ -75,7 +76,7 @@ router.get("/admin/overview-summary", async (req, res, next) => {
   }
 });
 
-// 2. Customers CRM
+// 2. Customers CRM — Full CRUD
 router.get("/admin/customers", async (req, res, next) => {
   try {
     const customers = await User.find({})
@@ -84,6 +85,61 @@ router.get("/admin/customers", async (req, res, next) => {
       .limit(500)
       .lean();
     res.json({ success: true, customers });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post("/admin/customers", async (req, res, next) => {
+  try {
+    const { firstName, lastName = "", email = "", phone, password = "ChangeMe123!" } = req.body || {};
+    if (!firstName || !phone) {
+      return res.status(400).json({ success: false, message: "First name and phone number are required." });
+    }
+    const hashedPassword = await bcrypt.hash(String(password), 10);
+    const created = await User.create({
+      firstName: String(firstName).trim(),
+      lastName: String(lastName).trim(),
+      email: String(email).trim().toLowerCase(),
+      phone: String(phone).trim(),
+      password: hashedPassword,
+      role: "user",
+      isVerified: true,
+    });
+    const safe = { ...created };
+    delete safe.password;
+    res.status(201).json({ success: true, customer: safe });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/customers/:id", async (req, res, next) => {
+  try {
+    const { firstName, lastName, email, phone, password } = req.body || {};
+    const updates = {};
+    if (firstName !== undefined) updates.firstName = String(firstName).trim();
+    if (lastName !== undefined) updates.lastName = String(lastName).trim();
+    if (email !== undefined) updates.email = String(email).trim().toLowerCase();
+    if (phone !== undefined) updates.phone = String(phone).trim();
+    if (password && String(password).trim()) {
+      updates.password = await bcrypt.hash(String(password).trim(), 10);
+    }
+    const customer = await User.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true })
+      .select("-password")
+      .lean();
+    if (!customer) return res.status(404).json({ success: false, message: "Customer not found." });
+    res.json({ success: true, customer });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete("/admin/customers/:id", async (req, res, next) => {
+  try {
+    const deleted = await User.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ success: false, message: "Customer not found." });
+    res.json({ success: true, message: "Customer deleted." });
   } catch (err) {
     next(err);
   }
@@ -333,6 +389,20 @@ router.post("/admin/media/upload", upload.single("file"), async (req, res, next)
   }
 });
 
+router.patch("/admin/media/:id", async (req, res, next) => {
+  try {
+    const { alt, caption } = req.body || {};
+    const updates = {};
+    if (alt !== undefined) updates.alt = String(alt).trim();
+    if (caption !== undefined) updates.caption = String(caption).trim();
+    const asset = await MediaAsset.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!asset) return res.status(404).json({ success: false, message: "Media asset not found." });
+    res.json({ success: true, asset });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.delete("/admin/media/:id", async (req, res, next) => {
   try {
     const deleted = await MediaAsset.findByIdAndDelete(req.params.id);
@@ -341,6 +411,195 @@ router.delete("/admin/media/:id", async (req, res, next) => {
       await deleteFromCloudinary(deleted.cloudinaryPublicId).catch(() => {});
     }
     res.json({ success: true, message: "Media asset deleted." });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 6. Admin Pets CRUD
+router.get("/admin/pets", async (req, res, next) => {
+  try {
+    const pets = await Pet.find({}).sort({ createdAt: -1 }).limit(500).lean();
+    res.json({ success: true, pets });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post("/admin/pets", async (req, res, next) => {
+  try {
+    const { name, type = "Dog", breed = "", age = "", gender = "Male", location = "", photo = "", description = "", isForAdoption = false, postedForBreeding = false } = req.body || {};
+    if (!name) return res.status(400).json({ success: false, message: "Pet name is required." });
+    const pet = await Pet.create({
+      name: String(name).trim(),
+      type: String(type).trim(),
+      breed: String(breed).trim(),
+      age: String(age).trim(),
+      gender: String(gender).trim(),
+      location: String(location).trim(),
+      photo: String(photo).trim(),
+      description: String(description).trim(),
+      isForAdoption: Boolean(isForAdoption),
+      postedForBreeding: Boolean(postedForBreeding),
+    });
+    res.status(201).json({ success: true, pet });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/pets/:id", async (req, res, next) => {
+  try {
+    const allowed = ["name", "type", "breed", "age", "gender", "location", "photo", "description", "isForAdoption", "postedForBreeding"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) {
+        updates[k] = k === "isForAdoption" || k === "postedForBreeding" ? Boolean(req.body[k]) : req.body[k];
+      }
+    }
+    const pet = await Pet.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!pet) return res.status(404).json({ success: false, message: "Pet not found." });
+    res.json({ success: true, pet });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete("/admin/pets/:id", async (req, res, next) => {
+  try {
+    const deleted = await Pet.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ success: false, message: "Pet not found." });
+    res.json({ success: true, message: "Pet deleted." });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 7. Admin Orders Update & Delete
+router.patch("/admin/orders/:id", async (req, res, next) => {
+  try {
+    const allowed = ["status", "paymentStatus", "trackingNumber", "totalAmount"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) {
+        updates[k] = k === "totalAmount" ? Number(req.body[k]) : req.body[k];
+      }
+    }
+    const order = await Order.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!order) return res.status(404).json({ success: false, message: "Order not found." });
+    res.json({ success: true, order });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete("/admin/orders/:id", async (req, res, next) => {
+  try {
+    const deleted = await Order.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ success: false, message: "Order not found." });
+    res.json({ success: true, message: "Order deleted." });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 8. Admin Pet Contest Create & Full Update
+router.post("/admin/pet-contest/entries", async (req, res, next) => {
+  try {
+    const { ownerName, email, petName, cityState, story, photoUrl = "", votes = 0, status = "approved" } = req.body || {};
+    if (!ownerName || !email || !petName || !cityState || !story) {
+      return res.status(400).json({ success: false, message: "All required contest fields must be filled." });
+    }
+    const entry = await PetContestEntry.create({
+      ownerName: String(ownerName).trim(),
+      email: String(email).trim().toLowerCase(),
+      petName: String(petName).trim(),
+      cityState: String(cityState).trim(),
+      story: String(story).trim(),
+      photoUrl: String(photoUrl).trim(),
+      votes: Number(votes || 0),
+      status,
+      agreedToRules: true,
+    });
+    res.status(201).json({ success: true, entry });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/pet-contest/entries/:id", async (req, res, next) => {
+  try {
+    const allowed = ["ownerName", "email", "petName", "cityState", "story", "photoUrl", "votes", "status"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) {
+        updates[k] = k === "votes" ? Number(req.body[k]) : req.body[k];
+      }
+    }
+    const entry = await PetContestEntry.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!entry) return res.status(404).json({ success: false, message: "Contest entry not found." });
+    res.json({ success: true, entry });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 9. Admin Partner Updates (Vets, Vendors, Agents, Delivery Partners)
+router.patch("/admin/vets/:id", async (req, res, next) => {
+  try {
+    const allowed = ["name", "email", "mobile", "experience", "fee", "status"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) updates[k] = k === "experience" || k === "fee" ? Number(req.body[k]) : req.body[k];
+    }
+    const vet = await Vet.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!vet) return res.status(404).json({ success: false, message: "Vet not found." });
+    res.json({ success: true, vet });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/vendors/:id", async (req, res, next) => {
+  try {
+    const allowed = ["name", "shopName", "email", "mobile", "status"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) updates[k] = req.body[k];
+    }
+    const vendor = await Vendor.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!vendor) return res.status(404).json({ success: false, message: "Vendor not found." });
+    res.json({ success: true, vendor });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/agents/:id", async (req, res, next) => {
+  try {
+    const allowed = ["name", "email", "phone", "status"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) updates[k] = req.body[k];
+    }
+    const agent = await Agent.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!agent) return res.status(404).json({ success: false, message: "Agent not found." });
+    res.json({ success: true, agent });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch("/admin/delivery-partners/:id", async (req, res, next) => {
+  try {
+    const allowed = ["name", "email", "phone", "status"];
+    const updates = {};
+    for (const k of allowed) {
+      if (req.body[k] !== undefined) updates[k] = req.body[k];
+    }
+    const deliveryPartner = await DeliveryPartner.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).lean();
+    if (!deliveryPartner) return res.status(404).json({ success: false, message: "Delivery partner not found." });
+    res.json({ success: true, deliveryPartner });
   } catch (err) {
     next(err);
   }

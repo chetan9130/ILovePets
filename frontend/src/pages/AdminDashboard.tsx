@@ -41,6 +41,9 @@ import {
   Heart,
   BookOpen,
   Image as ImageIcon,
+  PawPrint,
+  ShoppingBag,
+  Pencil,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { clearRoleSession, extendRoleSession, getRemainingSessionMs } from "@/lib/session";
@@ -62,7 +65,7 @@ interface Stats {
 const AdminDashboard: React.FC = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<
-    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest" | "products" | "blogs" | "media" | "customers"
+    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest" | "products" | "blogs" | "media" | "customers" | "pets" | "orders"
   >("overview");
 
   // State Lists
@@ -73,11 +76,24 @@ const AdminDashboard: React.FC = () => {
   const [adminReturns, setAdminReturns] = useState<any[]>([]);
   const [contestEntries, setContestEntries] = useState<any[]>([]);
   const [selectedContestEntry, setSelectedContestEntry] = useState<any | null>(null);
+  const [showContestEditModal, setShowContestEditModal] = useState<boolean>(false);
+  const [editingContestId, setEditingContestId] = useState<string | null>(null);
+  const [contestForm, setContestForm] = useState({
+    petName: "",
+    ownerName: "",
+    email: "",
+    cityState: "",
+    story: "",
+    photoUrl: "",
+    votes: "0",
+    status: "approved",
+  });
   const [adminProducts, setAdminProducts] = useState<any[]>([]);
   const [adminArticles, setAdminArticles] = useState<any[]>([]);
   const [adminMedia, setAdminMedia] = useState<any[]>([]);
   const [adminMediaTotal, setAdminMediaTotal] = useState<number>(0);
   const [adminCustomers, setAdminCustomers] = useState<any[]>([]);
+  const [adminPets, setAdminPets] = useState<any[]>([]);
   const [sessionRemainingMs, setSessionRemainingMs] = useState<number>(() => getRemainingSessionMs("admin"));
   const [returnStatusFilter, setReturnStatusFilter] = useState<string>("ALL");
   const [returnSearch, setReturnSearch] = useState<string>("");
@@ -358,11 +374,12 @@ const AdminDashboard: React.FC = () => {
         setContestEntries(contestRes.data.entries);
       }
 
-      const [prodRes, artRes, mediaRes, custRes] = await Promise.all([
+      const [prodRes, artRes, mediaRes, custRes, petsRes] = await Promise.all([
         axios.get("/admin/products").catch(() => ({ data: { products: [] } })),
         axios.get("/admin/articles").catch(() => ({ data: { articles: [] } })),
         axios.get("/admin/media?limit=60").catch(() => ({ data: { media: [], total: 0 } })),
         axios.get("/admin/customers").catch(() => ({ data: { customers: [] } })),
+        axios.get("/admin/pets").catch(() => ({ data: { pets: [] } })),
       ]);
       if (Array.isArray(prodRes.data?.products)) setAdminProducts(prodRes.data.products);
       if (Array.isArray(artRes.data?.articles)) setAdminArticles(artRes.data.articles);
@@ -371,6 +388,7 @@ const AdminDashboard: React.FC = () => {
         setAdminMediaTotal(mediaRes.data.total || mediaRes.data.media.length);
       }
       if (Array.isArray(custRes.data?.customers)) setAdminCustomers(custRes.data.customers);
+      if (Array.isArray(petsRes.data?.pets)) setAdminPets(petsRes.data.pets);
     } catch (err) {
       console.error("Failed to load admin dashboard data", err);
     } finally {
@@ -405,6 +423,50 @@ const AdminDashboard: React.FC = () => {
     const m = Math.floor(totalSec / 60);
     const s = totalSec % 60;
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+
+  const openCreateContestEntry = () => {
+    setEditingContestId(null);
+    setContestForm({ petName: "", ownerName: "", email: "", cityState: "", story: "", photoUrl: "", votes: "0", status: "approved" });
+    setShowContestEditModal(true);
+  };
+
+  const openEditContestEntry = (entry: any) => {
+    setEditingContestId(entry._id);
+    setContestForm({
+      petName: entry.petName || "",
+      ownerName: entry.ownerName || "",
+      email: entry.email || "",
+      cityState: entry.cityState || "",
+      story: entry.story || "",
+      photoUrl: entry.photoUrl || "",
+      votes: String(entry.votes ?? 0),
+      status: entry.status || "approved",
+    });
+    setShowContestEditModal(true);
+  };
+
+  const saveContestEntry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      if (editingContestId) {
+        const res = await axios.patch(`/admin/pet-contest/entries/${editingContestId}`, contestForm);
+        if (res.data?.entry) {
+          setContestEntries((prev) => prev.map((item) => (item._id === editingContestId ? res.data.entry : item)));
+          setSelectedContestEntry((prev: any) => (prev && prev._id === editingContestId ? res.data.entry : prev));
+        }
+        toast({ title: "Contest entry updated" });
+      } else {
+        const res = await axios.post("/admin/pet-contest/entries", contestForm);
+        if (res.data?.entry) {
+          setContestEntries((prev) => [res.data.entry, ...prev]);
+        }
+        toast({ title: "Contest entry created" });
+      }
+      setShowContestEditModal(false);
+    } catch (err: any) {
+      toast({ title: "Failed to save contest entry", description: err?.response?.data?.message, variant: "destructive" });
+    }
   };
 
   const handleContestStatusChange = async (entryId: string, status: "approved" | "winner" | "hidden") => {
@@ -986,6 +1048,42 @@ const AdminDashboard: React.FC = () => {
                 <span>Customers CRM</span>
               </div>
               <span className="text-[11px] opacity-70 font-mono">{adminCustomers.length}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("pets");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "pets"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <PawPrint size={18} />
+                <span>Registered Pets</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{adminPets.length}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("orders");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "orders"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <ShoppingBag size={18} />
+                <span>Orders</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{orders.length}</span>
             </button>
 
             <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-4 mb-2">
@@ -2609,6 +2707,12 @@ const AdminDashboard: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
+                    onClick={openCreateContestEntry}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-bold hover:bg-brand-700 transition"
+                  >
+                    <Plus size={14} /> Add Entry
+                  </button>
+                  <button
                     onClick={handleExportContestCSV}
                     className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition"
                   >
@@ -2692,6 +2796,13 @@ const AdminDashboard: React.FC = () => {
                                 <Eye size={12} /> Details
                               </button>
                               <button
+                                onClick={() => openEditContestEntry(entry)}
+                                title="Edit Contest Entry"
+                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+                              >
+                                <Pencil size={12} />
+                              </button>
+                              <button
                                 onClick={() =>
                                   handleContestStatusChange(entry._id, entry.status === "winner" ? "approved" : "winner")
                                 }
@@ -2733,8 +2844,8 @@ const AdminDashboard: React.FC = () => {
             </motion.div>
           )}
 
-          {/* ================= EXECUTIVE CATALOGUE, BLOGS, MEDIA & CRM TABS ================= */}
-          {(activeTab === "products" || activeTab === "blogs" || activeTab === "media" || activeTab === "customers") && (
+          {/* ================= EXECUTIVE CATALOGUE, BLOGS, MEDIA, CRM, PETS & ORDERS TABS ================= */}
+          {(activeTab === "products" || activeTab === "blogs" || activeTab === "media" || activeTab === "customers" || activeTab === "pets" || activeTab === "orders") && (
             <AdminExecutiveTabs
               activeTab={activeTab}
               products={adminProducts}
@@ -2745,6 +2856,11 @@ const AdminDashboard: React.FC = () => {
               mediaTotal={adminMediaTotal}
               setMediaAssets={setAdminMedia}
               customers={adminCustomers}
+              setCustomers={setAdminCustomers}
+              pets={adminPets}
+              setPets={setAdminPets}
+              orders={orders}
+              setOrders={setOrders}
               onDownloadCSV={downloadCSV}
               onRefresh={loadDashboardData}
             />
@@ -2755,6 +2871,46 @@ const AdminDashboard: React.FC = () => {
       {/* ========================================================= */}
       {/* MODALS */}
       {/* ========================================================= */}
+
+      {/* PET CONTEST ADD / EDIT MODAL */}
+      {showContestEditModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowContestEditModal(false)}
+        >
+          <form
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={saveContestEntry}
+            className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b pb-3">
+              <h3 className="text-lg font-extrabold">{editingContestId ? "Edit Pet Contest Entry" : "Add Pet Contest Entry"}</h3>
+              <button type="button" onClick={() => setShowContestEditModal(false)}><X size={18} /></button>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <input required placeholder="Pet Name" value={contestForm.petName} onChange={(e) => setContestForm({ ...contestForm, petName: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
+              <input required placeholder="Owner Name" value={contestForm.ownerName} onChange={(e) => setContestForm({ ...contestForm, ownerName: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <input required type="email" placeholder="Owner Email" value={contestForm.email} onChange={(e) => setContestForm({ ...contestForm, email: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
+              <input required placeholder="City & State" value={contestForm.cityState} onChange={(e) => setContestForm({ ...contestForm, cityState: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <input type="number" placeholder="Votes" value={contestForm.votes} onChange={(e) => setContestForm({ ...contestForm, votes: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
+              <select value={contestForm.status} onChange={(e) => setContestForm({ ...contestForm, status: e.target.value })} className="rounded-lg border px-3 py-2 text-sm">
+                <option value="approved">Approved</option>
+                <option value="winner">🏆 Winner</option>
+                <option value="hidden">Hidden</option>
+              </select>
+            </div>
+            <input placeholder="Photo URL (Cloudinary)" value={contestForm.photoUrl} onChange={(e) => setContestForm({ ...contestForm, photoUrl: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <textarea required rows={3} placeholder="Pet Story" value={contestForm.story} onChange={(e) => setContestForm({ ...contestForm, story: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <button type="submit" className="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700">
+              {editingContestId ? "Save Changes" : "Create Entry"}
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* PET CONTEST DETAILED INFO MODAL */}
       {selectedContestEntry && (

@@ -2,7 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const router = express.Router();
 const PetContestEntry = require("../models/PetContestEntry");
-const { uploadToCloudinary } = require("../config/cloudinary");
+const { uploadToCloudinary, deleteFromCloudinary } = require("../config/cloudinary");
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -21,7 +21,7 @@ router.get("/pet-contest/entries", async (req, res, next) => {
   try {
     const sort = req.query.sort === "votes" ? { votes: -1, createdAt: -1 } : { createdAt: -1 };
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 48));
-    const entries = await PetContestEntry.find({ status: "approved" })
+    const entries = await PetContestEntry.find({ status: { $in: ["approved", "winner"] } })
       .select("-email")
       .sort(sort)
       .limit(limit)
@@ -102,6 +102,56 @@ router.post("/pet-contest/entries/:id/vote", async (req, res, next) => {
     }
 
     res.json({ success: true, entry: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/admin/pet-contest/entries — full list for Admin Dashboard (includes owner email & all statuses)
+router.get("/admin/pet-contest/entries", async (req, res, next) => {
+  try {
+    const entries = await PetContestEntry.find({})
+      .sort({ votes: -1, createdAt: -1 })
+      .limit(500)
+      .lean();
+    res.json({ success: true, entries });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PATCH /api/admin/pet-contest/entries/:id/status — update status (approved | winner | hidden)
+router.patch("/admin/pet-contest/entries/:id/status", async (req, res, next) => {
+  try {
+    const { status } = req.body || {};
+    if (!["approved", "winner", "hidden"].includes(status)) {
+      return res.status(400).json({ success: false, message: "Invalid status value." });
+    }
+    const updated = await PetContestEntry.findByIdAndUpdate(
+      req.params.id,
+      { $set: { status } },
+      { new: true }
+    ).lean();
+    if (!updated) {
+      return res.status(404).json({ success: false, message: "Contest entry not found." });
+    }
+    res.json({ success: true, entry: updated });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /api/admin/pet-contest/entries/:id — remove entry and Cloudinary photo
+router.delete("/admin/pet-contest/entries/:id", async (req, res, next) => {
+  try {
+    const deleted = await PetContestEntry.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Contest entry not found." });
+    }
+    if (deleted.photoPublicId) {
+      await deleteFromCloudinary(deleted.photoPublicId).catch(() => {});
+    }
+    res.json({ success: true, message: "Contest entry deleted." });
   } catch (err) {
     next(err);
   }

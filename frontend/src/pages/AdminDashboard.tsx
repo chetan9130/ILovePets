@@ -37,6 +37,8 @@ import {
   ExternalLink,
   Ban,
   Download,
+  Trophy,
+  Heart,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
@@ -56,7 +58,7 @@ interface Stats {
 const AdminDashboard: React.FC = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<
-    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns"
+    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest"
   >("overview");
 
   // State Lists
@@ -65,6 +67,7 @@ const AdminDashboard: React.FC = () => {
   const [vendors, setVendors] = useState<any[]>([]);
   const [deliveryPartners, setDeliveryPartners] = useState<any[]>([]);
   const [adminReturns, setAdminReturns] = useState<any[]>([]);
+  const [contestEntries, setContestEntries] = useState<any[]>([]);
   const [returnStatusFilter, setReturnStatusFilter] = useState<string>("ALL");
   const [returnSearch, setReturnSearch] = useState<string>("");
   const [tableSearch, setTableSearch] = useState<string>("");
@@ -338,6 +341,11 @@ const AdminDashboard: React.FC = () => {
       if (commRes.data?.configs) {
         setCommissionConfigs(commRes.data.configs);
       }
+
+      const contestRes = await axios.get("/admin/pet-contest/entries").catch(() => ({ data: { entries: [] } }));
+      if (Array.isArray(contestRes.data?.entries)) {
+        setContestEntries(contestRes.data.entries);
+      }
     } catch (err) {
       console.error("Failed to load admin dashboard data", err);
     } finally {
@@ -348,6 +356,43 @@ const AdminDashboard: React.FC = () => {
   useEffect(() => {
     loadDashboardData();
   }, []);
+
+  const handleContestStatusChange = async (entryId: string, status: "approved" | "winner" | "hidden") => {
+    try {
+      const res = await axios.patch(`/admin/pet-contest/entries/${entryId}/status`, { status });
+      if (res.data?.entry) {
+        setContestEntries((prev) => prev.map((e) => (e._id === entryId ? res.data.entry : e)));
+      }
+      toast({ title: `Contest entry marked as ${status}` });
+    } catch {
+      toast({ title: "Failed to update contest entry", variant: "destructive" });
+    }
+  };
+
+  const handleDeleteContestEntry = async (entryId: string) => {
+    if (!window.confirm("Delete this pet contest entry permanently?")) return;
+    try {
+      await axios.delete(`/admin/pet-contest/entries/${entryId}`);
+      setContestEntries((prev) => prev.filter((e) => e._id !== entryId));
+      toast({ title: "Contest entry deleted" });
+    } catch {
+      toast({ title: "Failed to delete contest entry", variant: "destructive" });
+    }
+  };
+
+  const handleExportContestCSV = () => {
+    downloadCSV(contestEntries, "pet_contest_entries", [
+      { header: "Pet Name", key: (e) => e.petName || "" },
+      { header: "Owner Name", key: (e) => e.ownerName || "" },
+      { header: "Email", key: (e) => e.email || "" },
+      { header: "City & State", key: (e) => e.cityState || "" },
+      { header: "Votes", key: (e) => e.votes || 0 },
+      { header: "Status", key: (e) => e.status || "approved" },
+      { header: "Story", key: (e) => e.story || "" },
+      { header: "Photo URL", key: (e) => e.photoUrl || "" },
+      { header: "Submitted At", key: (e) => e.createdAt || "" },
+    ]);
+  };
 
   // Filtered Payments / Transactions
   const filteredPayments = payments
@@ -795,6 +840,24 @@ const AdminDashboard: React.FC = () => {
                   {pendingSettlementsCount}
                 </span>
               )}
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("contest");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "contest"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Trophy size={18} />
+                <span>Pet Contest</span>
+              </div>
+              <span className="text-[11px] opacity-80 font-mono">{contestEntries.length}</span>
             </button>
 
             <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-4 mb-2">
@@ -2343,6 +2406,135 @@ const AdminDashboard: React.FC = () => {
                         <tr>
                           <td colSpan={7} className="p-12 text-center text-slate-400">
                             No return requests logged on the platform yet.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* ================= PET CONTEST ENTRIES TAB ================= */}
+          {activeTab === "contest" && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                    <Trophy className="text-brand-600" size={22} /> America&apos;s Cutest Pet Contest Entries
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    All submitted pets from /pet-contest — review photos, contact emails, vote counts, and pick giveaway winners.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleExportContestCSV}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition"
+                  >
+                    <Download size={14} /> Export Contest CSV
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50/80 dark:bg-slate-800/40 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                        <th className="p-4 pl-6">Pet</th>
+                        <th className="p-4">Owner &amp; Email</th>
+                        <th className="p-4">City &amp; State</th>
+                        <th className="p-4">Story</th>
+                        <th className="p-4">Votes</th>
+                        <th className="p-4">Status</th>
+                        <th className="p-4 pr-6 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs font-medium">
+                      {filterList(contestEntries, ["petName", "ownerName", "email", "cityState", "story"]).map((entry) => (
+                        <tr key={entry._id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                          <td className="p-4 pl-6">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={entry.photoUrl || "/placeholder.svg"}
+                                alt={entry.petName}
+                                onClick={() => setShowDocModal({ title: `${entry.petName} (${entry.ownerName})`, path: entry.photoUrl })}
+                                className="w-12 h-12 rounded-xl object-cover border border-slate-200 cursor-pointer hover:scale-105 transition"
+                              />
+                              <div>
+                                <p className="font-bold text-slate-900 dark:text-white">{entry.petName}</p>
+                                <span className="text-[10px] text-slate-400">
+                                  {entry.createdAt ? new Date(entry.createdAt).toLocaleDateString() : ""}
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="p-4">
+                            <p className="font-bold text-slate-800 dark:text-slate-200">{entry.ownerName}</p>
+                            <p className="text-[11px] text-slate-500">{entry.email}</p>
+                          </td>
+                          <td className="p-4 text-slate-600 dark:text-slate-300">{entry.cityState}</td>
+                          <td className="p-4 max-w-xs">
+                            <p className="line-clamp-2 text-slate-600 dark:text-slate-300">{entry.story}</p>
+                          </td>
+                          <td className="p-4">
+                            <span className="inline-flex items-center gap-1 font-bold text-brand-600">
+                              <Heart size={13} className="fill-brand-600" /> {entry.votes || 0}
+                            </span>
+                          </td>
+                          <td className="p-4">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
+                                entry.status === "winner"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : entry.status === "hidden"
+                                    ? "bg-slate-100 text-slate-500"
+                                    : "bg-green-100 text-green-700"
+                              }`}
+                            >
+                              {entry.status === "winner" ? "🏆 Winner" : entry.status || "approved"}
+                            </span>
+                          </td>
+                          <td className="p-4 pr-6 text-right">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                onClick={() =>
+                                  handleContestStatusChange(entry._id, entry.status === "winner" ? "approved" : "winner")
+                                }
+                                title="Mark as Winner"
+                                className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px] transition"
+                              >
+                                {entry.status === "winner" ? "Unmark" : "🏆 Winner"}
+                              </button>
+                              <button
+                                onClick={() =>
+                                  handleContestStatusChange(entry._id, entry.status === "hidden" ? "approved" : "hidden")
+                                }
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition"
+                              >
+                                {entry.status === "hidden" ? "Show" : "Hide"}
+                              </button>
+                              <button
+                                onClick={() => handleDeleteContestEntry(entry._id)}
+                                title="Delete Entry"
+                                className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                      {contestEntries.length === 0 && (
+                        <tr>
+                          <td colSpan={7} className="p-12 text-center text-slate-400">
+                            No Pet Contest entries submitted yet. Entries from /pet-contest will appear here automatically.
                           </td>
                         </tr>
                       )}

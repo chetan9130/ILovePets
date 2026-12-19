@@ -107,6 +107,13 @@ export function getRemainingSessionMs(role: SessionRole): number {
   return Math.max(0, expiresAt - Date.now());
 }
 
+export function extendRoleSession(role: SessionRole): number {
+  const meta = ROLE_SESSION_META[role];
+  const nextExpiry = Date.now() + meta.durationMs;
+  localStorage.setItem(meta.expiryKey, String(nextExpiry));
+  return nextExpiry;
+}
+
 export function isRoleSessionActive(role: SessionRole): boolean {
   const remaining = getRemainingSessionMs(role);
   if (remaining <= 0) {

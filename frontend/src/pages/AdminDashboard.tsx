@@ -39,9 +39,12 @@ import {
   Download,
   Trophy,
   Heart,
+  BookOpen,
+  Image as ImageIcon,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { clearRoleSession } from "@/lib/session";
+import { clearRoleSession, extendRoleSession, getRemainingSessionMs } from "@/lib/session";
+import AdminExecutiveTabs from "@/components/admin/AdminExecutiveTabs";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -59,7 +62,7 @@ interface Stats {
 const AdminDashboard: React.FC = () => {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<
-    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest"
+    "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest" | "products" | "blogs" | "media" | "customers"
   >("overview");
 
   // State Lists
@@ -69,6 +72,12 @@ const AdminDashboard: React.FC = () => {
   const [deliveryPartners, setDeliveryPartners] = useState<any[]>([]);
   const [adminReturns, setAdminReturns] = useState<any[]>([]);
   const [contestEntries, setContestEntries] = useState<any[]>([]);
+  const [adminProducts, setAdminProducts] = useState<any[]>([]);
+  const [adminArticles, setAdminArticles] = useState<any[]>([]);
+  const [adminMedia, setAdminMedia] = useState<any[]>([]);
+  const [adminMediaTotal, setAdminMediaTotal] = useState<number>(0);
+  const [adminCustomers, setAdminCustomers] = useState<any[]>([]);
+  const [sessionRemainingMs, setSessionRemainingMs] = useState<number>(() => getRemainingSessionMs("admin"));
   const [returnStatusFilter, setReturnStatusFilter] = useState<string>("ALL");
   const [returnSearch, setReturnSearch] = useState<string>("");
   const [tableSearch, setTableSearch] = useState<string>("");
@@ -347,6 +356,20 @@ const AdminDashboard: React.FC = () => {
       if (Array.isArray(contestRes.data?.entries)) {
         setContestEntries(contestRes.data.entries);
       }
+
+      const [prodRes, artRes, mediaRes, custRes] = await Promise.all([
+        axios.get("/admin/products").catch(() => ({ data: { products: [] } })),
+        axios.get("/admin/articles").catch(() => ({ data: { articles: [] } })),
+        axios.get("/admin/media?limit=60").catch(() => ({ data: { media: [], total: 0 } })),
+        axios.get("/admin/customers").catch(() => ({ data: { customers: [] } })),
+      ]);
+      if (Array.isArray(prodRes.data?.products)) setAdminProducts(prodRes.data.products);
+      if (Array.isArray(artRes.data?.articles)) setAdminArticles(artRes.data.articles);
+      if (Array.isArray(mediaRes.data?.media)) {
+        setAdminMedia(mediaRes.data.media);
+        setAdminMediaTotal(mediaRes.data.total || mediaRes.data.media.length);
+      }
+      if (Array.isArray(custRes.data?.customers)) setAdminCustomers(custRes.data.customers);
     } catch (err) {
       console.error("Failed to load admin dashboard data", err);
     } finally {
@@ -356,7 +379,32 @@ const AdminDashboard: React.FC = () => {
 
   useEffect(() => {
     loadDashboardData();
+    const autoRefresh = window.setInterval(() => {
+      loadDashboardData();
+    }, 20000); // Live auto-refresh every 20s
+    return () => window.clearInterval(autoRefresh);
   }, []);
+
+  // Live 1-second session countdown timer
+  useEffect(() => {
+    const tick = window.setInterval(() => {
+      setSessionRemainingMs(getRemainingSessionMs("admin"));
+    }, 1000);
+    return () => window.clearInterval(tick);
+  }, []);
+
+  const handleExtendSession = () => {
+    extendRoleSession("admin");
+    setSessionRemainingMs(getRemainingSessionMs("admin"));
+    toast({ title: "Session Extended", description: "Admin session extended by 1 hour." });
+  };
+
+  const formatCountdown = (ms: number) => {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
 
   const handleContestStatusChange = async (entryId: string, status: "approved" | "winner" | "hidden") => {
     try {
@@ -862,6 +910,82 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-4 mb-2">
+              Catalogue &amp; Content
+            </p>
+
+            <button
+              onClick={() => {
+                setActiveTab("products");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "products"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Package size={18} />
+                <span>Products (USD)</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{adminProducts.length}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("blogs");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "blogs"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <BookOpen size={18} />
+                <span>Blogs &amp; SEO</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{adminArticles.length}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("media");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "media"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <ImageIcon size={18} />
+                <span>Media Library</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{adminMediaTotal}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("customers");
+                setTableSearch("");
+              }}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "customers"
+                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
+                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Users size={18} />
+                <span>Customers CRM</span>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">{adminCustomers.length}</span>
+            </button>
+
+            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-4 mb-2">
               Partners & Providers
             </p>
 
@@ -1008,6 +1132,29 @@ const AdminDashboard: React.FC = () => {
               </div>
             )}
 
+            {/* Live Session Countdown Pill (click to extend 1 hour) */}
+            <button
+              onClick={handleExtendSession}
+              title="Click to extend session by 1 hour"
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition ${
+                sessionRemainingMs <= 120000
+                  ? "bg-amber-50 border-amber-300 text-amber-800 animate-pulse"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:border-brand-600 hover:text-brand-600"
+              }`}
+            >
+              <Clock size={13} />
+              <span>Session {formatCountdown(sessionRemainingMs)}</span>
+            </button>
+
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition"
+            >
+              <ExternalLink size={13} /> Live Site
+            </a>
+
             {/* Refresh Button */}
             <button
               onClick={loadDashboardData}
@@ -1115,6 +1262,22 @@ const AdminDashboard: React.FC = () => {
             )}
           </div>
         </header>
+
+        {/* 2-Minute Session Expiry Warning Banner */}
+        {sessionRemainingMs > 0 && sessionRemainingMs <= 120000 && (
+          <div className="mx-8 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">
+            <span className="flex items-center gap-2">
+              <AlertCircle size={16} className="text-amber-600" />
+              Your admin session expires in <strong>{formatCountdown(sessionRemainingMs)}</strong>. Save your work or extend now.
+            </span>
+            <button
+              onClick={handleExtendSession}
+              className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700"
+            >
+              Extend 1 Hour
+            </button>
+          </div>
+        )}
 
         {/* Content Container */}
         <div className="p-8 space-y-8 flex-1">
@@ -2552,6 +2715,23 @@ const AdminDashboard: React.FC = () => {
                 </div>
               </div>
             </motion.div>
+          )}
+
+          {/* ================= EXECUTIVE CATALOGUE, BLOGS, MEDIA & CRM TABS ================= */}
+          {(activeTab === "products" || activeTab === "blogs" || activeTab === "media" || activeTab === "customers") && (
+            <AdminExecutiveTabs
+              activeTab={activeTab}
+              products={adminProducts}
+              setProducts={setAdminProducts}
+              articles={adminArticles}
+              setArticles={setAdminArticles}
+              mediaAssets={adminMedia}
+              mediaTotal={adminMediaTotal}
+              setMediaAssets={setAdminMedia}
+              customers={adminCustomers}
+              onDownloadCSV={downloadCSV}
+              onRefresh={loadDashboardData}
+            />
           )}
         </div>
       </main>

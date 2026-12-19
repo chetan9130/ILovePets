@@ -121,6 +121,7 @@ const returnRoutes = require("./routes/returnRoutes");
 const contentRoutes = require("./routes/contentRoutes");
 const petContestRoutes = require("./routes/petContestRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const adminContentRoutes = require("./routes/adminContentRoutes");
 const { initNotificationSocket } = require("./sockets/notificationSocket");
 const { startNotificationJobs } = require("./jobs/notificationJobs");
 
@@ -163,6 +164,7 @@ const featureRouters = [
   contentRoutes,
   petContestRoutes,
   aiRoutes,
+  adminContentRoutes,
 ];
 
 // Mount on both `/api` (for modern Mobile & Web apps) and root (for legacy routes)

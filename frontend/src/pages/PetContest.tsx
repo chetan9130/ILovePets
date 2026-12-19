@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { CloudUpload, Heart, Loader2, Trophy, X, CheckCircle2 } from "lucide-react";
+import { CloudUpload, Heart, Loader2, Trophy, X, CheckCircle2, Lock, Clock, Award } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import apiClient from "@/lib/axios";
 import { useToast } from "@/hooks/use-toast";
+import { isRoleSessionActive } from "@/lib/session";
 
 interface ContestEntry {
   _id: string;
@@ -15,6 +16,7 @@ interface ContestEntry {
   story: string;
   photoUrl: string;
   votes: number;
+  status?: "approved" | "winner" | "hidden" | string;
   createdAt: string;
 }
 
@@ -24,7 +26,9 @@ const PetContest = () => {
   const formRef = useRef<HTMLDivElement | null>(null);
 
   const [entries, setEntries] = useState<ContestEntry[]>([]);
+  const [myEntries, setMyEntries] = useState<ContestEntry[]>([]);
   const [loadingEntries, setLoadingEntries] = useState(true);
+  const [loggedInUser, setLoggedInUser] = useState<{ firstName?: string; lastName?: string; email?: string } | null>(null);
   const [votedIds, setVotedIds] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem("ilp_contest_votes") || "[]");
@@ -59,8 +63,38 @@ const PetContest = () => {
       .finally(() => setLoadingEntries(false));
   };
 
+  const loadMyEntries = () => {
+    if (!isRoleSessionActive("user")) {
+      setMyEntries([]);
+      return;
+    }
+    apiClient
+      .get("/pet-contest/my-entries")
+      .then((res) => {
+        if (Array.isArray(res.data?.entries)) {
+          setMyEntries(res.data.entries);
+        }
+      })
+      .catch(() => {});
+  };
+
   useEffect(() => {
     loadEntries();
+    if (isRoleSessionActive("user")) {
+      try {
+        const raw = localStorage.getItem("osc_user") || localStorage.getItem("user");
+        if (raw && raw !== "undefined") {
+          const parsed = JSON.parse(raw);
+          setLoggedInUser(parsed);
+          const fullName = [parsed.firstName, parsed.lastName].filter(Boolean).join(" ");
+          if (fullName) setOwnerName((prev) => prev || fullName);
+          if (parsed.email) setEmail((prev) => prev || parsed.email);
+        }
+      } catch {}
+      loadMyEntries();
+    } else {
+      setLoggedInUser(null);
+    }
   }, []);
 
   const handlePhotoChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -130,8 +164,10 @@ const PetContest = () => {
       const created: ContestEntry | undefined = res.data?.entry;
       if (created) {
         setEntries((prev) => [created, ...prev]);
+        setMyEntries((prev) => [created, ...prev]);
       } else {
         loadEntries();
+        loadMyEntries();
       }
 
       setSubmittedPetName(petName.trim());
@@ -244,23 +280,51 @@ const PetContest = () => {
         {/* ================= ENTER YOUR PET + COMMUNITY ================= */}
         <section ref={formRef} id="enter-your-pet" className="mx-auto max-w-5xl px-4 py-10 md:px-8">
           <div className="grid items-start gap-6 lg:grid-cols-[1.45fr_1fr]">
-            {/* Left Column: Entry Form Card */}
+            {/* Left Column: Entry Form Card (Logged-in users only) */}
             <div className="rounded-2xl border border-[#e6e6e6] bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] sm:p-7">
               <h2 className="font-sans text-[26px] font-extrabold tracking-tight text-[#141414]">
                 Enter Your Pet
               </h2>
 
-              {submittedPetName && (
-                <div className="mt-4 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
-                  <div>
-                    <p className="font-bold">Thank you! {submittedPetName} is entered in the contest!</p>
-                    <p className="mt-0.5 text-xs">Scroll down to see {submittedPetName} in &ldquo;Meet the Cuties&rdquo; and share with friends to get votes.</p>
+              {!loggedInUser ? (
+                <div className="mt-5 rounded-xl border border-[#f2dfe2] bg-[#fdf7f8] p-7 text-center">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#D91E2A]/10 text-[#D91E2A]">
+                    <Lock className="h-7 w-7" />
+                  </div>
+                  <h3 className="mt-4 font-sans text-xl font-extrabold text-[#141414]">
+                    Sign In to Enter Your Pet
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-sm text-sm text-[#555]">
+                    Only logged-in ILovePets members can submit a pet to America&apos;s Cutest Pet Contest and track their live contest status &amp; votes.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <Link
+                      to="/login?redirect=/pet-contest"
+                      className="inline-flex items-center justify-center rounded-lg bg-[#D91E2A] px-7 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#b81722]"
+                    >
+                      Sign In to Enter
+                    </Link>
+                    <Link
+                      to="/register"
+                      className="inline-flex items-center justify-center rounded-lg border border-[#D91E2A] bg-white px-6 py-3 text-sm font-bold text-[#D91E2A] transition hover:bg-[#fdf2f3]"
+                    >
+                      Create Free Account
+                    </Link>
                   </div>
                 </div>
-              )}
+              ) : (
+                <>
+                  {submittedPetName && (
+                    <div className="mt-4 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+                      <div>
+                        <p className="font-bold">Thank you! {submittedPetName} is entered in the contest!</p>
+                        <p className="mt-0.5 text-xs">You can track {submittedPetName}&apos;s live contest status &amp; votes below.</p>
+                      </div>
+                    </div>
+                  )}
 
-              <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+                  <form onSubmit={handleSubmit} className="mt-4 space-y-4">
                 {/* Upload Photo Dropzone */}
                 <div
                   onClick={() => fileInputRef.current?.click()}
@@ -419,6 +483,8 @@ const PetContest = () => {
                   )}
                 </button>
               </form>
+                </>
+              )}
             </div>
 
             {/* Right Column: Join the ILovePets Community Card */}
@@ -482,6 +548,76 @@ const PetContest = () => {
             </aside>
           </div>
         </section>
+
+        {/* ================= MY CONTEST STATUS (LOGGED-IN USERS) ================= */}
+        {loggedInUser && (
+          <section className="mx-auto max-w-5xl px-4 pb-8 md:px-8">
+            <div className="rounded-2xl border border-[#f2dfe2] bg-[#fff9fa] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0dce0] pb-3">
+                <h2 className="flex items-center gap-2 font-sans text-xl font-extrabold text-[#141414]">
+                  <Award className="h-5 w-5 text-[#D91E2A]" /> My Contest Status
+                </h2>
+                <span className="text-xs font-bold text-[#666]">
+                  {myEntries.length} {myEntries.length === 1 ? "entry" : "entries"} submitted
+                </span>
+              </div>
+
+              {myEntries.length === 0 ? (
+                <p className="mt-4 text-sm text-[#555]">
+                  You haven&apos;t entered a pet yet. Submit your pet&apos;s photo above to see your live contest status and vote count here!
+                </p>
+              ) : (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {myEntries.map((item) => (
+                    <div
+                      key={item._id}
+                      className="flex items-start gap-4 rounded-xl border border-[#ececec] bg-white p-4 shadow-xs"
+                    >
+                      <img
+                        src={item.photoUrl}
+                        alt={item.petName}
+                        className="h-20 w-20 shrink-0 rounded-lg object-cover border border-[#eee]"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="font-sans text-lg font-extrabold text-[#141414] truncate">
+                            {item.petName}
+                          </h3>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase ${
+                              item.status === "winner"
+                                ? "bg-amber-100 text-amber-800"
+                                : item.status === "hidden"
+                                  ? "bg-slate-100 text-slate-600"
+                                  : "bg-green-100 text-green-700"
+                            }`}
+                          >
+                            {item.status === "winner"
+                              ? "🏆 Winner!"
+                              : item.status === "hidden"
+                                ? "Under Review"
+                                : "Approved & Live"}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#666]">{item.cityState}</p>
+                        <p className="mt-1 line-clamp-2 text-xs text-[#444]">{item.story}</p>
+                        <div className="mt-2 flex items-center gap-4 text-xs font-bold text-[#555]">
+                          <span className="inline-flex items-center gap-1 text-[#D91E2A]">
+                            <Heart size={13} className="fill-[#D91E2A]" /> {item.votes || 0} votes
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[#777]">
+                            <Clock size={12} />{" "}
+                            {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "Just now"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* ================= MEET THE CUTIES ================= */}
         <section className="mx-auto max-w-5xl px-4 pb-14 pt-2 md:px-8">

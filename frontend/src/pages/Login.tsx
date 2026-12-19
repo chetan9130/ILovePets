@@ -104,9 +104,15 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
     }
   }, [searchParams]);
 
-  // If session is already active for this role, go straight to its dashboard
+  const redirectAfterLogin = searchParams.get("redirect");
+  const safeRedirect =
+    redirectAfterLogin && redirectAfterLogin.startsWith("/") && !redirectAfterLogin.startsWith("//")
+      ? redirectAfterLogin
+      : null;
+
+  // If session is already active for this role, go straight to its dashboard (or requested redirect)
   if (isRoleSessionActive(role)) {
-    return <Navigate to={ROLE_SESSION_META[role].dashboardPath} replace />;
+    return <Navigate to={safeRedirect || ROLE_SESSION_META[role].dashboardPath} replace />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -119,11 +125,11 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
       if (role === "user") {
         const res = await axios.post("/login", { phone, password });
         if (res.data.success) {
-          setSuccess("Login successful! Redirecting to home...");
+          setSuccess("Login successful! Redirecting...");
           startRoleSession("user", res.data.user, res.data.token);
           setTimeout(() => {
-            window.location.href = "/";
-          }, 1000);
+            window.location.href = safeRedirect || "/";
+          }, 900);
         } else {
           setError(res.data.error || "Login failed");
         }

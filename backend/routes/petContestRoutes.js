@@ -1,8 +1,38 @@
 const express = require("express");
 const multer = require("multer");
+const jwt = require("jsonwebtoken");
 const router = express.Router();
 const PetContestEntry = require("../models/PetContestEntry");
+const User = require("../models/User");
 const { uploadToCloudinary, deleteFromCloudinary } = require("../config/cloudinary");
+
+const JWT_SECRET = process.env.JWT_SECRET || "supersecretjwtkeyforoscpetsdashboards";
+
+async function requireLoggedInUser(req, res, next) {
+  try {
+    const authHeader = req.headers.authorization || "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Please sign in to your account to enter the Pet Contest.",
+      });
+    }
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const userId = decoded.id || decoded._id || decoded.userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: "Invalid session token. Please sign in again." });
+    }
+    const user = await User.findById(userId).select("-password").lean();
+    req.contestUser = user || { _id: String(userId), email: decoded.email || "" };
+    next();
+  } catch {
+    return res.status(401).json({
+      success: false,
+      message: "Your session has expired. Please sign in again to continue.",
+    });
+  }
+}
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -32,8 +62,27 @@ router.get("/pet-contest/entries", async (req, res, next) => {
   }
 });
 
-// POST /api/pet-contest/entries — submit a new pet entry with photo upload to Cloudinary
-router.post("/pet-contest/entries", upload.single("photo"), async (req, res, next) => {
+// GET /api/pet-contest/my-entries — logged-in user's own entries & live contest status
+router.get("/pet-contest/my-entries", requireLoggedInUser, async (req, res, next) => {
+  try {
+    const userId = String(req.contestUser._id);
+    const userEmail = (req.contestUser.email || "").toLowerCase();
+    const filter = userEmail
+      ? { $or: [{ userId }, { email: userEmail }] }
+      : { userId };
+
+    const entries = await PetContestEntry.find(filter)
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .lean();
+    res.json({ success: true, entries });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/pet-contest/entries — submit a new pet entry (logged-in users only)
+router.post("/pet-contest/entries", requireLoggedInUser, upload.single("photo"), async (req, res, next) => {
   try {
     const { ownerName, email, petName, cityState, story, agreedToRules } = req.body;
 
@@ -61,6 +110,8 @@ router.post("/pet-contest/entries", upload.single("photo"), async (req, res, nex
     const uploaded = await uploadToCloudinary(req.file.buffer, "ilovepets-contest");
 
     const entry = await PetContestEntry.create({
+      userId: String(req.contestUser._id),
+      ownerPhone: req.contestUser.phone || "",
       ownerName: ownerName.trim(),
       email: email.trim().toLowerCase(),
       petName: petName.trim(),

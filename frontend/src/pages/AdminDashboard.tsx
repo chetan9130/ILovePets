@@ -72,6 +72,7 @@ const AdminDashboard: React.FC = () => {
   const [deliveryPartners, setDeliveryPartners] = useState<any[]>([]);
   const [adminReturns, setAdminReturns] = useState<any[]>([]);
   const [contestEntries, setContestEntries] = useState<any[]>([]);
+  const [selectedContestEntry, setSelectedContestEntry] = useState<any | null>(null);
   const [adminProducts, setAdminProducts] = useState<any[]>([]);
   const [adminArticles, setAdminArticles] = useState<any[]>([]);
   const [adminMedia, setAdminMedia] = useState<any[]>([]);
@@ -411,6 +412,7 @@ const AdminDashboard: React.FC = () => {
       const res = await axios.patch(`/admin/pet-contest/entries/${entryId}/status`, { status });
       if (res.data?.entry) {
         setContestEntries((prev) => prev.map((e) => (e._id === entryId ? res.data.entry : e)));
+        setSelectedContestEntry((prev: any) => (prev && prev._id === entryId ? res.data.entry : prev));
       }
       toast({ title: `Contest entry marked as ${status}` });
     } catch {
@@ -423,6 +425,7 @@ const AdminDashboard: React.FC = () => {
     try {
       await axios.delete(`/admin/pet-contest/entries/${entryId}`);
       setContestEntries((prev) => prev.filter((e) => e._id !== entryId));
+      setSelectedContestEntry((prev: any) => (prev && prev._id === entryId ? null : prev));
       toast({ title: "Contest entry deleted" });
     } catch {
       toast({ title: "Failed to delete contest entry", variant: "destructive" });
@@ -2636,11 +2639,17 @@ const AdminDashboard: React.FC = () => {
                               <img
                                 src={entry.photoUrl || "/placeholder.svg"}
                                 alt={entry.petName}
-                                onClick={() => setShowDocModal({ title: `${entry.petName} (${entry.ownerName})`, path: entry.photoUrl })}
+                                onClick={() => setSelectedContestEntry(entry)}
                                 className="w-12 h-12 rounded-xl object-cover border border-slate-200 cursor-pointer hover:scale-105 transition"
                               />
                               <div>
-                                <p className="font-bold text-slate-900 dark:text-white">{entry.petName}</p>
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedContestEntry(entry)}
+                                  className="font-bold text-slate-900 dark:text-white hover:text-brand-600 text-left"
+                                >
+                                  {entry.petName}
+                                </button>
                                 <span className="text-[10px] text-slate-400">
                                   {entry.createdAt ? new Date(entry.createdAt).toLocaleDateString() : ""}
                                 </span>
@@ -2675,6 +2684,13 @@ const AdminDashboard: React.FC = () => {
                           </td>
                           <td className="p-4 pr-6 text-right">
                             <div className="inline-flex items-center gap-1.5">
+                              <button
+                                onClick={() => setSelectedContestEntry(entry)}
+                                title="View Full Pet Details"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] transition"
+                              >
+                                <Eye size={12} /> Details
+                              </button>
                               <button
                                 onClick={() =>
                                   handleContestStatusChange(entry._id, entry.status === "winner" ? "approved" : "winner")
@@ -2739,6 +2755,162 @@ const AdminDashboard: React.FC = () => {
       {/* ========================================================= */}
       {/* MODALS */}
       {/* ========================================================= */}
+
+      {/* PET CONTEST DETAILED INFO MODAL */}
+      {selectedContestEntry && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSelectedContestEntry(null)}
+        >
+          <div
+            className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2.5">
+                <Trophy className="text-brand-600" size={20} />
+                <div>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    {selectedContestEntry.petName}
+                  </h3>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Entry ID: {selectedContestEntry._id}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setSelectedContestEntry(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {/* High-res Pet Photo */}
+              <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                <img
+                  src={selectedContestEntry.photoUrl || "/placeholder.svg"}
+                  alt={selectedContestEntry.petName}
+                  className="w-full max-h-[360px] object-contain bg-slate-100"
+                />
+                <div className="absolute top-3 left-3 flex items-center gap-2">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-black uppercase shadow-sm ${
+                      selectedContestEntry.status === "winner"
+                        ? "bg-amber-400 text-amber-950"
+                        : selectedContestEntry.status === "hidden"
+                          ? "bg-slate-700 text-white"
+                          : "bg-green-600 text-white"
+                    }`}
+                  >
+                    {selectedContestEntry.status === "winner"
+                      ? "🏆 Giveaway Winner"
+                      : selectedContestEntry.status === "hidden"
+                        ? "Hidden / Under Review"
+                        : "Approved & Live"}
+                  </span>
+                </div>
+                <div className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-brand-600 shadow">
+                  ♡ {selectedContestEntry.votes || 0} votes
+                </div>
+              </div>
+
+              {/* Owner & Location Details Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Owner Name</span>
+                  <p className="mt-1 font-bold text-slate-900 text-sm">{selectedContestEntry.ownerName}</p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Owner Email</span>
+                  <p className="mt-1 font-bold text-brand-600 text-sm break-all">
+                    <a href={`mailto:${selectedContestEntry.email}`} className="hover:underline">
+                      {selectedContestEntry.email}
+                    </a>
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">City &amp; State</span>
+                  <p className="mt-1 font-bold text-slate-900 text-sm">{selectedContestEntry.cityState}</p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Submitted On</span>
+                  <p className="mt-1 font-bold text-slate-900 text-sm">
+                    {selectedContestEntry.createdAt
+                      ? new Date(selectedContestEntry.createdAt).toLocaleString()
+                      : "—"}
+                  </p>
+                </div>
+                {selectedContestEntry.ownerPhone && (
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Phone Number</span>
+                    <p className="mt-1 font-bold text-slate-900 text-sm font-mono">{selectedContestEntry.ownerPhone}</p>
+                  </div>
+                )}
+                {selectedContestEntry.userId && (
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">User Account ID</span>
+                    <p className="mt-1 font-bold text-slate-700 text-xs font-mono">{selectedContestEntry.userId}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Full Story */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Why {selectedContestEntry.petName} Deserves to Win
+                </span>
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                  {selectedContestEntry.story}
+                </p>
+              </div>
+
+              {/* Action Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <a
+                  href={selectedContestEntry.photoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-brand-600"
+                >
+                  <ExternalLink size={13} /> Open Full Photo
+                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() =>
+                      handleContestStatusChange(
+                        selectedContestEntry._id,
+                        selectedContestEntry.status === "winner" ? "approved" : "winner"
+                      )
+                    }
+                    className="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition"
+                  >
+                    {selectedContestEntry.status === "winner" ? "Unmark Winner" : "🏆 Mark as Winner"}
+                  </button>
+                  <button
+                    onClick={() =>
+                      handleContestStatusChange(
+                        selectedContestEntry._id,
+                        selectedContestEntry.status === "hidden" ? "approved" : "hidden"
+                      )
+                    }
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition"
+                  >
+                    {selectedContestEntry.status === "hidden" ? "Approve & Show" : "Hide Entry"}
+                  </button>
+                  <button
+                    onClick={() => handleDeleteContestEntry(selectedContestEntry._id)}
+                    className="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 1. DOCUMENT PREVIEW MODAL */}
       <AnimatePresence>

@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { Loader2, Upload, X, Image as ImageIcon } from "lucide-react";
 import axios from "@/lib/axios";
 import { useToast } from "@/hooks/use-toast";
+import { compressImageForUpload } from "@/lib/compressImage";
 
 interface ImageUploadFieldProps {
   label?: string;
@@ -29,11 +30,13 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
     }
     setUploading(true);
     try {
+      const optimized = await compressImageForUpload(file);
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", optimized);
       fd.append("alt", file.name.replace(/\.[^.]+$/, ""));
       const res = await axios.post("/admin/media/upload", fd, {
         headers: { "Content-Type": "multipart/form-data" },
+        timeout: 60000,
       });
       const url = res.data?.asset?.cloudinaryUrl;
       if (url) {

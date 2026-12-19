@@ -7,6 +7,7 @@ import SEOHead from "@/components/SEOHead";
 import apiClient from "@/lib/axios";
 import { useToast } from "@/hooks/use-toast";
 import { isRoleSessionActive } from "@/lib/session";
+import { compressImageForUpload } from "@/lib/compressImage";
 
 interface ContestEntry {
   _id: string;
@@ -108,10 +109,10 @@ const PetContest = () => {
       });
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 25 * 1024 * 1024) {
       toast({
         title: "Photo too large",
-        description: "Please upload an image smaller than 10 MB.",
+        description: "Please upload an image smaller than 25 MB.",
         variant: "destructive",
       });
       return;
@@ -148,6 +149,7 @@ const PetContest = () => {
 
     setSubmitting(true);
     try {
+      const optimizedPhoto = await compressImageForUpload(photoFile);
       const formData = new FormData();
       formData.append("ownerName", ownerName.trim());
       formData.append("email", email.trim());
@@ -155,10 +157,11 @@ const PetContest = () => {
       formData.append("cityState", cityState.trim());
       formData.append("story", story.trim());
       formData.append("agreedToRules", "true");
-      formData.append("photo", photoFile);
+      formData.append("photo", optimizedPhoto);
 
       const res = await apiClient.post("/pet-contest/entries", formData, {
         headers: { "Content-Type": "multipart/form-data" },
+        timeout: 60000,
       });
 
       const created: ContestEntry | undefined = res.data?.entry;
@@ -176,18 +179,24 @@ const PetContest = () => {
         description: `${petName.trim()} is officially entered into America's Cutest Pet Contest!`,
       });
 
-      // Reset form
-      setOwnerName("");
-      setEmail("");
+      // Reset pet fields while keeping logged-in user details
       setPetName("");
       setCityState("");
       setStory("");
       setAgreedToRules(false);
       clearPhoto();
     } catch (err: any) {
+      const status = err?.response?.status;
+      const msg =
+        err?.response?.data?.message ||
+        (status === 413
+          ? "Photo is still too large for the server. Please try a slightly smaller image."
+          : status === 401
+          ? "Please sign in to your account to submit your pet."
+          : "Please check your details and try again.");
       toast({
         title: "Submission failed",
-        description: err?.response?.data?.message || "Please check your details and try again.",
+        description: msg,
         variant: "destructive",
       });
     } finally {

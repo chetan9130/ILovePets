@@ -21,6 +21,7 @@ import {
 import axios from "@/lib/axios";
 import { useToast } from "@/hooks/use-toast";
 import ImageUploadField from "./ImageUploadField";
+import { compressImageForUpload } from "@/lib/compressImage";
 
 interface AdminExecutiveTabsProps {
   activeTab: "products" | "blogs" | "media" | "customers" | "pets" | "orders";
@@ -229,10 +230,11 @@ export const AdminExecutiveTabs: React.FC<AdminExecutiveTabsProps> = ({
     if (!file) return;
     setUploadingMedia(true);
     try {
+      const optimized = await compressImageForUpload(file);
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", optimized);
       fd.append("alt", file.name.replace(/\.[^.]+$/, ""));
-      const res = await axios.post("/admin/media/upload", fd, { headers: { "Content-Type": "multipart/form-data" } });
+      const res = await axios.post("/admin/media/upload", fd, { headers: { "Content-Type": "multipart/form-data" }, timeout: 60000 });
       if (res.data?.asset) setMediaAssets((prev) => [res.data.asset, ...prev]);
       toast({ title: "Image uploaded to Cloudinary" });
     } catch {

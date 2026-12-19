@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import axios from "@/lib/axios";
 import { useToast } from "@/hooks/use-toast";
+import ImageUploadField from "./ImageUploadField";
 
 interface AdminExecutiveTabsProps {
   activeTab: "products" | "blogs" | "media" | "customers" | "pets" | "orders";
@@ -768,7 +769,12 @@ export const AdminExecutiveTabs: React.FC<AdminExecutiveTabsProps> = ({
               <input required type="number" step="0.01" placeholder="Price ($)" value={prodForm.price} onChange={(e) => setProdForm({ ...prodForm, price: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
               <input required type="number" placeholder="Stock" value={prodForm.stock} onChange={(e) => setProdForm({ ...prodForm, stock: e.target.value })} className="rounded-lg border px-3 py-2 text-sm" />
             </div>
-            <input placeholder="Cloudinary Image URL" value={prodForm.imageUrl} onChange={(e) => setProdForm({ ...prodForm, imageUrl: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <ImageUploadField
+              label="Product Photo"
+              value={prodForm.imageUrl}
+              onChange={(url) => setProdForm({ ...prodForm, imageUrl: url })}
+              placeholder="Or paste Cloudinary Product Image URL"
+            />
             <textarea rows={3} placeholder="Product Description" value={prodForm.description} onChange={(e) => setProdForm({ ...prodForm, description: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
             <button type="submit" className="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700">{editingProduct ? "Save Changes" : "Create Product"}</button>
           </form>
@@ -799,7 +805,12 @@ export const AdminExecutiveTabs: React.FC<AdminExecutiveTabsProps> = ({
             </div>
             <input placeholder="SEO Title (50–65 chars)" value={artForm.seoTitle} onChange={(e) => setArtForm({ ...artForm, seoTitle: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
             <textarea rows={2} placeholder="SEO Meta Description (140–160 chars)" value={artForm.seoDescription} onChange={(e) => setArtForm({ ...artForm, seoDescription: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
-            <input placeholder="Featured Image URL (Cloudinary)" value={artForm.featuredImageUrl} onChange={(e) => setArtForm({ ...artForm, featuredImageUrl: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <ImageUploadField
+              label="Featured Image"
+              value={artForm.featuredImageUrl}
+              onChange={(url) => setArtForm({ ...artForm, featuredImageUrl: url })}
+              placeholder="Or paste Featured Image URL (Cloudinary)"
+            />
             <textarea rows={6} required placeholder="Article HTML Content" value={artForm.contentHtml} onChange={(e) => setArtForm({ ...artForm, contentHtml: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-xs font-mono" />
             <button type="submit" className="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700">{editingArticle ? "Save Article & SEO" : "Publish Article"}</button>
           </form>
@@ -860,7 +871,12 @@ export const AdminExecutiveTabs: React.FC<AdminExecutiveTabsProps> = ({
                 <option value="Female">Female</option>
               </select>
             </div>
-            <input placeholder="Photo URL" value={petForm.photo} onChange={(e) => setPetForm({ ...petForm, photo: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <ImageUploadField
+              label="Pet Photo"
+              value={petForm.photo}
+              onChange={(url) => setPetForm({ ...petForm, photo: url })}
+              placeholder="Or paste Pet Photo URL"
+            />
             <div className="flex gap-6 text-sm">
               <label className="flex items-center gap-2"><input type="checkbox" checked={petForm.isForAdoption} onChange={(e) => setPetForm({ ...petForm, isForAdoption: e.target.checked })} /> Listed for Adoption</label>
               <label className="flex items-center gap-2"><input type="checkbox" checked={petForm.postedForBreeding} onChange={(e) => setPetForm({ ...petForm, postedForBreeding: e.target.checked })} /> Posted for Breeding</label>

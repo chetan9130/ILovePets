@@ -48,6 +48,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { clearRoleSession, extendRoleSession, getRemainingSessionMs } from "@/lib/session";
 import AdminExecutiveTabs from "@/components/admin/AdminExecutiveTabs";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -2903,7 +2904,12 @@ const AdminDashboard: React.FC = () => {
                 <option value="hidden">Hidden</option>
               </select>
             </div>
-            <input placeholder="Photo URL (Cloudinary)" value={contestForm.photoUrl} onChange={(e) => setContestForm({ ...contestForm, photoUrl: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
+            <ImageUploadField
+              label="Pet Contest Photo"
+              value={contestForm.photoUrl}
+              onChange={(url) => setContestForm({ ...contestForm, photoUrl: url })}
+              placeholder="Or paste Pet Photo URL (Cloudinary)"
+            />
             <textarea required rows={3} placeholder="Pet Story" value={contestForm.story} onChange={(e) => setContestForm({ ...contestForm, story: e.target.value })} className="w-full rounded-lg border px-3 py-2 text-sm" />
             <button type="submit" className="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700">
               {editingContestId ? "Save Changes" : "Create Entry"}

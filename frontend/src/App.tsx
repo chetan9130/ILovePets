@@ -120,8 +120,17 @@ const App = () => {
                   <Route path="/dmca" element={<ArticleDetail forcedSlug="dmca-policy" />} />
                   <Route path="/scholarship" element={<ArticleDetail forcedSlug="scholarship" />} />
 
-                  {/* Auth & Verification Routes */}
-                  <Route path="/login" element={<Login />} />
+                  {/* Auth & Verification Routes (Dedicated Separate Login Page Per Role) */}
+                  <Route path="/login" element={<Login role="user" />} />
+                  <Route path="/vet/login" element={<Login role="vet" />} />
+                  <Route path="/vetlogin" element={<Login role="vet" />} />
+                  <Route path="/vendor/login" element={<Login role="vendor" />} />
+                  <Route path="/vendorlogin" element={<Login role="vendor" />} />
+                  <Route path="/agent/login" element={<Login role="agent" />} />
+                  <Route path="/agentlogin" element={<Login role="agent" />} />
+                  <Route path="/delivery/login" element={<Login role="delivery" />} />
+                  <Route path="/deliverylogin" element={<Login role="delivery" />} />
+                  <Route path="/admin/login" element={<AdminLogin />} />
                   <Route path="/register" element={<Register />} />
                   <Route path="/verify-email" element={<VerifyEmail />} />
                   <Route path="/forgot-password" element={<ForgotPassword />} />

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import AuthLayout from "@/components/AuthLayout";
 import axios from "../lib/axios";
 import {
@@ -14,24 +15,90 @@ import {
   Truck,
 } from "lucide-react";
 
-type Role = "user" | "vet" | "vendor" | "agent" | "delivery" | "admin";
+export type LoginRole = "user" | "vet" | "vendor" | "agent" | "delivery" | "admin";
 
-const Login: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<Role>("user");
+interface LoginProps {
+  role?: LoginRole;
+}
+
+const ROLE_CONFIG: Record<
+  LoginRole,
+  {
+    pageTitle: string;
+    badge: string;
+    heading: string;
+    subtitle: string;
+    buttonLabel: string;
+    Icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  user: {
+    pageTitle: "Sign In | ILovePets",
+    badge: "Pet Parent Account",
+    heading: "Welcome back",
+    subtitle: "Sign in to manage your pets, track orders, and book appointments.",
+    buttonLabel: "Sign In",
+    Icon: UserIcon,
+  },
+  vet: {
+    pageTitle: "Veterinarian Login | ILovePets",
+    badge: "Veterinarian Portal",
+    heading: "Veterinarian Sign In",
+    subtitle: "Access your clinic schedule, video consultations, and patient records.",
+    buttonLabel: "Sign In to Vet Portal",
+    Icon: Stethoscope,
+  },
+  vendor: {
+    pageTitle: "Vendor Login | ILovePets",
+    badge: "Merchant Portal",
+    heading: "Vendor Sign In",
+    subtitle: "Manage your pet store catalog, orders, and payouts.",
+    buttonLabel: "Sign In to Vendor Portal",
+    Icon: Store,
+  },
+  agent: {
+    pageTitle: "Adoption Agent Login | ILovePets",
+    badge: "Adoption Agent Portal",
+    heading: "Agent Sign In",
+    subtitle: "Coordinate pet adoptions, listings, and rescue placements.",
+    buttonLabel: "Sign In to Agent Portal",
+    Icon: Briefcase,
+  },
+  delivery: {
+    pageTitle: "Delivery Partner Login | ILovePets",
+    badge: "Delivery Fleet Portal",
+    heading: "Delivery Partner Sign In",
+    subtitle: "View assigned deliveries, pickups, and live route updates.",
+    buttonLabel: "Sign In to Delivery Portal",
+    Icon: Truck,
+  },
+  admin: {
+    pageTitle: "Admin Login | ILovePets",
+    badge: "Admin Console",
+    heading: "Administrator Sign In",
+    subtitle: "Sign in to the ILovePets administration and operations console.",
+    buttonLabel: "Sign In to Admin Console",
+    Icon: Shield,
+  },
+};
+
+const Login: React.FC<LoginProps> = ({ role = "user" }) => {
+  const cfg = ROLE_CONFIG[role];
+  const RoleIcon = cfg.Icon;
+
   const [phone, setPhone] = useState("");
+  const [emailOrPhone, setEmailOrPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const handleTabChange = (role: Role) => {
-    setActiveTab(role);
-    setError("");
-    setSuccess("");
-    setPhone("");
-    setEmail("");
-    setPassword("");
+  const saveTokenIfPresent = (token?: string) => {
+    if (token) {
+      localStorage.setItem("osc_token", token);
+      localStorage.setItem("token", token);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -41,81 +108,82 @@ const Login: React.FC = () => {
     setLoading(true);
 
     try {
-      if (activeTab === "user") {
-        // User Login (Phone + Password)
+      if (role === "user") {
         const res = await axios.post("/login", { phone, password });
         if (res.data.success) {
           setSuccess("Login successful! Redirecting to home...");
           localStorage.setItem("user", JSON.stringify(res.data.user));
+          localStorage.setItem("osc_user", JSON.stringify(res.data.user));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
             window.location.href = "/";
-          }, 1500);
+          }, 1200);
         } else {
           setError(res.data.error || "Login failed");
         }
-      } else if (activeTab === "vet") {
-        // Vet Login (Phone only)
+      } else if (role === "vet") {
         const res = await axios.post("/auth/vet/login", { phone });
         if (res.data.success) {
           setSuccess("Vet authorization successful! Redirecting...");
           localStorage.setItem("vet", JSON.stringify(res.data.vet));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
             window.location.href = "/vet/dashboard";
-          }, 1500);
+          }, 1200);
         } else {
           setError(res.data.message || "Vet login failed");
         }
-      } else if (activeTab === "vendor") {
-        // Vendor Login (Phone only)
+      } else if (role === "vendor") {
         const res = await axios.post("/vendor-login", { phone });
         if (res.data.success) {
           setSuccess("Vendor authorization successful! Redirecting...");
           localStorage.setItem("vendor", JSON.stringify(res.data.vendor));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
             window.location.href = "/vendor/dashboard";
-          }, 1500);
+          }, 1200);
         } else {
           setError(res.data.message || "Vendor login failed");
         }
-      } else if (activeTab === "agent") {
-        // Agent Login (Email/Phone + Password)
+      } else if (role === "agent") {
         const res = await axios.post("/agent-login", {
-          emailOrPhone: email || phone,
+          emailOrPhone: emailOrPhone.trim(),
           password,
         });
         if (res.data.success) {
           setSuccess("Agent login successful! Redirecting...");
           localStorage.setItem("agent", JSON.stringify(res.data.agent));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
             window.location.href = "/agent/dashboard";
-          }, 1500);
+          }, 1200);
         } else {
           setError(res.data.error || "Agent login failed");
         }
-      } else if (activeTab === "delivery") {
-        // Delivery Partner Login (Email/Phone + Password)
+      } else if (role === "delivery") {
         const res = await axios.post("/delivery-login", {
-          emailOrPhone: email || phone,
+          emailOrPhone: emailOrPhone.trim(),
           password,
         });
         if (res.data.success) {
           setSuccess("Delivery Partner login successful! Redirecting...");
           localStorage.setItem("delivery", JSON.stringify(res.data.deliveryPartner));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
             window.location.href = "/delivery/dashboard";
-          }, 1500);
+          }, 1200);
         } else {
           setError(res.data.error || "Delivery Partner login failed");
         }
-      } else if (activeTab === "admin") {
-        // Admin Login (Email + Password)
+      } else if (role === "admin") {
         const res = await axios.post("/adminlogin", { email, password });
         if (res.data.message === "Login successful") {
           setSuccess("Admin login successful! Redirecting to panel...");
-          localStorage.setItem("admin", JSON.stringify(res.data.user || res.data.admin));
+          localStorage.setItem("admin", JSON.stringify(res.data.admin || res.data.user));
+          saveTokenIfPresent(res.data.token);
           setTimeout(() => {
-            window.location.href = "/admin/dashboard";
-          }, 1500);
+            window.location.href = "/admindashboard";
+          }, 1200);
         } else {
           setError(res.data.error || "Admin login failed");
         }
@@ -135,81 +203,62 @@ const Login: React.FC = () => {
   return (
     <AuthLayout>
       <Helmet>
-        <title>Login | Sign In | ILovePets</title>
+        <title>{cfg.pageTitle}</title>
       </Helmet>
 
       <motion.div
-        className="w-full max-w-xl z-10"
-        initial={{ opacity: 0, y: 30 }}
+        className="w-full max-w-md z-10"
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.45 }}
       >
-        <div className="bg-white dark:bg-gray-800 rounded-[10px] shadow-[0_8px_30px_rgba(20,20,20,0.06)] border border-line dark:border-gray-700/30 px-6 py-8 md:px-10 md:py-9">
-          <div className="flex justify-center mb-6 lg:hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-[12px] shadow-[0_8px_30px_rgba(20,20,20,0.06)] border border-line dark:border-gray-700/30 px-6 py-8 md:px-9 md:py-9">
+          <div className="flex justify-center mb-5 lg:hidden">
             <img
               src="/brand/logo.webp"
               alt="ILovePets"
               className="h-12 md:h-14 object-contain"
             />
           </div>
- 
-          <h1 className="text-3xl md:text-[34px] font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
-            Welcome back
+
+          <div className="flex justify-center mb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">
+              <RoleIcon className="h-3.5 w-3.5" />
+              {cfg.badge}
+            </span>
+          </div>
+
+          <h1 className="text-3xl font-bold font-sora text-center text-osc-slate dark:text-white mb-2">
+            {cfg.heading}
           </h1>
           <p className="text-center text-gray-500 dark:text-gray-400 text-sm mb-6 font-medium">
-            Access your portal to explore deals, manage appointments, or track sales.
+            {cfg.subtitle}
           </p>
- 
-          {/* Unified Login Role Tabs */}
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-1.5 bg-gray-100/60 dark:bg-gray-900/60 p-1.5 rounded-lg mb-6">
-            {(["user", "vet", "vendor", "agent", "delivery", "admin"] as Role[]).map((role) => (
-              <button
-                key={role}
-                onClick={() => handleTabChange(role)}
-                className={`flex flex-col items-center justify-center gap-1.5 py-3 rounded-[12px] transition-all duration-200 ${
-                  activeTab === role
-                    ? "bg-white dark:bg-gray-800 text-osc-blue dark:text-blue-400 shadow-sm font-bold"
-                    : "text-gray-500 hover:text-osc-blue dark:text-gray-400 hover:bg-white/30 dark:hover:bg-gray-800/30 text-xs font-semibold"
-                }`}
-              >
-                {role === "user" && <UserIcon className="h-4 w-4" />}
-                {role === "vet" && <Stethoscope className="h-4 w-4" />}
-                {role === "vendor" && <Store className="h-4 w-4" />}
-                {role === "agent" && <Briefcase className="h-4 w-4" />}
-                {role === "delivery" && <Truck className="h-4 w-4" />}
-                {role === "admin" && <Shield className="h-4 w-4" />}
-                <span className="capitalize text-[10px] whitespace-nowrap">{role === "delivery" ? "Delivery" : role}</span>
-              </button>
-            ))}
-          </div>
- 
-          {/* Error / Success Alerts */}
+
           {error && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
+              className="flex items-center gap-2.5 p-3.5 mb-4 rounded-lg bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-900/20 text-sm"
             >
               <AlertCircle className="h-5 w-5 flex-shrink-0" />
               <span>{error}</span>
             </motion.div>
           )}
- 
+
           {success && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="flex items-center gap-2.5 p-4 mb-4 rounded-lg bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
+              className="flex items-center gap-2.5 p-3.5 mb-4 rounded-lg bg-green-50 dark:bg-green-950/30 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/20 text-sm"
             >
               <CheckCircle className="h-5 w-5 flex-shrink-0" />
               <span>{success}</span>
             </motion.div>
           )}
- 
-          {/* Form */}
+
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Field: Phone (for User, Vet, Vendor, Agent fallback) */}
-            {(activeTab === "user" || activeTab === "vet" || activeTab === "vendor" || activeTab === "agent" || activeTab === "delivery") && (
+            {(role === "user" || role === "vet" || role === "vendor") && (
               <div>
                 <label className="block text-sm font-bold text-osc-slate dark:text-gray-300 mb-1.5">
                   Phone Number
@@ -225,38 +274,52 @@ const Login: React.FC = () => {
                 />
               </div>
             )}
- 
-            {/* Field: Email (for Agent primary or Admin) */}
-            {(activeTab === "admin" || (activeTab === "agent" && !phone) || (activeTab === "delivery" && !phone)) && (
+
+            {(role === "agent" || role === "delivery") && (
               <div>
                 <label className="block text-sm font-bold text-osc-slate dark:text-gray-300 mb-1.5">
-                  Email Address
+                  Email or Phone Number
                 </label>
                 <input
-                  type="email"
-                  placeholder="name@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required={activeTab === "admin"}
+                  type="text"
+                  placeholder="Enter your email or 10-digit phone"
+                  value={emailOrPhone}
+                  onChange={(e) => setEmailOrPhone(e.target.value)}
+                  required
                   className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
                 />
               </div>
             )}
- 
-            {/* Field: Password (for User, Agent, Admin, Delivery) */}
-            {(activeTab === "user" || activeTab === "agent" || activeTab === "delivery" || activeTab === "admin") && (
+
+            {role === "admin" && (
+              <div>
+                <label className="block text-sm font-bold text-osc-slate dark:text-gray-300 mb-1.5">
+                  Admin Email Address
+                </label>
+                <input
+                  type="email"
+                  placeholder="admin@ilovepets.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-3.5 rounded-lg border border-gray-200/80 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-osc-blue/20 transition-all duration-200"
+                />
+              </div>
+            )}
+
+            {(role === "user" || role === "agent" || role === "delivery" || role === "admin") && (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-sm font-bold text-osc-slate dark:text-gray-300">
                     Password
                   </label>
-                  {activeTab === "user" && (
-                    <a
-                      href="/forgot-password"
+                  {role === "user" && (
+                    <Link
+                      to="/forgot-password"
                       className="text-xs text-osc-blue dark:text-blue-400 font-semibold hover:underline"
                     >
                       Forgot password?
-                    </a>
+                    </Link>
                   )}
                 </div>
                 <input
@@ -269,33 +332,32 @@ const Login: React.FC = () => {
                 />
               </div>
             )}
- 
-            {/* Extra context help info for phone-only logins */}
-            {(activeTab === "vet" || activeTab === "vendor") && (
+
+            {(role === "vet" || role === "vendor") && (
               <p className="text-xs text-gray-400 dark:text-gray-500 italic">
-                * Authorization for {activeTab}s utilizes registered mobile numbers only. No password required.
+                * Sign in using your registered {role} mobile number. No password required.
               </p>
             )}
- 
+
             <motion.button
               type="submit"
               disabled={loading}
-              className="w-full mt-4 py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-2 py-3.5 bg-gradient-to-r from-osc-blue to-osc-cyan hover:opacity-95 text-white rounded-lg font-bold shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/15 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
               whileTap={{ scale: 0.98 }}
             >
-              {loading ? "Authenticating..." : `Login as ${activeTab.toUpperCase()}`}
+              {loading ? "Authenticating..." : cfg.buttonLabel}
             </motion.button>
           </form>
- 
-          {activeTab === "user" && (
-            <p className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400 font-medium">
+
+          {role === "user" && (
+            <p className="mt-7 text-center text-sm text-gray-500 dark:text-gray-400 font-medium">
               New here?{" "}
-              <a
-                href="/register"
+              <Link
+                to="/register"
                 className="text-osc-blue dark:text-blue-400 font-bold hover:underline"
               >
                 Create a user account
-              </a>
+              </Link>
             </p>
           )}
         </div>

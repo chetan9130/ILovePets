@@ -841,7 +841,7 @@ const AdminDashboard: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
+    <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
       <Helmet>
         <title>Admin Command Center | ILovePets Enterprise</title>
       </Helmet>
@@ -849,39 +849,38 @@ const AdminDashboard: React.FC = () => {
       {/* ========================================================= */}
       {/* SIDEBAR NAVIGATION */}
       {/* ========================================================= */}
-      <aside className="w-72 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between shrink-0 sticky top-0 h-screen z-30 transition-all">
-        <div className="space-y-6">
-          {/* Brand Header */}
-          <div className="flex items-center justify-between px-2 pt-1">
-            <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-xl bg-white border border-line shadow-sm flex items-center justify-center">
-                <img
-                  src="/favicon.svg"
-                  alt="ILovePets"
-                  className="h-8 w-8 object-contain"
-                />
+      <aside className="w-72 h-screen bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col shrink-0 z-30 overflow-hidden transition-all">
+        {/* Brand Header (pinned top) */}
+        <div className="shrink-0 flex items-center justify-between px-5 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-white border border-line shadow-sm flex items-center justify-center shrink-0">
+              <img
+                src="/favicon.svg"
+                alt="ILovePets"
+                className="h-7 w-7 object-contain"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-base tracking-tight font-sora text-slate-900 dark:text-white">
+                  ILovePets
+                </span>
+                <span className="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60">
+                  Admin
+                </span>
               </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-base tracking-tight font-sora text-slate-900 dark:text-white">
-                    ILovePets
-                  </span>
-                  <span className="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/60">
-                    Admin
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                  Command & Control
-                </p>
-              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Command & Control
+              </p>
             </div>
           </div>
+        </div>
 
-          {/* Navigation Links */}
-          <nav className="space-y-1.5">
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-              Main Operations
-            </p>
+        {/* Scrollable Navigation Links */}
+        <nav className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-1">
+          <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            Main Operations
+          </p>
 
             <button
               onClick={() => {
@@ -1162,11 +1161,10 @@ const AdminDashboard: React.FC = () => {
               </div>
               <span className="text-[11px] opacity-70 font-mono">{deliveryPartners.length}</span>
             </button>
-          </nav>
-        </div>
+        </nav>
 
-        {/* Footer Admin Info & Logout */}
-        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+        {/* Footer Admin Info & Logout (pinned bottom of sidebar) */}
+        <div className="shrink-0 p-4 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
           <div className="flex items-center gap-3 px-2">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-slate-700 to-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-inner">
               AD
@@ -1202,9 +1200,9 @@ const AdminDashboard: React.FC = () => {
       {/* ========================================================= */}
       {/* MAIN CONTENT AREA */}
       {/* ========================================================= */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto max-h-screen">
+      <main className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto bg-slate-50 dark:bg-slate-950">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-black font-sora tracking-tight text-slate-900 dark:text-white capitalize">

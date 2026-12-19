@@ -506,30 +506,30 @@ export const AdminExecutiveTabs: React.FC<AdminExecutiveTabsProps> = ({
                     <tr key={a._id} className="hover:bg-slate-50/60">
                       <td className="p-4 pl-6">
                         <div className="flex items-center gap-3">
-                          <img src={a.featuredImage?.url || "/brand/hero.webp"} alt={a.title} className="w-12 h-9 rounded-lg object-cover border border-slate-200" />
-                          <div>
+                          <img src={a.featuredImage?.url || "/brand/hero.webp"} alt={a.title} className="w-12 h-9 shrink-0 rounded-lg object-cover border border-slate-200" />
+                          <div className="min-w-0">
                             <p className="font-bold text-slate-900 line-clamp-1">{a.title}</p>
                             <span className="text-[10px] text-slate-400">{a.readingTimeMinutes || 1} min read</span>
                           </div>
                         </div>
                       </td>
-                      <td className="p-4"><span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px] uppercase">{a.categoryName}</span></td>
+                      <td className="p-4 whitespace-nowrap"><span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px] uppercase">{a.categoryName}</span></td>
                       <td className="p-4 max-w-xs">
                         <p className="font-semibold text-slate-800 line-clamp-1">{a.seo?.title}</p>
-                        <a href={a.seo?.canonicalPath || `/articles/${a.slug}`} target="_blank" rel="noopener noreferrer" className="text-[10px] text-brand-600 hover:underline">
+                        <a href={a.seo?.canonicalPath || `/articles/${a.slug}`} target="_blank" rel="noopener noreferrer" className="text-[10px] text-brand-600 hover:underline block truncate">
                           {a.seo?.canonicalPath || `/articles/${a.slug}`}
                         </a>
                       </td>
-                      <td className="p-4 font-mono">{a.views || 0}</td>
-                      <td className="p-4">
+                      <td className="p-4 font-mono whitespace-nowrap">{a.views || 0}</td>
+                      <td className="p-4 whitespace-nowrap">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${a.status === "published" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-800"}`}>
                           {a.status}
                         </span>
                       </td>
-                      <td className="p-4 pr-6 text-right">
+                      <td className="p-4 pr-6 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
-                          <button onClick={() => openEditArticle(a)} className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">Edit / SEO</button>
-                          <button onClick={() => deleteArticle(a._id)} className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Delete"><Trash2 size={13} /></button>
+                          <button onClick={() => openEditArticle(a)} className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] whitespace-nowrap">Edit / SEO</button>
+                          <button onClick={() => deleteArticle(a._id)} className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 shrink-0" title="Delete"><Trash2 size={13} /></button>
                         </div>
                       </td>
                     </tr>

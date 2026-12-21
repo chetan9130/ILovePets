@@ -35,7 +35,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What geographical areas do you deliver pet products to?",
-    answer: "We currently deliver pet products and food supplies across major cities in India, with express delivery options in Pune, Mumbai, Bangalore, and Delhi NCR. Delivery status can be tracked directly from the 'Orders' tab in your profile dashboard."
+    answer: "We deliver pet products and food supplies nationwide from our Indiana headquarters. Delivery status can be tracked directly from the 'Orders' tab in your profile dashboard."
   }
 ];
 
@@ -135,8 +135,8 @@ const Contact = () => {
                 <h3 className="font-extrabold text-slate-800 text-sm font-sora">Email Support</h3>
                 <p className="text-xs text-slate-400 font-semibold">Available 24/7</p>
               </div>
-              <a href="mailto:hello@ilovepets.com" className="text-xs font-bold text-sky-500 hover:text-sky-600 transition">
-                hello@ilovepets.com
+              <a href="mailto:amishbuiltbuildings@gmail.com" className="text-xs font-bold text-sky-500 hover:text-sky-600 transition break-all">
+                amishbuiltbuildings@gmail.com
               </a>
             </CardContent>
           </Card>
@@ -148,11 +148,11 @@ const Contact = () => {
                 <Phone size={22} />
               </div>
               <div className="space-y-1">
-                <h3 className="font-extrabold text-slate-800 text-sm font-sora">Call / WhatsApp</h3>
-                <p className="text-xs text-slate-400 font-semibold">Mon - Sat, 9 AM - 6 PM</p>
+                <h3 className="font-extrabold text-slate-800 text-sm font-sora">Call / Support</h3>
+                <p className="text-xs text-slate-400 font-semibold">Mon – Fri: 8:00 AM – 6:00 PM EST</p>
               </div>
-              <a href="tel:+919876543210" className="text-xs font-bold text-slate-700 hover:text-sky-500 transition">
-                +91 98765 43210
+              <a href="tel:+18125954033" className="text-xs font-bold text-slate-700 hover:text-sky-500 transition">
+                +1 (812) 595-4033
               </a>
             </CardContent>
           </Card>
@@ -164,11 +164,11 @@ const Contact = () => {
                 <MapPin size={22} />
               </div>
               <div className="space-y-1">
-                <h3 className="font-extrabold text-slate-800 text-sm font-sora">Pune Headquarters</h3>
-                <p className="text-xs text-slate-400 font-semibold">Baner Road, Pune</p>
+                <h3 className="font-extrabold text-slate-800 text-sm font-sora">Factory Headquarters</h3>
+                <p className="text-xs text-slate-400 font-semibold">Indiana, USA</p>
               </div>
               <span className="text-[11px] font-bold text-slate-500 leading-normal">
-                Maharashtra, India
+                Factory Headquarters, IN &amp; Nationwide Delivery
               </span>
             </CardContent>
           </Card>
@@ -184,7 +184,7 @@ const Contact = () => {
                 <p className="text-xs text-slate-400 font-semibold">Support operations</p>
               </div>
               <span className="text-xs font-bold text-slate-700">
-                9:00 AM - 6:00 PM IST
+                Mon – Fri: 8:00 AM – 6:00 PM EST
               </span>
             </CardContent>
           </Card>
@@ -305,18 +305,18 @@ const Contact = () => {
                   <div className="p-3 bg-white rounded-full text-sky-500 shadow-md">
                     <MapPin size={24} className="fill-sky-100" />
                   </div>
-                  <span className="text-xs font-black text-[#141414] uppercase tracking-widest font-mono">Pune, MH, India</span>
+                  <span className="text-xs font-black text-[#141414] uppercase tracking-widest font-mono">Indiana, USA</span>
                 </div>
               </div>
               <CardContent className="p-5 space-y-2 text-xs">
-                <div className="font-extrabold text-slate-800">ILovePets India Private Limited</div>
+                <div className="font-extrabold text-slate-800">ILovePets</div>
                 <p className="text-slate-500 leading-relaxed font-semibold">
-                  Unit 402, Supreme Headquarters, Baner Road, Baner, Pune, Maharashtra 411045
+                  Factory Headquarters, IN &amp; Nationwide Delivery
                 </p>
                 <div className="pt-1.5 flex justify-between items-center text-[10px] text-sky-600 font-bold">
-                  <span>Corporate Identity No: U74999PN2026PTC212345</span>
-                  <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                    Get Directions &gt;
+                  <span>Mon – Fri: 8:00 AM – 6:00 PM EST</span>
+                  <a href="tel:+18125954033" className="hover:underline">
+                    +1 (812) 595-4033
                   </a>
                 </div>
               </CardContent>

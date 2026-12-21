@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Instagram, Facebook, Youtube, Twitter, Heart } from 'lucide-react';
+import { Instagram, Facebook, Youtube, Twitter, Heart, Phone, Mail, Clock, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRAND_LOGO } from './Header';
 
@@ -74,7 +74,29 @@ const Footer = () => {
             <img src={BRAND_LOGO} alt="I Love Pets" className="h-auto w-full object-contain" />
           </Link>
           <p className="mt-3 text-[15px] text-[#4c4c4c]">Pets make life better. We make it easier.</p>
-          <div className="mt-3 flex items-center gap-3 text-[#cd1237]">
+          <ul className="mt-4 space-y-2 text-[14px] text-[#4c4c4c]">
+            <li className="flex items-center gap-2.5">
+              <Phone size={15} className="shrink-0 text-brand-600" />
+              <a href="tel:+18125954033" className="font-bold text-ink hover:text-brand-600">
+                +1 (812) 595-4033
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Mail size={15} className="shrink-0 text-brand-600" />
+              <a href="mailto:amishbuiltbuildings@gmail.com" className="break-all hover:text-brand-600">
+                amishbuiltbuildings@gmail.com
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Clock size={15} className="shrink-0 text-[#777]" />
+              <span>Mon – Fri: 8:00 AM – 6:00 PM EST</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <MapPin size={15} className="mt-0.5 shrink-0 text-[#777]" />
+              <span>Factory Headquarters, IN &amp; Nationwide Delivery</span>
+            </li>
+          </ul>
+          <div className="mt-4 flex items-center gap-3 text-[#cd1237]">
             {SOCIALS.map(({ label, href, Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="hover:text-brand-800">
                 <Icon size={21} />

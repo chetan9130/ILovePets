@@ -18,7 +18,7 @@ const POLICIES: Record<Exclude<PageKey, "about">, { title: string; intro: string
       { h: "Sharing", p: "We share only what is needed with the partners who fulfil your request — sellers, delivery partners, veterinarians and our payment processor (Razorpay). Payment card details are handled by the payment processor and are never stored on our servers." },
       { h: "Notifications", p: "With your permission we send push notifications and emails about orders, appointments and account activity. You can turn these off at any time in your browser or account settings." },
       { h: "Your choices", p: "You can view and update your profile at any time, and you can ask us to delete your account and associated data by contacting support." },
-      { h: "Contact", p: "Questions about this policy? Reach our team at hello@ilovepets.com or through the Contact page." },
+      { h: "Contact", p: "Questions about this policy? Reach our team at amishbuiltbuildings@gmail.com, call +1 (812) 595-4033 (Mon – Fri: 8:00 AM – 6:00 PM EST), or use the Contact page." },
     ],
   },
   terms: {
@@ -31,7 +31,7 @@ const POLICIES: Record<Exclude<PageKey, "about">, { title: string; intro: string
       { h: "Adoption & breeding listings", p: "Listings are created by pet owners and sellers. Please meet pets and verify health and vaccination records before completing any adoption or breeding arrangement. ILovePets is not party to agreements between users." },
       { h: "Veterinary consultations", p: "Online consultations offer professional guidance but are not a substitute for in-person emergency care. In an emergency, contact your nearest veterinary clinic immediately." },
       { h: "Acceptable use", p: "Do not misuse the platform, post misleading listings, or attempt to access other users' data. We may suspend accounts that break these terms." },
-      { h: "Contact", p: "For questions about these terms, contact hello@ilovepets.com." },
+      { h: "Contact", p: "For questions about these terms, contact amishbuiltbuildings@gmail.com or call +1 (812) 595-4033." },
     ],
   },
 };

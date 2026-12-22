@@ -209,7 +209,7 @@ const Contact = () => {
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Name</label>
                         <Input
                           name="name"
-                          placeholder="Chetan..."
+                          placeholder="Your full name"
                           value={form.name}
                           onChange={handleChange}
                           required
@@ -221,7 +221,7 @@ const Contact = () => {
                         <Input
                           type="email"
                           name="email"
-                          placeholder="chetan@example.com..."
+                          placeholder="you@example.com"
                           value={form.email}
                           onChange={handleChange}
                           required

@@ -1176,9 +1176,9 @@ const AdminDashboard: React.FC = () => {
               <p className="text-[10px] text-slate-400 truncate">
                 {(() => {
                   try {
-                    return JSON.parse(localStorage.getItem("admin") || "{}")?.email || "admin@ilovepets.com";
+                    return JSON.parse(localStorage.getItem("admin") || "{}")?.email || "amishbuiltbuildings@gmail.com";
                   } catch {
-                    return "admin@ilovepets.com";
+                    return "amishbuiltbuildings@gmail.com";
                   }
                 })()}
               </p>

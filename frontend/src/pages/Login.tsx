@@ -305,7 +305,7 @@ const Login: React.FC<LoginProps> = ({ role = "user" }) => {
                 </label>
                 <input
                   type="email"
-                  placeholder="admin@ilovepets.com"
+                  placeholder="amishbuiltbuildings@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

@@ -15,6 +15,7 @@ import {
   Eye,
   Check,
   X,
+  Menu,
   FileCode,
   UserCheck,
   Truck,
@@ -68,6 +69,15 @@ const AdminDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
     "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest" | "products" | "blogs" | "media" | "customers" | "pets" | "orders"
   >("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const selectTab = (
+    tab: "overview" | "vets" | "agents" | "vendors" | "delivery" | "financials" | "returns" | "contest" | "products" | "blogs" | "media" | "customers" | "pets" | "orders"
+  ) => {
+    setActiveTab(tab);
+    setTableSearch("");
+    setSidebarOpen(false);
+  };
 
   // State Lists
   const [vets, setVets] = useState<any[]>([]);
@@ -841,15 +851,28 @@ const AdminDashboard: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-500/20">
       <Helmet>
         <title>Admin Command Center | ILovePets Enterprise</title>
       </Helmet>
 
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[1px] lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* ========================================================= */}
       {/* SIDEBAR NAVIGATION */}
       {/* ========================================================= */}
-      <aside className="w-72 h-screen bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col shrink-0 z-30 overflow-hidden transition-all">
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] h-[100dvh] bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col shrink-0 overflow-hidden transition-transform duration-200 ease-out lg:static lg:z-30 lg:translate-x-0 ${
+          sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
+        }`}
+      >
         {/* Brand Header (pinned top) */}
         <div className="shrink-0 flex items-center justify-between px-5 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800/80">
           <div className="flex items-center gap-3">
@@ -874,6 +897,13 @@ const AdminDashboard: React.FC = () => {
               </p>
             </div>
           </div>
+          <button
+            onClick={() => setSidebarOpen(false)}
+            className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
+            aria-label="Close navigation"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Scrollable Navigation Links */}
@@ -883,10 +913,30 @@ const AdminDashboard: React.FC = () => {
           </p>
 
             <button
-              onClick={() => {
-                setActiveTab("overview");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("contest")}
+              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "contest"
+                  ? "bg-gradient-to-r from-[#D91E2A] to-rose-600 text-white shadow-md shadow-rose-500/20"
+                  : "bg-rose-50/70 text-[#D91E2A] hover:bg-rose-100/80 dark:bg-rose-950/30 dark:text-rose-300"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Trophy size={18} />
+                <span>Pet Contest</span>
+              </div>
+              <span
+                className={`px-2 py-0.5 text-[10px] font-black rounded-full font-mono ${
+                  activeTab === "contest"
+                    ? "bg-white text-[#D91E2A]"
+                    : "bg-[#D91E2A] text-white"
+                }`}
+              >
+                {contestEntries.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => selectTab("overview")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "overview"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -901,10 +951,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("returns");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("returns")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "returns"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -929,10 +976,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("financials");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("financials")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "financials"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -956,33 +1000,12 @@ const AdminDashboard: React.FC = () => {
               )}
             </button>
 
-            <button
-              onClick={() => {
-                setActiveTab("contest");
-                setTableSearch("");
-              }}
-              className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "contest"
-                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
-                  : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Trophy size={18} />
-                <span>Pet Contest</span>
-              </div>
-              <span className="text-[11px] opacity-80 font-mono">{contestEntries.length}</span>
-            </button>
-
             <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-4 mb-2">
               Catalogue &amp; Content
             </p>
 
             <button
-              onClick={() => {
-                setActiveTab("products");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("products")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "products"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -997,10 +1020,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("blogs");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("blogs")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "blogs"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1015,10 +1035,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("media");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("media")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "media"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1033,10 +1050,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("customers");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("customers")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "customers"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1051,10 +1065,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("pets");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("pets")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "pets"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1069,10 +1080,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("orders");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("orders")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "orders"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1091,10 +1099,7 @@ const AdminDashboard: React.FC = () => {
             </p>
 
             <button
-              onClick={() => {
-                setActiveTab("vets");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("vets")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "vets"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1109,10 +1114,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("vendors");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("vendors")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "vendors"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1127,10 +1129,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("agents");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("agents")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "agents"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1145,10 +1144,7 @@ const AdminDashboard: React.FC = () => {
             </button>
 
             <button
-              onClick={() => {
-                setActiveTab("delivery");
-                setTableSearch("");
-              }}
+              onClick={() => selectTab("delivery")}
               className={`flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "delivery"
                   ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20"
@@ -1200,27 +1196,36 @@ const AdminDashboard: React.FC = () => {
       {/* ========================================================= */}
       {/* MAIN CONTENT AREA */}
       {/* ========================================================= */}
-      <main className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto bg-slate-50 dark:bg-slate-950">
+      <main className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-y-auto bg-slate-50 dark:bg-slate-950">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black font-sora tracking-tight text-slate-900 dark:text-white capitalize">
-                {activeTab === "overview" ? "Dashboard Overview" : `${activeTab} Management`}
-              </h1>
-              <Badge variant="outline" className="text-[10px] font-bold text-blue-600 border-blue-200">
-                LIVE
-              </Badge>
+        <header className="sticky top-0 z-20 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-start gap-3 min-w-0">
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="mt-0.5 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 lg:hidden shrink-0"
+              aria-label="Open navigation menu"
+            >
+              <Menu size={18} />
+            </button>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-lg sm:text-2xl font-black font-sora tracking-tight text-slate-900 dark:text-white capitalize truncate">
+                  {activeTab === "overview" ? "Dashboard Overview" : `${activeTab} Management`}
+                </h1>
+                <Badge variant="outline" className="text-[10px] font-bold text-blue-600 border-blue-200">
+                  LIVE
+                </Badge>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">
+                System monitoring, partner authorizations, order flows, and automated payouts.
+              </p>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              System monitoring, partner authorizations, order flows, and automated payouts.
-            </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Search within active tab table */}
             {activeTab !== "overview" && activeTab !== "financials" && (
-              <div className="relative w-64">
+              <div className="relative flex-1 min-w-[160px] sm:flex-none sm:w-56 md:w-64">
                 <Search className="absolute left-3 top-2.5 text-slate-400" size={15} />
                 <input
                   type="text"
@@ -1365,7 +1370,7 @@ const AdminDashboard: React.FC = () => {
 
         {/* 2-Minute Session Expiry Warning Banner */}
         {sessionRemainingMs > 0 && sessionRemainingMs <= 120000 && (
-          <div className="mx-8 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">
+          <div className="mx-4 sm:mx-6 lg:mx-8 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">
             <span className="flex items-center gap-2">
               <AlertCircle size={16} className="text-amber-600" />
               Your admin session expires in <strong>{formatCountdown(sessionRemainingMs)}</strong>. Save your work or extend now.
@@ -1380,7 +1385,7 @@ const AdminDashboard: React.FC = () => {
         )}
 
         {/* Content Container */}
-        <div className="p-8 space-y-8 flex-1">
+        <div className="p-4 sm:p-6 lg:p-8 space-y-6 lg:space-y-8 flex-1">
           {/* ========================================================= */}
           {/* 1. OVERVIEW TAB */}
           {/* ========================================================= */}

@@ -10,11 +10,11 @@ export const BRAND_LOGO = "/brand/logo.webp";
 
 /* Main category navigation (mirrors the ILovePets category bar, mapped to app routes) */
 const NAV_LINKS: { label: string; to: string; match?: string[]; pill?: boolean }[] = [
+  { label: "PET CONTEST", to: "/pet-contest", match: ["/pet-contest"], pill: true },
   { label: "Shop All", to: "/store", match: ["/store", "/product"] },
   { label: "Adoption", to: "/adoption-marketplace" },
   { label: "Breeding Match", to: "/breeding-match", match: ["/breeding-match", "/createpetprofile"] },
   { label: "Blogs", to: "/blogs", match: ["/blogs", "/guides", "/breeds", "/articles", "/category"] },
-  { label: "PET CONTEST", to: "/pet-contest", match: ["/pet-contest"], pill: true },
   { label: "Veterinarians", to: "/vets", match: ["/vets", "/vetbooking", "/book"] },
   { label: "Grooming", to: "/grooming-vet" },
   { label: "Appointments", to: "/my-appointments" },
@@ -205,13 +205,14 @@ const Header = () => {
           {/* Category nav */}
           <nav
             aria-label="Main"
-            className="no-scrollbar flex h-11 items-center gap-5 overflow-x-auto whitespace-nowrap px-3 text-[13px] font-bold md:justify-between md:gap-4 md:px-[2.4%] md:text-[clamp(13px,1.1vw,17px)]"
+            className="no-scrollbar flex h-11 items-center gap-3.5 overflow-x-auto whitespace-nowrap px-3 text-[13px] font-bold sm:gap-4 md:px-[2.4%] lg:gap-5 lg:text-[14px] xl:justify-between xl:text-[15px]"
           >
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
                 className={cn(
+                  "shrink-0",
                   l.pill
                     ? "rounded-md bg-[#D91E2A] px-3 py-1.5 text-white shadow-sm transition hover:bg-[#b81722] hover:text-white hover:no-underline"
                     : "relative py-2.5 hover:text-brand-600 hover:no-underline",
